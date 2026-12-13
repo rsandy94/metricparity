@@ -97,3 +97,12 @@ All design changes, fixes and drops are logged here (brief section 3, 4.3, 8).
   Not used for any result. Avg list-price cost ~$0.054/run, ~6 s/run, ~3 turns.
 - Observed during the dry run (not pilot data): a C0 answer to q38 defined "active" as any purchase in the calendar quarter and filtered on
   `d_qoy=3`; that is neither the canonical nor a catalogued alternative and is attributed "other". To be examined in the pilot attribution.
+
+## 2026-12-13 — Pilot grid run and report (nothing in the design changed after the runs)
+- Ran the full grid: 150 main runs (50 questions x C0/C1/C2) + 8 drift runs (C2 with contract v2) = 158 sessions, 0 harness failures.
+  Raw logs: `runs/runs.jsonl`, `runs/transcripts/`, `runs/sql_logs/`; scored: `runs/scored.jsonl`; tables: `reports/pilot_tables.json`.
+- Go criteria 3 (axes in attribution) and 4 (wrong answers matching a catalogued alternative) FAIL as scored. Post-hoc diagnostics
+  (`scoring/posthoc_qoy.py`, `scoring/breakdown.py`, outputs in `reports/`) explain the 57 wrong answers: 6 catalogued alternative,
+  37 TPC-DS `d_qoy` date defect, 3 rounding only, 10 uncatalogued definitions, 1 unexplained. Diagnostics do not change any score.
+- No question, definition, catalog entry or ground-truth value was changed after seeing results. Design changes are proposed in `reports/pilot_report.md` section 6, awaiting approval.
+- Correction of a statement made during the diagnostics: an early count of "45 wrong answers explained by d_qoy" was too generous; the verified figure is 37 (SQL used d_qoy AND the number matches a d_qoy-bucketed reference).

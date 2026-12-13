@@ -1,0 +1,371 @@
+{
+ "total_wrong": 57,
+ "counts": {
+  "A_catalogued_alternative": 6,
+  "B_d_qoy_quarter_defect": 37,
+  "C_rounding_only": 3,
+  "D_uncatalogued_definition": 10,
+  "E_unexplained": 1
+ },
+ "by_condition": {
+  "C0": {
+   "B_d_qoy_quarter_defect": 14,
+   "D_uncatalogued_definition": 10,
+   "A_catalogued_alternative": 6,
+   "C_rounding_only": 1,
+   "E_unexplained": 1
+  },
+  "C1": {
+   "B_d_qoy_quarter_defect": 18,
+   "C_rounding_only": 1
+  },
+  "C2": {
+   "B_d_qoy_quarter_defect": 5,
+   "C_rounding_only": 1
+  }
+ },
+ "runs": [
+  {
+   "run_id": "q02__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q02__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q02__C2__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q04__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q04__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q04__C2__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q05__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": true,
+   "note": "net_paid without netting returns (uncatalogued A2xA3 combination); also used d_qoy"
+  },
+  {
+   "run_id": "q05__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q06__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": false,
+   "note": "net_paid without netting returns (uncatalogued A2xA3 combination)"
+  },
+  {
+   "run_id": "q07__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": true,
+   "note": "net_paid without netting returns (uncatalogued A2xA3 combination); also used d_qoy"
+  },
+  {
+   "run_id": "q07__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q08__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": false,
+   "note": "net_paid without netting returns (uncatalogued A2xA3 combination)"
+  },
+  {
+   "run_id": "q09__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q09__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q09__C2__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q11__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q11__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q12__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q12__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q12__C2__r1",
+   "category": "C_rounding_only",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q13__C0__r1",
+   "category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q14__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q14__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q15__C0__r1",
+   "category": "A_catalogued_alternative",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q16__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q16__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q18__C0__r1",
+   "category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q19__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q19__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q20__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q20__C2__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q20__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q22__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q22__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q23__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q23__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q24__C0__r1",
+   "category": "C_rounding_only",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q24__C1__r1",
+   "category": "C_rounding_only",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q28__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q28__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q30__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q30__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q31__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": false,
+   "note": "new customers from customer.c_first_sales_date_sk (uncatalogued)"
+  },
+  {
+   "run_id": "q32__C0__r1",
+   "category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q33__C0__r1",
+   "category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q33__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q33__C2__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q34__C0__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q34__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q38__C0__r1",
+   "category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q39__C0__r1",
+   "category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q40__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": true,
+   "note": "active = any purchase in the calendar quarter, not trailing window (uncatalogued A6 variant); also used d_qoy"
+  },
+  {
+   "run_id": "q41__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": true,
+   "note": "active = any purchase in the calendar quarter, not trailing window (uncatalogued A6 variant)"
+  },
+  {
+   "run_id": "q43__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": true,
+   "note": "late = more than 30 days (assumed; catalogued thresholds are 3 and 14)"
+  },
+  {
+   "run_id": "q44__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": false,
+   "note": "late = more than 30 days (assumed; catalogued thresholds are 3 and 14)"
+  },
+  {
+   "run_id": "q45__C1__r1",
+   "category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q45__C0__r1",
+   "category": "D_uncatalogued_definition",
+   "used_d_qoy": true,
+   "note": "late = more than 30 days (assumed; catalogued thresholds are 3 and 14)"
+  }
+ ]
+}
