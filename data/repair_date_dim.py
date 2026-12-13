@@ -11,6 +11,12 @@ con = duckdb.connect(dst)
 bad_before = con.execute("select count(*) from date_dim where d_qoy<>quarter(d_date) or d_quarter_name<>cast(year(d_date) as varchar)||'Q'||cast(quarter(d_date) as varchar)").fetchone()[0]
 con.execute("UPDATE date_dim SET d_qoy = quarter(d_date), d_quarter_name = cast(year(d_date) as varchar) || 'Q' || cast(quarter(d_date) as varchar)")
 bad_after = con.execute("select count(*) from date_dim where d_qoy<>quarter(d_date) or d_quarter_name<>cast(year(d_date) as varchar)||'Q'||cast(quarter(d_date) as varchar)").fetchone()[0]
+if "--quarter-seq" in sys.argv:
+    qs_expr = "(year(d_date)-1900)*4 + quarter(d_date)"
+    qb = con.execute(f"select count(*) from date_dim where d_quarter_seq<>{qs_expr} or d_fy_quarter_seq<>{qs_expr}").fetchone()[0]
+    con.execute(f"UPDATE date_dim SET d_quarter_seq = {qs_expr}, d_fy_quarter_seq = {qs_expr}")
+    qa = con.execute(f"select count(*) from date_dim where d_quarter_seq<>{qs_expr} or d_fy_quarter_seq<>{qs_expr}").fetchone()[0]
+    print(f"rows with wrong quarter_seq: before {qb}, after {qa}"); assert qa == 0
 con.execute("CHECKPOINT"); con.close()
 print(f"rows with wrong quarter labels: before {bad_before}, after {bad_after}")
 assert bad_after == 0

@@ -1,0 +1,2 @@
+{"n": 1, "query": "select d_year||'-Q'||d_qoy q, count(*) from customer c join date_dim d on d.d_date_sk=c.c_first_sales_date_sk where d_year=2002 group by 1 order by 1", "ok": true, "ms": 7, "rows": 4, "truncated": false}
+{"submit_answer": true, "refused": false}

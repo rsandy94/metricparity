@@ -24,6 +24,7 @@ Answer format:
 - Rates, shares and margins are in percent units (12.5 means 12.5%). A requested percent change is the relative change in percent versus the earlier period (8.3 means +8.3%).
 - For a single number, give `value`. For a breakdown or a top-N list, give `rows` as a list of {"key": <label>, "value": <number>}, sorted by value descending for top-N.
 - Row labels: sales channels are store, catalog, web; quarters are written like 2002-Q3; warehouses are labelled by their warehouse key number; product categories use the category name in the item table.
+- Do not round. Submit numbers exactly as your query returns them, at full precision.
 - In `definition_used`, say in one or two sentences how you defined the metric (tables, columns, filters).
 - If the data cannot answer the question, call submit_answer with refused=true, no value, and explain in `definition_used`."""
 
@@ -173,29 +174,31 @@ def done_ids(log_path):
                 done.add(r["run_id"])
     return done
 
-def grid(kind, qs, conds, ids):
+def grid(kind, qs, conds, ids, reps=1):
     specs = []
     for q in qs:
         if ids and q["id"] not in ids: continue
         if kind in ("main", "all"):
             for c in conds:
-                specs.append(dict(run_id=f"{q['id']}__{c}__r1", qid=q["id"], condition=c, arm="main", rep=1))
+                for r in range(1, reps + 1):
+                    specs.append(dict(run_id=f"{q['id']}__{c}__r{r}", qid=q["id"], condition=c, arm="main", rep=r))
         if kind in ("drift", "all") and q["drift"]:
-            specs.append(dict(run_id=f"{q['id']}__C2v2__r1", qid=q["id"], condition="C2v2", arm="drift", rep=1))
+            for r in range(1, reps + 1):
+                specs.append(dict(run_id=f"{q['id']}__C2v2__r{r}", qid=q["id"], condition="C2v2", arm="drift", rep=r))
     return specs
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--grid", default="main", choices=["main", "drift", "all"])
     ap.add_argument("--ids", default=""); ap.add_argument("--conds", default="C0,C1,C2")
-    ap.add_argument("--workers", type=int, default=2); ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--reps", type=int, default=1); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--log", default=f"{ROOT}/runs/runs.jsonl")
     a = ap.parse_args()
     global RUN_DB_SHA
     RUN_DB_SHA = file_sha(f"{OPT}/tpcds_pilot.duckdb")
     qs = [json.loads(l) for l in open(f"{ROOT}/questions/pilot.jsonl")]
     qtext = {q["id"]: q["text"] for q in qs}
-    specs = grid(a.grid, qs, a.conds.split(","), set(filter(None, a.ids.split(","))))
+    specs = grid(a.grid, qs, a.conds.split(","), set(filter(None, a.ids.split(","))), a.reps)
     done = done_ids(a.log)
     todo = [s for s in specs if s["run_id"] not in done]
     if a.limit: todo = todo[: a.limit]
