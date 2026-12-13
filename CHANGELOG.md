@@ -116,3 +116,14 @@ All design changes, fixes and drops are logged here (brief section 3, 4.3, 8).
   `d_dow` differs from DuckDB's weekday numbering on 59 pre-1901 rows. Not part of the approved change.
 - Pilot run 1 archived unchanged in `runs/pilot1/` and `reports/pilot1/` (stock DB). Run 2 is the same 158-session grid, same prompts/flags/model;
   the date repair is the only change. Each run record now also stores `run_db_sha256`.
+
+## 2026-12-13 — Run 2 results (repaired date columns; 158 sessions, 0 harness failures)
+- Correct at 0.1% (C0/C1/C2, of 45): run 1 = 12/26/39; run 2 = 17/41/43. At 5%: C0 24, C1 45, C2 45. Out-of-scope refusals 5/5 per condition; 1 false refusal (q42 C0).
+- Drift arm: stale (C1 on drift questions) 0/8 correct; contract v2 8/8.
+- Go criteria 1, 2, 5, 6, 7 pass; 3 (axes A3, A4, A6 only) and 4 (8 of 33 wrong answers match a catalogued alternative) still FAIL.
+- Verified breakdown of the 33 wrong answers (`reports/manual_labels.json`, `scoring/breakdown.py`; numbers checked by SQL): 8 catalogued alternative,
+  1 catalogued alternative after rounding, 10 rounding only on the correct definition, 14 uncatalogued definitions (all C0), 0 date defect.
+  Labels are keyed to run 2 run_ids; the earlier MANUAL dict in breakdown.py was run-1 specific and was replaced. The mechanical script disagrees with the final labels on 17 answers (printed by the script).
+- Run-to-run noise (`scoring/run_noise.py`): on the non-quarter questions, 50 of 54 answers were identical between runs and 2 of 51 correctness flags flipped (q29 C0, q24 C1). Runs are single samples, so small differences are within noise.
+- Cost: run 2 list-price total $2.694 vs $8.96 in run 1. Cause not verified (possibly prompt-cache state).
+- Nothing else changed. Questions, catalog, contract and ground truth untouched. Proposals remain unapproved.

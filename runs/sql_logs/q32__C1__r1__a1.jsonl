@@ -1,0 +1,2 @@
+{"n": 1, "query": "with u as (select ss_sold_date_sk d, ss_ext_sales_price r, ss_ext_wholesale_cost c from store_sales union all select cs_sold_date_sk, cs_ext_sales_price, cs_ext_wholesale_cost from catalog_sales union all select ws_sold_date_sk, ws_ext_sales_price, ws_ext_wholesale_cost from web_sales)\nselect (sum(r)-sum(c))/sum(r)*100 from u join date_dim on d=d_date_sk where d_year=2002", "ok": true, "ms": 17, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

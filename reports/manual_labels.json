@@ -1,0 +1,102 @@
+{
+ "q12__C0__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "orders pct change reported as 0.42 (true 0.4175)"
+ },
+ "q12__C1__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "orders pct change reported as 0.42 (true 0.4175)"
+ },
+ "q12__C2__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "orders pct change reported as 0.42 (true 0.4175)"
+ },
+ "q16__C0__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "reported -0.38 (true -0.3844)"
+ },
+ "q20__C1__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "reported -1.14 (true -1.1358)"
+ },
+ "q24__C0__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "reported 0.38 (true 0.3847)"
+ },
+ "q28__C0__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "reported -0.85 (true -0.8472)"
+ },
+ "q33__C1__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "margins reported to 2 decimals (-0.53 vs -0.532)"
+ },
+ "q33__C2__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "margins reported to 2 decimals (-0.53 vs -0.532)"
+ },
+ "q45__C1__r1": {
+  "category": "C_rounding_only_correct_definition",
+  "note": "reported -0.055 (true -0.0547)"
+ },
+ "q19__C0__r1": {
+  "category": "A_catalogued_alternative_after_rounding",
+  "note": "return rate by return-date quarter / sales by sold quarter (catalogued return_period), matches only after rounding"
+ },
+ "q05__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "net_paid with returns not subtracted (A2xA3 combination not catalogued)"
+ },
+ "q06__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "net_paid with returns not subtracted (A2xA3 combination not catalogued)"
+ },
+ "q07__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "net_paid with returns not subtracted (A2xA3 combination not catalogued)"
+ },
+ "q08__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "net_paid with returns not subtracted (A2xA3 combination not catalogued)"
+ },
+ "q23__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "repeat rate read as share of period customers who had bought before (returning customers)"
+ },
+ "q29__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "new customers from customer.c_first_sales_date_sk (9522 customers in 2002 verified)"
+ },
+ "q30__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "new customers from customer.c_first_sales_date_sk (9522 customers in 2002 verified)"
+ },
+ "q31__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "new customers from customer.c_first_sales_date_sk (9522 customers in 2002 verified)"
+ },
+ "q33__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "margin = (SUM(net_paid)-SUM(ext_wholesale_cost))/SUM(net_paid): NULLs not aligned between columns; differs from catalogued net_profit/net_paid (verified -12.12/-12.11/-47.89)"
+ },
+ "q38__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "active = any purchase in the calendar period instead of a trailing window (21486 / 33575 verified)"
+ },
+ "q41__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "active = any purchase in the calendar period instead of a trailing window (21486 / 33575 verified)"
+ },
+ "q43__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "late = more than 30 days (assumed; catalogued thresholds are 3 and 14)"
+ },
+ "q44__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "late = more than 30 days (assumed; catalogued thresholds are 3 and 14)"
+ },
+ "q45__C0__r1": {
+  "category": "D_uncatalogued_definition",
+  "note": "late = more than 30 days (assumed; catalogued thresholds are 3 and 14)"
+ }
+}

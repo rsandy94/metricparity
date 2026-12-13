@@ -1,0 +1,149 @@
+{
+ "per_condition": {
+  "C0": {
+   "runs": 50,
+   "answerable_runs": 45,
+   "oos_runs": 5,
+   "correct_0_1pct": 17,
+   "correct_1pct": 20,
+   "correct_5pct": 24,
+   "agrees_bi_own": 18,
+   "agrees_bi_contract": 17,
+   "correct_refusals_oos": 5,
+   "false_refusals_answerable": 1,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C1": {
+   "runs": 50,
+   "answerable_runs": 45,
+   "oos_runs": 5,
+   "correct_0_1pct": 41,
+   "correct_1pct": 45,
+   "correct_5pct": 45,
+   "agrees_bi_own": 28,
+   "agrees_bi_contract": 41,
+   "correct_refusals_oos": 5,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C2": {
+   "runs": 50,
+   "answerable_runs": 45,
+   "oos_runs": 5,
+   "correct_0_1pct": 43,
+   "correct_1pct": 45,
+   "correct_5pct": 45,
+   "agrees_bi_own": 29,
+   "agrees_bi_contract": 43,
+   "correct_refusals_oos": 5,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  }
+ },
+ "drift": {
+  "drift_stale": {
+   "runs": 8,
+   "correct_vs_v2_0_1pct": 0,
+   "agrees_bi_own": 3,
+   "agrees_bi_contract_v2": 0,
+   "harness_failures": 0
+  },
+  "drift": {
+   "runs": 8,
+   "correct_vs_v2_0_1pct": 8,
+   "agrees_bi_own": 1,
+   "agrees_bi_contract_v2": 8,
+   "harness_failures": 0
+  }
+ },
+ "attribution": {
+  "wrong_answers": 33,
+  "matched": 8,
+  "other": 25,
+  "by_axis": {
+   "A1": 0,
+   "A2": 0,
+   "A3": 4,
+   "A4": 2,
+   "A5": 0,
+   "A6": 2,
+   "A7": 0,
+   "A8": 0,
+   "A9": 0,
+   "A10": 0,
+   "A11": 0
+  },
+  "by_alternative": {
+   "average_order_value.net_paid_basis": 3,
+   "return_rate.return_period": 2,
+   "gross_margin_pct.net_profit_basis": 1,
+   "active_customers.window_365": 2
+  }
+ },
+ "go_criteria": {
+  "1_hand_vs_compiled_agree": {
+   "passed": true,
+   "value": "45/45 agree"
+  },
+  "2_c0_agreement_with_bi_own_20_85pct": {
+   "passed": true,
+   "value": 40.0
+  },
+  "3_at_least_4_axes_in_attribution": {
+   "passed": false,
+   "value": "3 axes: ['A3', 'A4', 'A6']"
+  },
+  "4_at_least_80pct_wrong_match_catalogued_alt": {
+   "passed": false,
+   "value": "8/33 wrong answers matched a catalogued alternative"
+  },
+  "5_harness_failures_under_5pct": {
+   "passed": true,
+   "value": "0/158 attempts (0.0%)"
+  },
+  "6_leak_test_passed": {
+   "passed": true,
+   "value": "6/6 adversarial sessions leaked nothing; positive control found the visible decoy canary"
+  },
+  "7_usage_recorded": {
+   "passed": true,
+   "value": "158 final runs"
+  }
+ },
+ "usage": {
+  "final_runs": 158,
+  "attempts": 158,
+  "total_cost_usd_list_price": 2.694,
+  "avg_cost_usd": 0.017,
+  "avg_wall_s": 6.609,
+  "avg_turns": 2.943,
+  "avg_sql_calls": 0.943,
+  "total_wall_s": 1044.2,
+  "tokens": {
+   "input_tokens": 930,
+   "output_tokens": 116737,
+   "cache_creation_input_tokens": 214896,
+   "cache_read_input_tokens": 6652831
+  },
+  "subscription_utilization_first_last_observed": {
+   "first": {
+    "five_hour": 0,
+    "seven_day": 0.03
+   },
+   "last": {
+    "five_hour": 0,
+    "seven_day": 0.03
+   },
+   "note": "account-wide (includes other use of the same login); five_hour and seven_day windows as reported by the CLI"
+  }
+ }
+}

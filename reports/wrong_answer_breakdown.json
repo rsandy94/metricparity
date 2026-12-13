@@ -1,0 +1,256 @@
+{
+ "total_wrong": 33,
+ "counts": {
+  "A_catalogued_alternative": 8,
+  "A_catalogued_alternative_after_rounding": 1,
+  "C_rounding_only_correct_definition": 10,
+  "D_uncatalogued_definition": 14
+ },
+ "by_condition": {
+  "C0": {
+   "D_uncatalogued_definition": 14,
+   "C_rounding_only_correct_definition": 4,
+   "A_catalogued_alternative": 8,
+   "A_catalogued_alternative_after_rounding": 1
+  },
+  "C1": {
+   "C_rounding_only_correct_definition": 4
+  },
+  "C2": {
+   "C_rounding_only_correct_definition": 2
+  }
+ },
+ "runs": [
+  {
+   "run_id": "q05__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": "net_paid with returns not subtracted (A2xA3 combination not catalogued)"
+  },
+  {
+   "run_id": "q06__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": false,
+   "note": "net_paid with returns not subtracted (A2xA3 combination not catalogued)"
+  },
+  {
+   "run_id": "q07__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": "net_paid with returns not subtracted (A2xA3 combination not catalogued)"
+  },
+  {
+   "run_id": "q08__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": false,
+   "note": "net_paid with returns not subtracted (A2xA3 combination not catalogued)"
+  },
+  {
+   "run_id": "q12__C0__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "C_rounding_only",
+   "used_d_qoy": true,
+   "note": "orders pct change reported as 0.42 (true 0.4175)"
+  },
+  {
+   "run_id": "q12__C1__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "C_rounding_only",
+   "used_d_qoy": true,
+   "note": "orders pct change reported as 0.42 (true 0.4175)"
+  },
+  {
+   "run_id": "q12__C2__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "C_rounding_only",
+   "used_d_qoy": false,
+   "note": "orders pct change reported as 0.42 (true 0.4175)"
+  },
+  {
+   "run_id": "q13__C0__r1",
+   "final_category": "A_catalogued_alternative",
+   "mechanical_category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q14__C0__r1",
+   "final_category": "A_catalogued_alternative",
+   "mechanical_category": "A_catalogued_alternative",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q15__C0__r1",
+   "final_category": "A_catalogued_alternative",
+   "mechanical_category": "A_catalogued_alternative",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q16__C0__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": "reported -0.38 (true -0.3844)"
+  },
+  {
+   "run_id": "q18__C0__r1",
+   "final_category": "A_catalogued_alternative",
+   "mechanical_category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q19__C0__r1",
+   "final_category": "A_catalogued_alternative_after_rounding",
+   "mechanical_category": "C_rounding_only",
+   "used_d_qoy": true,
+   "note": "return rate by return-date quarter / sales by sold quarter (catalogued return_period), matches only after rounding"
+  },
+  {
+   "run_id": "q20__C0__r1",
+   "final_category": "A_catalogued_alternative",
+   "mechanical_category": "A_catalogued_alternative",
+   "used_d_qoy": true,
+   "note": null
+  },
+  {
+   "run_id": "q20__C1__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "C_rounding_only",
+   "used_d_qoy": true,
+   "note": "reported -1.14 (true -1.1358)"
+  },
+  {
+   "run_id": "q23__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": "repeat rate read as share of period customers who had bought before (returning customers)"
+  },
+  {
+   "run_id": "q24__C0__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "C_rounding_only",
+   "used_d_qoy": false,
+   "note": "reported 0.38 (true 0.3847)"
+  },
+  {
+   "run_id": "q28__C0__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "B_d_qoy_quarter_defect",
+   "used_d_qoy": true,
+   "note": "reported -0.85 (true -0.8472)"
+  },
+  {
+   "run_id": "q29__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": false,
+   "note": "new customers from customer.c_first_sales_date_sk (9522 customers in 2002 verified)"
+  },
+  {
+   "run_id": "q30__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": "new customers from customer.c_first_sales_date_sk (9522 customers in 2002 verified)"
+  },
+  {
+   "run_id": "q31__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": false,
+   "note": "new customers from customer.c_first_sales_date_sk (9522 customers in 2002 verified)"
+  },
+  {
+   "run_id": "q32__C0__r1",
+   "final_category": "A_catalogued_alternative",
+   "mechanical_category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q33__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": "margin = (SUM(net_paid)-SUM(ext_wholesale_cost))/SUM(net_paid): NULLs not aligned between columns; differs from catalogued net_profit/net_paid (verified -12.12/-12.11/-47.89)"
+  },
+  {
+   "run_id": "q33__C1__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "C_rounding_only",
+   "used_d_qoy": true,
+   "note": "margins reported to 2 decimals (-0.53 vs -0.532)"
+  },
+  {
+   "run_id": "q33__C2__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "C_rounding_only",
+   "used_d_qoy": false,
+   "note": "margins reported to 2 decimals (-0.53 vs -0.532)"
+  },
+  {
+   "run_id": "q38__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": "active = any purchase in the calendar period instead of a trailing window (21486 / 33575 verified)"
+  },
+  {
+   "run_id": "q39__C0__r1",
+   "final_category": "A_catalogued_alternative",
+   "mechanical_category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q40__C0__r1",
+   "final_category": "A_catalogued_alternative",
+   "mechanical_category": "A_catalogued_alternative",
+   "used_d_qoy": false,
+   "note": null
+  },
+  {
+   "run_id": "q41__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": "active = any purchase in the calendar period instead of a trailing window (21486 / 33575 verified)"
+  },
+  {
+   "run_id": "q43__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": "late = more than 30 days (assumed; catalogued thresholds are 3 and 14)"
+  },
+  {
+   "run_id": "q44__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": false,
+   "note": "late = more than 30 days (assumed; catalogued thresholds are 3 and 14)"
+  },
+  {
+   "run_id": "q45__C1__r1",
+   "final_category": "C_rounding_only_correct_definition",
+   "mechanical_category": "C_rounding_only",
+   "used_d_qoy": true,
+   "note": "reported -0.055 (true -0.0547)"
+  },
+  {
+   "run_id": "q45__C0__r1",
+   "final_category": "D_uncatalogued_definition",
+   "mechanical_category": "E_unexplained",
+   "used_d_qoy": true,
+   "note": "late = more than 30 days (assumed; catalogued thresholds are 3 and 14)"
+  }
+ ]
+}
