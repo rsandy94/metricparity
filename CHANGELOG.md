@@ -106,3 +106,13 @@ All design changes, fixes and drops are logged here (brief section 3, 4.3, 8).
   37 TPC-DS `d_qoy` date defect, 3 rounding only, 10 uncatalogued definitions, 1 unexplained. Diagnostics do not change any score.
 - No question, definition, catalog entry or ground-truth value was changed after seeing results. Design changes are proposed in `reports/pilot_report.md` section 6, awaiting approval.
 - Correction of a statement made during the diagnostics: an early count of "45 wrong answers explained by d_qoy" was too generous; the verified figure is 37 (SQL used d_qoy AND the number matches a d_qoy-bucketed reference).
+
+## 2026-12-13 — Run 2 setup: date-column repair (approved by Sandeep)
+- Approved design change: repair `date_dim.d_qoy` and `d_quarter_name` (wrong on 450 first-of-quarter days). `data/repair_date_dim.py`
+  writes a repaired COPY (`data/tpcds_sf1_repaired.duckdb`, git-ignored); the stock DB is kept. Only those two columns change.
+- Ground truth is unchanged: `questions/verify_on_db.py` recomputes expected, all 28 alternatives and the v2 drift values on the repaired
+  DB and finds 0 differences (answers are derived from `d_date`, not from the faulty columns).
+- NOT repaired, flagged: `d_quarter_seq` / `d_fy_quarter_seq` step on Mar 1, Jun 1, Sep 1, Dec 1 (one-month offset convention, a different oddity);
+  `d_dow` differs from DuckDB's weekday numbering on 59 pre-1901 rows. Not part of the approved change.
+- Pilot run 1 archived unchanged in `runs/pilot1/` and `reports/pilot1/` (stock DB). Run 2 is the same 158-session grid, same prompts/flags/model;
+  the date repair is the only change. Each run record now also stores `run_db_sha256`.

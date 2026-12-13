@@ -28,6 +28,12 @@ Answer format:
 - If the data cannot answer the question, call submit_answer with refused=true, no value, and explain in `definition_used`."""
 
 def sha(s): return hashlib.sha256(s.encode()).hexdigest()
+def file_sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
+RUN_DB_SHA = None
 def read(p): return open(os.path.join(ROOT, p)).read()
 
 def context(cond):
@@ -146,7 +152,7 @@ def execute(spec, qtext, log_path, lock, sleeper=None):
                     rep=spec["rep"], model=MODEL, status=status, harness_failure=(status == "harness_failure"),
                     harness_failure_reason=why, max_turns=MAX_TURNS, flags=claude_cmd("<run>")[:-1] + ["<system prompt>"],
                     system_prompt_sha256=sha(SYSTEM_PROMPT), context_sha256=sha(context(spec["condition"])),
-                    prompt_sha256=sha(prompt), logged_at=now(), **rec)
+                    prompt_sha256=sha(prompt), run_db_sha256=RUN_DB_SHA, logged_at=now(), **rec)
         os.makedirs(f"{ROOT}/runs/transcripts", exist_ok=True); os.makedirs(f"{ROOT}/runs/sql_logs", exist_ok=True)
         gzip.open(f"{ROOT}/runs/transcripts/{run_id}__a{attempt}.jsonl.gz", "wt").write(out)
         if sql_log: open(f"{ROOT}/runs/sql_logs/{run_id}__a{attempt}.jsonl", "w").write(sql_log)
@@ -185,6 +191,8 @@ def main():
     ap.add_argument("--workers", type=int, default=2); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--log", default=f"{ROOT}/runs/runs.jsonl")
     a = ap.parse_args()
+    global RUN_DB_SHA
+    RUN_DB_SHA = file_sha(f"{OPT}/tpcds_pilot.duckdb")
     qs = [json.loads(l) for l in open(f"{ROOT}/questions/pilot.jsonl")]
     qtext = {q["id"]: q["text"] for q in qs}
     specs = grid(a.grid, qs, a.conds.split(","), set(filter(None, a.ids.split(","))))
