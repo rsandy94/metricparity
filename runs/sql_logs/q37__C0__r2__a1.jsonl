@@ -1,0 +1,2 @@
+{"n": 1, "query": "with i as (select d.d_qoy q, d.d_date dt, sum(inv_quantity_on_hand) s from inventory join date_dim d on d_date_sk=inv_date_sk where d.d_year=2002 and d.d_qoy in (3,4) group by 1,2), l as (select q, s from i where dt=(select max(dt) from i i2 where i2.q=i.q)) select (select s from l where q=4)*1.0/(select s from l where q=3)*100-100, (select s from l where q=3),(select s from l where q=4)", "ok": true, "ms": 12, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

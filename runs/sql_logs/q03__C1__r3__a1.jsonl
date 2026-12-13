@@ -1,0 +1,2 @@
+{"n": 1, "query": "with s as (\nselect ss_item_sk i, ss_ext_sales_price a, ss_sold_date_sk d from store_sales\nunion all select cs_item_sk, cs_ext_sales_price, cs_sold_date_sk from catalog_sales\nunion all select ws_item_sk, ws_ext_sales_price, ws_sold_date_sk from web_sales)\nselect i_category key, sum(a) value from s join date_dim on d=d_date_sk join item on i=i_item_sk\nwhere d_year=2001 group by 1 order by 2 desc limit 5", "ok": true, "ms": 54, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

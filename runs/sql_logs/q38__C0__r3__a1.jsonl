@@ -1,0 +1,2 @@
+{"n": 1, "query": "with d as (select d_date_sk from date_dim where d_year=2002 and d_qoy=3),\nc as (select ss_customer_sk k from store_sales where ss_sold_date_sk in (select * from d)\nunion select cs_bill_customer_sk from catalog_sales where cs_sold_date_sk in (select * from d)\nunion select ws_bill_customer_sk from web_sales where ws_sold_date_sk in (select * from d))\nselect count(*) from c where k is not null", "ok": true, "ms": 15, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

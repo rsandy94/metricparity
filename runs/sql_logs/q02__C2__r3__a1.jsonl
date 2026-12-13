@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH x AS (SELECT 'store' c, ss_ext_sales_price p, ss_sold_date_sk d FROM store_sales UNION ALL SELECT 'catalog', cs_ext_sales_price, cs_sold_date_sk FROM catalog_sales UNION ALL SELECT 'web', ws_ext_sales_price, ws_sold_date_sk FROM web_sales)\nSELECT c, SUM(p) v FROM x JOIN date_dim ON d_date_sk=d WHERE d_year=2002 AND d_qoy=4 GROUP BY c ORDER BY v DESC", "ok": true, "ms": 16, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

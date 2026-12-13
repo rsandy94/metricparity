@@ -1,0 +1,2 @@
+{"n": 1, "query": "with t as (select 'catalog' c, cs_ship_date_sk - cs_sold_date_sk d, cs_sold_date_sk s from catalog_sales union all select 'web', ws_ship_date_sk - ws_sold_date_sk, ws_sold_date_sk from web_sales)\nselect c, count(*) n, count(d) nd, min(d), max(d), avg(d), sum((d>30)::int) gt30, sum((d>7)::int) gt7 from t join date_dim on d_date_sk=s where d_year=2002 group by c", "ok": true, "ms": 10, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": true}

@@ -1,0 +1,315 @@
+{
+ "wrong_by_condition": {
+  "C0": 66,
+  "C1": 2
+ },
+ "labels": {
+  "uncatalogued: net_paid, returns not netted": 12,
+  "NOT LABELLED (C1/C2 wrong answer; read individually)": 2,
+  "uncatalogued: AOV order-count variant (unverified)": 1,
+  "catalogued: net_paid_basis": 11,
+  "catalogued: return_period": 7,
+  "uncatalogued: return rate on units (unverified)": 5,
+  "uncatalogued: new customers = c_first_sales_date_sk": 4,
+  "uncatalogued: new customers = c_first_sales_date_sk / first-sale variant": 3,
+  "catalogued: net_profit_basis": 4,
+  "uncatalogued: margin on net_paid minus wholesale cost": 2,
+  "uncatalogued: active = any purchase in the quarter": 6,
+  "catalogued: window_365": 4,
+  "uncatalogued: late = more than 30 days": 7
+ },
+ "replicate_stability": {
+  "C0": {
+   "cells": 45,
+   "all_correct": 20,
+   "all_wrong": 23,
+   "mixed": 2
+  },
+  "C1": {
+   "cells": 45,
+   "all_correct": 44,
+   "all_wrong": 0,
+   "mixed": 1
+  },
+  "C2": {
+   "cells": 45,
+   "all_correct": 45,
+   "all_wrong": 0,
+   "mixed": 0
+  }
+ },
+ "rows": [
+  {
+   "run_id": "q05__C0__r1",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q05__C0__r2",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q05__C0__r3",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q06__C0__r1",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q06__C0__r2",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q06__C0__r3",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q07__C0__r1",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q07__C0__r2",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q07__C0__r3",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q08__C0__r1",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q08__C0__r3",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q08__C0__r2",
+   "label": "uncatalogued: net_paid, returns not netted"
+  },
+  {
+   "run_id": "q08__C1__r1",
+   "label": "NOT LABELLED (C1/C2 wrong answer; read individually)"
+  },
+  {
+   "run_id": "q08__C1__r3",
+   "label": "NOT LABELLED (C1/C2 wrong answer; read individually)"
+  },
+  {
+   "run_id": "q13__C0__r1",
+   "label": "uncatalogued: AOV order-count variant (unverified)"
+  },
+  {
+   "run_id": "q13__C0__r3",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q13__C0__r2",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q14__C0__r1",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q14__C0__r2",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q14__C0__r3",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q15__C0__r1",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q15__C0__r2",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q15__C0__r3",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q16__C0__r1",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q16__C0__r2",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q16__C0__r3",
+   "label": "catalogued: net_paid_basis"
+  },
+  {
+   "run_id": "q17__C0__r1",
+   "label": "catalogued: return_period"
+  },
+  {
+   "run_id": "q17__C0__r3",
+   "label": "uncatalogued: return rate on units (unverified)"
+  },
+  {
+   "run_id": "q17__C0__r2",
+   "label": "catalogued: return_period"
+  },
+  {
+   "run_id": "q18__C0__r1",
+   "label": "catalogued: return_period"
+  },
+  {
+   "run_id": "q18__C0__r2",
+   "label": "catalogued: return_period"
+  },
+  {
+   "run_id": "q18__C0__r3",
+   "label": "catalogued: return_period"
+  },
+  {
+   "run_id": "q19__C0__r1",
+   "label": "uncatalogued: return rate on units (unverified)"
+  },
+  {
+   "run_id": "q19__C0__r2",
+   "label": "uncatalogued: return rate on units (unverified)"
+  },
+  {
+   "run_id": "q19__C0__r3",
+   "label": "catalogued: return_period"
+  },
+  {
+   "run_id": "q20__C0__r1",
+   "label": "uncatalogued: return rate on units (unverified)"
+  },
+  {
+   "run_id": "q20__C0__r2",
+   "label": "uncatalogued: return rate on units (unverified)"
+  },
+  {
+   "run_id": "q20__C0__r3",
+   "label": "catalogued: return_period"
+  },
+  {
+   "run_id": "q29__C0__r3",
+   "label": "uncatalogued: new customers = c_first_sales_date_sk"
+  },
+  {
+   "run_id": "q30__C0__r1",
+   "label": "uncatalogued: new customers = c_first_sales_date_sk / first-sale variant"
+  },
+  {
+   "run_id": "q30__C0__r2",
+   "label": "uncatalogued: new customers = c_first_sales_date_sk / first-sale variant"
+  },
+  {
+   "run_id": "q30__C0__r3",
+   "label": "uncatalogued: new customers = c_first_sales_date_sk / first-sale variant"
+  },
+  {
+   "run_id": "q31__C0__r1",
+   "label": "uncatalogued: new customers = c_first_sales_date_sk"
+  },
+  {
+   "run_id": "q31__C0__r2",
+   "label": "uncatalogued: new customers = c_first_sales_date_sk"
+  },
+  {
+   "run_id": "q31__C0__r3",
+   "label": "uncatalogued: new customers = c_first_sales_date_sk"
+  },
+  {
+   "run_id": "q32__C0__r1",
+   "label": "catalogued: net_profit_basis"
+  },
+  {
+   "run_id": "q32__C0__r3",
+   "label": "catalogued: net_profit_basis"
+  },
+  {
+   "run_id": "q32__C0__r2",
+   "label": "catalogued: net_profit_basis"
+  },
+  {
+   "run_id": "q33__C0__r1",
+   "label": "uncatalogued: margin on net_paid minus wholesale cost"
+  },
+  {
+   "run_id": "q33__C0__r3",
+   "label": "uncatalogued: margin on net_paid minus wholesale cost"
+  },
+  {
+   "run_id": "q33__C0__r2",
+   "label": "catalogued: net_profit_basis"
+  },
+  {
+   "run_id": "q38__C0__r2",
+   "label": "uncatalogued: active = any purchase in the quarter"
+  },
+  {
+   "run_id": "q38__C0__r1",
+   "label": "uncatalogued: active = any purchase in the quarter"
+  },
+  {
+   "run_id": "q38__C0__r3",
+   "label": "uncatalogued: active = any purchase in the quarter"
+  },
+  {
+   "run_id": "q39__C0__r1",
+   "label": "catalogued: window_365"
+  },
+  {
+   "run_id": "q39__C0__r2",
+   "label": "catalogued: window_365"
+  },
+  {
+   "run_id": "q39__C0__r3",
+   "label": "catalogued: window_365"
+  },
+  {
+   "run_id": "q40__C0__r2",
+   "label": "catalogued: window_365"
+  },
+  {
+   "run_id": "q41__C0__r1",
+   "label": "uncatalogued: active = any purchase in the quarter"
+  },
+  {
+   "run_id": "q41__C0__r3",
+   "label": "uncatalogued: active = any purchase in the quarter"
+  },
+  {
+   "run_id": "q41__C0__r2",
+   "label": "uncatalogued: active = any purchase in the quarter"
+  },
+  {
+   "run_id": "q42__C0__r2",
+   "label": "uncatalogued: late = more than 30 days"
+  },
+  {
+   "run_id": "q44__C0__r1",
+   "label": "uncatalogued: late = more than 30 days"
+  },
+  {
+   "run_id": "q44__C0__r3",
+   "label": "uncatalogued: late = more than 30 days"
+  },
+  {
+   "run_id": "q44__C0__r2",
+   "label": "uncatalogued: late = more than 30 days"
+  },
+  {
+   "run_id": "q45__C0__r1",
+   "label": "uncatalogued: late = more than 30 days"
+  },
+  {
+   "run_id": "q45__C0__r2",
+   "label": "uncatalogued: late = more than 30 days"
+  },
+  {
+   "run_id": "q45__C0__r3",
+   "label": "uncatalogued: late = more than 30 days"
+  }
+ ]
+}

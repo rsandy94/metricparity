@@ -1,0 +1,2 @@
+{"n": 1, "query": "with q as (select i.inv_date_sk, d.d_date, i.inv_warehouse_sk w, i.inv_quantity_on_hand q from inventory i join date_dim d on d.d_date_sk=i.inv_date_sk where d.d_year=2002 and d.d_qoy=4), m as (select max(d_date) md from q) select w as key, sum(q) as value, any_value((select md from m)) md from q where d_date=(select md from m) group by w order by value desc", "ok": true, "ms": 10, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

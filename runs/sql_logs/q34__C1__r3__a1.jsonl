@@ -1,0 +1,3 @@
+{"n": 1, "query": "with u as (\nselect ss_sold_date_sk d, ss_ext_sales_price r, ss_ext_wholesale_cost c from store_sales\nunion all select cs_sold_date_sk, cs_ext_sales_price, cs_ext_wholesale_cost from catalog_sales\nunion all select ws_sold_date_sk, ws_ext_sales_price, ws_ext_wholesale_cost from web_sales)\nselect d_qoy, sum(r) rev, sum(c) cost, (sum(r)-sum(c))/sum(r)*100 gm\nfrom u join date_dim on d=d_date_sk where d_year=2002 and d_qoy in (1,2) group by d_qoy order by d_qoy", "ok": true, "ms": 18, "rows": 2, "truncated": false}
+{"n": 2, "query": "select (-16.035179045476287 - -17.00221408572454)/(-17.00221408572454)*100 v", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

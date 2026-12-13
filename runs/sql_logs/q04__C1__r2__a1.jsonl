@@ -1,0 +1,2 @@
+{"n": 1, "query": "with s as (select ss_sold_date_sk d, ss_ext_sales_price p from store_sales union all select cs_sold_date_sk, cs_ext_sales_price from catalog_sales union all select ws_sold_date_sk, ws_ext_sales_price from web_sales)\nselect sum(case when d_qoy=2 then p end) q2, sum(case when d_qoy=3 then p end) q3, (sum(case when d_qoy=3 then p end)/sum(case when d_qoy=2 then p end)-1)*100 pct from s join date_dim on d=d_date_sk where d_year=2002 and d_qoy in (2,3)", "ok": true, "ms": 15, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

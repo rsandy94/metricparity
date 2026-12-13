@@ -127,3 +127,11 @@ All design changes, fixes and drops are logged here (brief section 3, 4.3, 8).
 - Run-to-run noise (`scoring/run_noise.py`): on the non-quarter questions, 50 of 54 answers were identical between runs and 2 of 51 correctness flags flipped (q29 C0, q24 C1). Runs are single samples, so small differences are within noise.
 - Cost: run 2 list-price total $2.694 vs $8.96 in run 1. Cause not verified (possibly prompt-cache state).
 - Nothing else changed. Questions, catalog, contract and ground truth untouched. Proposals remain unapproved.
+
+## 2026-12-13 — Run 3 (approved by Sandeep: do-not-round prompt line, 3 repetitions, quarter-seq repair)
+- Changes vs run 2, and only these: (a) one added answer-format line "Do not round. Submit numbers exactly as your query returns them, at full precision." (system prompt sha changed);
+  (b) 3 repetitions per cell (run ids `__r1..r3`; 474 sessions); (c) `d_quarter_seq` and `d_fy_quarter_seq` recomputed as (year-1900)*4+quarter via `data/repair_date_dim.py --quarter-seq`
+  (24,400 rows changed; d_qoy/d_quarter_name repair kept). Ground truth re-verified on the new DB copy: 0 differences. Run DB sha256 starts 7badd9c7e993.
+- Run 2 archived in `runs/pilot2/`, `reports/pilot2/`. Harness got `--reps`. Scoring tolerances, questions, catalog, contract unchanged. Catalog extension was NOT approved and NOT done.
+- Results: `reports/pilot_report.md` (run 3). 474 sessions, 0 harness failures, list-price cost $16.11.
+- `scoring/breakdown_run3.py` is new; its labels for uncatalogued answers come from reading each answer's own definition_used and are not SQL-verified in run 3.
