@@ -15,6 +15,10 @@ ap.add_argument("--log", required=True)
 ap.add_argument("--timeout", type=float, default=30.0)
 ap.add_argument("--row-cap", type=int, default=200)
 args = ap.parse_args()
+# The model under test can only reach this process through SQL, and external access is off below. Still drop any
+# credential the parent Claude Code process holds, so nothing secret is in this process at all.
+for _k in ("ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN"):
+    os.environ.pop(_k, None)
 
 con = duckdb.connect(args.db, read_only=True)
 con.execute("SET enable_external_access=false")   # no file/URL readers, no ATTACH of other files, no COPY out

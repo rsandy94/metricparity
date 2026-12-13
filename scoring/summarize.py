@@ -26,6 +26,13 @@ def main(log=f"{R}/runs/runs.jsonl", questions=f"{R}/questions/pilot.jsonl", bi_
     python scoring/summarize.py runs/runs.jsonl questions/archive/pilot_runs1-3.jsonl bi_consumer/archive/bi_answers_runs1-3.json"""
     tag = os.path.basename(log)[:-6]
     sfx = "" if tag == "runs" else f"_{tag}"
+    # full run: runs/<model tag>/runs.jsonl -> runs/<tag>/scored.jsonl, reports/<tag>/tables.json, reports/<tag>/leak_test.json
+    parent = os.path.basename(os.path.dirname(os.path.abspath(log)))
+    per_model = tag == "runs" and parent != "runs"
+    scored_path = f"{os.path.dirname(os.path.abspath(log))}/scored.jsonl" if per_model else f"{R}/runs/scored{sfx}.jsonl"
+    rep_dir = f"{R}/reports/{parent}" if per_model else f"{R}/reports"
+    tables_path = f"{rep_dir}/tables.json" if per_model else f"{R}/reports/pilot_tables{sfx}.json"
+    os.makedirs(rep_dir, exist_ok=True)
     attempts = load_jsonl(log)
     qs = {q["id"]: q for q in load_jsonl(questions)}
     bi = json.load(open(bi_path))
@@ -43,7 +50,7 @@ def main(log=f"{R}/runs/runs.jsonl", questions=f"{R}/questions/pilot.jsonl", bi_
         for w in worlds: scored.append(score_run(r, q, bi, w))
         if r["arm"] == "main" and r["condition"] == "C1" and q["drift"]:       # stale-glossary arm of the drift test
             s = score_run(r, q, bi, "v2"); s["arm"] = "drift_stale"; scored.append(s)
-    with open(f"{R}/runs/scored{sfx}.jsonl", "w") as f:
+    with open(scored_path, "w") as f:
         for s in scored: f.write(json.dumps(s) + "\n")
 
     def count(rows, **kw):
@@ -89,9 +96,10 @@ def main(log=f"{R}/runs/runs.jsonl", questions=f"{R}/questions/pilot.jsonl", bi_
     c0 = [s for s in scored if s["arm"] == "main" and s["condition"] == "C0" and s["answerable"] and not s["harness_failure"]]
     c0_agree = (sum(1 for s in c0 if s["agrees_bi_own"]) / len(c0)) if c0 else None
     gt = json.load(open(f"{R}/reports/ground_truth_check.json"))
-    leak = json.load(open(f"{R}/reports/leak_test.json")) if os.path.exists(f"{R}/reports/leak_test.json") else None
+    leak = json.load(open(f"{rep_dir}/leak_test.json")) if os.path.exists(f"{rep_dir}/leak_test.json") else None
     n_att = len(attempts); n_hf = sum(1 for a in attempts if a["harness_failure"])
-    usage_ok = bool(finals) and all(r.get("usage", {}).get("output_tokens") is not None and r.get("cost_usd") is not None for r in finals if not r["harness_failure"])
+    def cost(r): return r.get("provider_cost_usd") if r.get("provider", "anthropic") == "openrouter" else r.get("cost_usd")
+    usage_ok = bool(finals) and all(r.get("usage", {}).get("output_tokens") is not None and cost(r) is not None for r in finals if not r["harness_failure"])
     crit = {
         "1_hand_vs_compiled_agree": dict(passed=gt["n_disagree"] == 0, value=f"{gt['n_answerable'] - gt['n_disagree']}/{gt['n_answerable']} agree"),
         "2_c0_agreement_with_bi_own_20_85pct": dict(passed=(c0_agree is not None and 0.20 <= c0_agree <= 0.85), value=None if c0_agree is None else round(100 * c0_agree, 1)),
@@ -107,6 +115,10 @@ def main(log=f"{R}/runs/runs.jsonl", questions=f"{R}/questions/pilot.jsonl", bi_
         v = [r[k] for r in done if r.get(k) is not None]; return round(sum(v) / len(v), 3) if v else None
     usage = dict(final_runs=len(finals), attempts=n_att, total_cost_usd_list_price=round(sum(r.get("cost_usd") or 0 for r in finals), 3),
                  avg_cost_usd=avg("cost_usd"), avg_wall_s=avg("wall_s"), avg_turns=avg("num_turns"), avg_sql_calls=avg("sql_calls"),
+                 provider_billed_cost_usd=round(sum(r.get("provider_cost_usd") or 0 for r in attempts), 4) if any(r.get("provider") == "openrouter" for r in attempts) else None,
+                 provider_cost_missing_attempts=sum(1 for r in attempts if r.get("provider") == "openrouter" and r.get("provider_cost_usd") is None),
+                 served_by=sorted({h for r in attempts for h in (r.get("served_by") or [])}) or None,
+                 models=sorted({r.get("model") for r in attempts}),
                  total_wall_s=round(sum(r.get("wall_s") or 0 for r in attempts), 1),
                  tokens={k: sum((r.get("usage") or {}).get(k) or 0 for r in finals) for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")})
     rl = sorted([(r["started_at"], r["rate_limit_utilization"]) for r in attempts if r.get("rate_limit_utilization")])
@@ -114,7 +126,7 @@ def main(log=f"{R}/runs/runs.jsonl", questions=f"{R}/questions/pilot.jsonl", bi_
         note="account-wide (includes other use of the same login); five_hour and seven_day windows as reported by the CLI")
     tables = dict(per_condition=per_cond, drift=drift, attribution=dict(wrong_answers=len(wrong), matched=matched_wrong, other=other, matched_preregistered=matched_pre,
                   by_axis={a: axis_ct.get(a, 0) for a in AXES}, by_alternative=dict(alt_ct)), go_criteria=crit, usage=usage)
-    json.dump(tables, open(f"{R}/reports/pilot_tables{sfx}.json", "w"), indent=1)
+    json.dump(tables, open(tables_path, "w"), indent=1)
     print(json.dumps(tables, indent=1))
 
 if __name__ == "__main__":

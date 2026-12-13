@@ -4,8 +4,20 @@ Each run: fresh per-run folder -> `claude -p` (headless) inside /opt/mp/sandbox.
 repo/root/tmp hidden), built-in tools off, a strict MCP config exposing only run_sql and submit_answer.
 Resumable: runs/runs.jsonl is append-only; finished run_ids are skipped on restart.
 Usage: python harness/harness.py --grid main|drift|all [--ids q01,q02] [--conds C0,C1,C2,C2spec] [--drift-conds C2v2,C2specv2] [--reps 3] [--workers 2] [--limit N]
+       [--model claude-sonnet-5-5] [--provider anthropic|openrouter] [--tag NAME] [--questions questions/pilot.jsonl] [--max-cost USD]
+
+Providers:
+  anthropic   (default) the outer session's own Claude sign-in, as in the pilot.
+  openrouter  Claude Code pointed at OpenRouter's Anthropic-compatible endpoint. Needs OPENROUTER_API_KEY in the outer
+              environment. Pin one host per model with an OpenRouter preset (provider order = one host, fallbacks off)
+              and pass it as --model @preset/<name>. After each session the harness asks OpenRouter's generation endpoint
+              which host served each model call and what it cost, and logs both (served_by, provider_cost_usd).
+--tag keeps each model's runs apart: log runs/<tag>/runs.jsonl, transcripts runs/<tag>/transcripts, sql logs runs/<tag>/sql_logs.
+--max-cost stops the grid once the logged cost in this log (provider cost for openrouter, Claude Code's list-price
+              cost for anthropic) reaches the cap; rerun the same command after raising it to resume.
 """
 import argparse, gzip, hashlib, json, os, shutil, subprocess, sys, threading, time, uuid, datetime as dt
+import urllib.request, urllib.parse, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,6 +28,22 @@ MAX_ATTEMPTS = 2           # first try + one retry, only for harness failures
 RUNS_DIR = "/srv/mp_runs"
 OPT = "/opt/mp"
 TOOLS = ["mcp__mp__run_sql", "mcp__mp__submit_answer"]
+PROVIDER = "anthropic"
+OPENROUTER_BASE = "https://openrouter.ai/api"
+OPENROUTER_KEY_ENV = "OPENROUTER_API_KEY"
+OUT = f"{ROOT}/runs"       # per-tag output dir, set by configure()
+QFILE = "questions/pilot.jsonl"
+
+def configure(model=None, provider="anthropic", tag=None):
+    """Set the model under test, its provider and the output folder. Used by harness.py and leak_test.py."""
+    global MODEL, PROVIDER, OUT
+    if model: MODEL = model
+    if provider not in ("anthropic", "openrouter"): raise ValueError(provider)
+    if provider == "openrouter" and not os.environ.get(OPENROUTER_KEY_ENV):
+        sys.exit(f"--provider openrouter needs {OPENROUTER_KEY_ENV} in the environment")
+    PROVIDER = provider
+    OUT = f"{ROOT}/runs/{tag}" if tag else f"{ROOT}/runs"
+    return OUT
 
 SYSTEM_PROMPT = """You are a data analyst answering a business question from a DuckDB database. Use the run_sql tool to query it and finish by calling submit_answer exactly once. You have at most 15 turns, so do not waste them.
 
@@ -35,6 +63,7 @@ def file_sha(path):
         for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
     return h.hexdigest()
 RUN_DB_SHA = None
+QFILE_SHA = None
 def read(p): return open(os.path.join(ROOT, p)).read()
 
 def context(cond):
@@ -74,7 +103,35 @@ def child_env(run_dir):
     for k in CA_VARS: env[k] = f"{OPT}/ca-bundle.crt"
     env["HOME"] = f"{run_dir}/home"
     env["PATH"] = f"/opt/node22/bin:{os.path.dirname(sys.executable)}:/usr/local/bin:/usr/bin:/bin"
+    key = env.pop(OPENROUTER_KEY_ENV, None)      # never visible under its own name inside the sandbox
+    if PROVIDER == "openrouter":
+        env["ANTHROPIC_BASE_URL"] = OPENROUTER_BASE   # Claude Code appends /v1/messages
+        env["ANTHROPIC_AUTH_TOKEN"] = key
+        env["ANTHROPIC_API_KEY"] = ""                 # must be blank so the auth token is used
+        for k in ("CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_CUSTOM_HEADERS"):
+            env.pop(k, None)                          # outer cloud-session sign-in must not override the OpenRouter endpoint
+        for k in ("ANTHROPIC_DEFAULT_SONNET_MODEL", "ANTHROPIC_DEFAULT_OPUS_MODEL", "ANTHROPIC_DEFAULT_HAIKU_MODEL", "ANTHROPIC_SMALL_FAST_MODEL"):
+            env[k] = MODEL                            # any background call also goes to the model under test, never to a Claude model
+        env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
     return env
+
+def openrouter_generations(ids, tries=4):
+    """Ask OpenRouter which host served each model call and what it cost. Missing data is logged as missing, never filled in."""
+    key = os.environ.get(OPENROUTER_KEY_ENV); out = []
+    for gid in ids:
+        rec = dict(id=gid, ok=False)
+        for i in range(tries):
+            try:
+                req = urllib.request.Request(f"{OPENROUTER_BASE}/v1/generation?" + urllib.parse.urlencode({"id": gid}),
+                                             headers={"Authorization": f"Bearer {key}"})
+                d = json.load(urllib.request.urlopen(req, timeout=30)).get("data") or {}
+                rec = dict(id=gid, ok=True, **{k: d.get(k) for k in ("provider_name", "model", "total_cost", "native_tokens_prompt",
+                           "native_tokens_completion", "native_tokens_reasoning", "native_tokens_cached", "finish_reason", "cache_discount")})
+                break
+            except (urllib.error.URLError, ValueError, TimeoutError) as e:
+                rec["error"] = str(e)[:200]; time.sleep(2 * (i + 1))   # the record can take a moment to appear
+        out.append(rec)
+    return out
 
 def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=False, max_turns=MAX_TURNS, cmd_mod=None, env_extra=None):
     """One isolated session. Returns (record_fields, raw_stdout)."""
@@ -113,6 +170,10 @@ def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=F
     rl = [e["rate_limit_info"] for e in events if e.get("type") == "rate_limit_event" and e.get("rate_limit_info")]
     rate = {w: v.get("utilization") for w, v in (rl[-1].get("unifiedWindows") or {}).items()} if rl else None
     usage = (res or {}).get("usage", {})
+    gen_ids = list(dict.fromkeys(e["message"]["id"] for e in events if e.get("type") == "assistant" and (e.get("message") or {}).get("id")))
+    gens = openrouter_generations(gen_ids) if PROVIDER == "openrouter" else None
+    served_by = sorted({g["provider_name"] for g in gens if g.get("provider_name")}) if gens else None
+    provider_cost = round(sum(g["total_cost"] or 0 for g in gens), 6) if gens and all(g["ok"] for g in gens) else None
     rec = dict(started_at=started, wall_s=round(wall, 2), exit_code=rc, timed_out=timed_out,
                init_ok=init_ok, tools=tools_seen, mcp_status=mcp_status,
                result_subtype=(res or {}).get("subtype"), terminal_reason=(res or {}).get("terminal_reason"),
@@ -120,13 +181,15 @@ def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=F
                num_turns=(res or {}).get("num_turns"), cost_usd=(res or {}).get("total_cost_usd"),
                duration_ms=(res or {}).get("duration_ms"), duration_api_ms=(res or {}).get("duration_api_ms"),
                usage={k: usage.get(k) for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")},
+               provider=PROVIDER, served_by=served_by, provider_cost_usd=provider_cost, generations=gens,
                rate_limit_utilization=rate, session_id=(res or {}).get("session_id"), answer=answer, sql_calls=sql_log.count('"query"'),
                stderr_tail=err[-400:] if err else "")
     if not keep_dir:
         shutil.rmtree(run_dir, ignore_errors=True)
     return rec, out, sql_log
 
-RATE_WORDS = ("usage limit", "rate limit", "rate_limit", "limit reached", "overloaded", "429")
+RATE_WORDS = ("usage limit", "rate limit", "rate_limit", "limit reached", "overloaded", "429",
+              "insufficient credits", "402", "payment required")   # out of OpenRouter credit: stop, don't count as a failure
 
 def classify(rec):
     """-> (status, harness_failure_reason|None). Turn-cap and no-answer are model outcomes, not harness failures."""
@@ -152,19 +215,28 @@ def execute(spec, qtext, log_path, lock, sleeper=None):
         rec, out, sql_log = run_session(f"{run_id}__a{attempt}", prompt)
         status, why = classify(rec)
         full = dict(run_id=run_id, attempt=attempt, question_id=spec["qid"], condition=spec["condition"], arm=spec["arm"],
-                    rep=spec["rep"], model=MODEL, status=status, harness_failure=(status == "harness_failure"),
+                    rep=spec["rep"], model=MODEL, questions_file=QFILE, questions_sha256=QFILE_SHA, status=status, harness_failure=(status == "harness_failure"),
                     harness_failure_reason=why, max_turns=MAX_TURNS, flags=claude_cmd("<run>")[:-1] + ["<system prompt>"],
                     system_prompt_sha256=sha(SYSTEM_PROMPT), context_sha256=sha(context(spec["condition"])),
                     prompt_sha256=sha(prompt), run_db_sha256=RUN_DB_SHA, logged_at=now(), **rec)
-        os.makedirs(f"{ROOT}/runs/transcripts", exist_ok=True); os.makedirs(f"{ROOT}/runs/sql_logs", exist_ok=True)
-        gzip.open(f"{ROOT}/runs/transcripts/{run_id}__a{attempt}.jsonl.gz", "wt").write(out)
-        if sql_log: open(f"{ROOT}/runs/sql_logs/{run_id}__a{attempt}.jsonl", "w").write(sql_log)
+        os.makedirs(f"{OUT}/transcripts", exist_ok=True); os.makedirs(f"{OUT}/sql_logs", exist_ok=True)
+        gzip.open(f"{OUT}/transcripts/{run_id}__a{attempt}.jsonl.gz", "wt").write(out)
+        if sql_log: open(f"{OUT}/sql_logs/{run_id}__a{attempt}.jsonl", "w").write(sql_log)
         with lock, open(log_path, "a") as f:
             f.write(json.dumps(full) + "\n")
-        print(f"{run_id} a{attempt} {status} turns={rec['num_turns']} cost={rec['cost_usd']} wall={rec['wall_s']}s {why or ''}", flush=True)
+        print(f"{run_id} a{attempt} {status} turns={rec['num_turns']} cost={run_cost(full)} served_by={rec['served_by']} wall={rec['wall_s']}s {why or ''}", flush=True)
+        if COST_CAP is not None:
+            with lock: SPENT[0] += run_cost(full) or 0
+            if SPENT[0] >= COST_CAP: raise Stop(f"cost cap ${COST_CAP} reached (${SPENT[0]:.2f} logged)")
         if status == "rate_limited": raise Stop(run_id)
         if status != "harness_failure": return
     return
+
+COST_CAP = None; SPENT = [0.0]
+
+def run_cost(r):
+    """Cost of one logged attempt: what OpenRouter billed, or Claude Code's list-price figure for Anthropic runs."""
+    return r.get("provider_cost_usd") if r.get("provider", "anthropic") == "openrouter" else r.get("cost_usd")
 
 def done_ids(log_path):
     done, attempts = set(), {}
@@ -196,11 +268,23 @@ def main():
     ap.add_argument("--ids", default=""); ap.add_argument("--conds", default="C0,C1,C2")
     ap.add_argument("--drift-conds", default="C2v2")   # e.g. C2v2,C2specv2
     ap.add_argument("--reps", type=int, default=1); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--log", default=f"{ROOT}/runs/runs.jsonl")
+    ap.add_argument("--log", default=None, help="default: runs/<tag>/runs.jsonl, or runs/runs.jsonl without --tag")
+    ap.add_argument("--model", default=MODEL); ap.add_argument("--provider", default="anthropic", choices=["anthropic", "openrouter"])
+    ap.add_argument("--tag", default=None); ap.add_argument("--questions", default="questions/pilot.jsonl")
+    ap.add_argument("--max-cost", type=float, default=None)
     a = ap.parse_args()
-    global RUN_DB_SHA
+    global RUN_DB_SHA, COST_CAP, QFILE, QFILE_SHA
+    out_dir = configure(a.model, a.provider, a.tag)
+    a.log = a.log or f"{out_dir}/runs.jsonl"
+    os.makedirs(os.path.dirname(a.log), exist_ok=True)
     RUN_DB_SHA = file_sha(f"{OPT}/tpcds_pilot.duckdb")
-    qs = [json.loads(l) for l in open(f"{ROOT}/questions/pilot.jsonl")]
+    COST_CAP = a.max_cost
+    if os.path.exists(a.log):
+        SPENT[0] = sum(run_cost(json.loads(l)) or 0 for l in open(a.log))
+    print(f"model={MODEL} provider={PROVIDER} log={a.log} spent_so_far=${SPENT[0]:.2f} cap={COST_CAP}", flush=True)
+    if COST_CAP is not None and SPENT[0] >= COST_CAP: sys.exit("cost cap already reached; raise --max-cost to continue")
+    QFILE = a.questions; QFILE_SHA = file_sha(os.path.join(ROOT, QFILE))
+    qs = [json.loads(l) for l in open(os.path.join(ROOT, a.questions))]
     qtext = {q["id"]: q["text"] for q in qs}
     specs = grid(a.grid, qs, a.conds.split(","), set(filter(None, a.ids.split(","))), a.reps, tuple(a.drift_conds.split(",")))
     done = done_ids(a.log)
@@ -212,7 +296,7 @@ def main():
         if stop.is_set(): return
         try: execute(s, qtext[s["qid"]], a.log, lock)
         except Stop as e:
-            stop.set(); print("RATE LIMITED at", e, "- stopping; rerun the same command to resume", flush=True)
+            stop.set(); print("STOPPED at", e, "- rate limit, credit or cost cap; rerun the same command to resume", flush=True)
     with ThreadPoolExecutor(a.workers) as ex: list(ex.map(work, todo))
 
 if __name__ == "__main__":
