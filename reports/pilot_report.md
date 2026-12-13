@@ -27,10 +27,10 @@ Contract v2: 24/24 correct. Stale glossary: 3/24 correct — all three are q45, 
 Catalogued (26): net_paid AOV 11, return-period return rate 7, net-profit margin 4, 365-day active 4.
 Uncatalogued (40, C0 only; labels from each answer's own definition_used, not SQL-verified this run): net_paid without returns 12, late > 30 days 7, active = any purchase in the quarter 6,
 return rate on units 5, new customers from c_first_sales_date_sk 7 (4 + 3 variant), margin on net_paid minus wholesale cost 2, AOV order-count variant 1.
-Rounding: with the do-not-round line, 15 of the 68 wrong answers are still within 5% of expected, but the pilot did not separately check whether any is a pure rounding artefact; the 7 within 1% are the q08 C1 runs and q17/q18/q38/q41 style near-misses.
+Rounding: 15 of the 68 wrong answers are within 5% of expected and 7 within 1% (q08 C1, q17, q18, q38, q41 runs). I did not check whether any is a pure rounding artefact; the near-misses I read (q17, q38, q41) used different definitions, not rounded values.
 
 ## 6. Run 2 → run 3
-C1 and C2 rose to 133/135 and 135/135 correct; C0 correct rose from 37.8% (17/45) to 47.4% (64/135). Part of the C0 change may be sampling: run 2 was one sample per cell and the run-2 noise check showed flips of ~4% of cells.
+C1 and C2 rose to 133/135 and 135/135 correct; C0 correct rose from 37.8% (17/45) to 47.4% (64/135). Part of the C0 change may be sampling: run 2 was one sample per cell and the run-2 noise check on non-quarter questions found 2 of 51 correctness flips.
 The effect of the prompt line alone cannot be separated from the quarter-seq repair, but no question uses the quarter-seq columns.
 
 ## 7. Caveats
