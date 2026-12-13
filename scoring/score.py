@@ -101,6 +101,8 @@ def score_run(run, q, bi, world="v1"):
     bi_contract = (bi["bi_contract_v1"] if world == "v1" else bi["bi_contract_v2"])[q["id"]]
     out["agrees_bi_own"] = bool(got and match_q(ans, bi["bi_own"][q["id"]], 0.001))
     out["agrees_bi_contract"] = bool(got and match_q(ans, bi_contract, 0.001))
+    if "bi_stress" in bi:   # pilot's deliberate alternatives, kept as a labelled stress-test dashboard (absent in pilot BI files)
+        out["agrees_bi_stress"] = bool(got and match_q(ans, bi["bi_stress"][q["id"]], 0.001))
     out["unit_x100"] = bool(got and unit_x100(ans, exp))
     out["wrong"] = bool(got and not out["correct_0.001"])
     if out["wrong"] and world == "v2" and match_q(ans, q["expected"], 0.001):

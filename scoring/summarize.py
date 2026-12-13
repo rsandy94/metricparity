@@ -58,6 +58,7 @@ def main(log=f"{R}/runs/runs.jsonl", questions=f"{R}/questions/pilot.jsonl", bi_
             correct_0_1pct=count(ans, **{"correct_0.001": True}), correct_1pct=count(ans, **{"correct_0.01": True}),
             correct_5pct=count(ans, **{"correct_0.05": True}),
             agrees_bi_own=count(ans, agrees_bi_own=True), agrees_bi_contract=count(ans, agrees_bi_contract=True),
+            agrees_bi_stress=count(ans, agrees_bi_stress=True),
             correct_refusals_oos=count(oos, correct_refusal=True), false_refusals_answerable=count(ans, false_refusal=True),
             turn_cap_hits=count(rows, turn_cap_hit=True), no_submission=count(rows, no_submission=True),
             harness_failures=count(rows, harness_failure=True), unit_x100_diagnostic=count(ans, unit_x100=True))
