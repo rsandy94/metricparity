@@ -22,7 +22,17 @@ Scope (approved by Sandeep 2026-12-13): 100 questions in `questions/full.jsonl`,
 ## Setup in each session
 ```
 git fetch origin && git checkout main && git pull
-bash harness/install_runner.sh          # same run DB build as run 3 (quarter columns repaired)
+sha256sum questions/full.jsonl          # must match the SHA-256 in CHANGELOG.md
+# database (git-ignored, so rebuild it): TPC-DS SF1 + the two date_dim repairs, exactly as for run 3
+python3 -m venv .venv && .venv/bin/pip install -q duckdb==2.0.1 PyYAML==6.0.4
+mkdir -p /tmp/ext && curl -sS -o /tmp/ext/tpcds.duckdb_extension.gz https://extensions.duckdb.org/v2.0.1/linux_amd64/tpcds.duckdb_extension.gz && gunzip -f /tmp/ext/tpcds.duckdb_extension.gz
+sha256sum /tmp/ext/tpcds.duckdb_extension   # must be dfbad88e0d557e03e97014b0cd8284da6d1870e9b51ef3d8b597a81b3d4a8d6c
+.venv/bin/python data/generate_tpcds.py /tmp/ext/tpcds.duckdb_extension data/tpcds_sf1_stock.duckdb
+.venv/bin/python data/repair_date_dim.py data/tpcds_sf1_stock.duckdb data/tpcds_sf1.duckdb --quarter-seq
+# answer keys must reproduce on this database: rebuild the BI answers to a scratch file and compare
+.venv/bin/python -c "import sys; sys.path.insert(0,'.'); from bi_consumer.run_bi import main; main(questions='questions/full.jsonl', out='/tmp/bi_check.json')"
+cmp /tmp/bi_check.json bi_consumer/bi_answers_full.json && echo "ANSWER KEYS REPRODUCE"   # stop if they differ
+bash harness/install_runner.sh          # runner toolchain + read-only run DB in /opt/mp
 python -I harness/test_harness.py       # offline, must print "harness tests passed"
 ```
 
