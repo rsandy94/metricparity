@@ -1,7 +1,29 @@
-# BI-own (status quo): a dashboard built by a separate team. Canonical definition for every metric
-# except these four, which use the named catalog alternative. Fixed before any run (brief 4.4).
+# BI-own: chosen blind by BI Analytics Team on 2026-12-13 (not stated (as submitted by Sandeep in the project thread)) via bi_consumer/independent_pick.
+# Canonical definition for every metric not listed. Pilot version: bi_consumer/archive/bi_own_pilot.yaml
 alternatives:
-  net_revenue: return_date
-  return_rate: return_period
-  active_customers: window_365
-  ending_inventory_units: avg_snapshots
+  active_customers: purchase_in_period
+rationale:
+  gross_revenue: Aggregates extended sales price across all three retail channels
+    (store, catalog, and web) by sale date.
+  net_revenue: Matches returns of a period's sales back to the sale period so revenue
+    and return deductions align.
+  orders: Counts distinct transactions across store tickets, catalog orders, and web
+    orders rather than individual line items.
+  average_order_value: Divides gross extended sales price by distinct order count
+    across channels for a consistent top-line order metric.
+  return_rate: Aligns returned dollar value to the period of the original sale to
+    measure true return rate on that cohort's sales.
+  active_customers: Defines active customers as bill-to customers who placed a purchase
+    during the reporting period itself.
+  new_customers: Identifies customers whose very first purchase across any channel
+    occurs in the current period.
+  repeat_purchase_rate: Measures the share of active customers in the period who placed
+    two or more distinct orders within that period.
+  discount_rate: Computes total promotional discount divided by total list price while
+    excluding coupons.
+  gross_margin_pct: Calculates gross margin as extended sales price minus wholesale
+    cost divided by extended sales price.
+  ending_inventory_units: Takes units on hand from the final weekly inventory snapshot
+    within the period rather than summing or averaging snapshots.
+  late_shipment_rate: Evaluates the share of catalog and web sales lines shipped more
+    than 7 days after the sale date.

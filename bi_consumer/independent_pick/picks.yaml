@@ -1,41 +1,53 @@
-# Filled in by the independent picker. See worksheet.md.
-picker: ''
-date: ''
-relation_to_author: ''
+# Filled in by the independent picker. See worksheet.md. Submitted via Sandeep, 2026-12-13.
+picker: BI Analytics Team
+date: '2026-12-13'
+relation_to_author: not stated (as submitted by Sandeep in the project thread)
 picks:
   gross_revenue:
-    letter: ''
-    why: ''
+    letter: D
+    why: Aggregates extended sales price across all three retail channels (store,
+      catalog, and web) by sale date.
   net_revenue:
-    letter: ''
-    why: ''
+    letter: A
+    why: Matches returns of a period's sales back to the sale period so revenue and
+      return deductions align.
   orders:
-    letter: ''
-    why: ''
+    letter: B
+    why: Counts distinct transactions across store tickets, catalog orders, and web
+      orders rather than individual line items.
   average_order_value:
-    letter: ''
-    why: ''
+    letter: A
+    why: Divides gross extended sales price by distinct order count across channels
+      for a consistent top-line order metric.
   return_rate:
-    letter: ''
-    why: ''
+    letter: B
+    why: Aligns returned dollar value to the period of the original sale to measure
+      true return rate on that cohort's sales.
   active_customers:
-    letter: ''
-    why: ''
+    letter: B
+    why: Defines active customers as bill-to customers who placed a purchase during
+      the reporting period itself.
   new_customers:
-    letter: ''
-    why: ''
+    letter: C
+    why: Identifies customers whose very first purchase across any channel occurs
+      in the current period.
   repeat_purchase_rate:
-    letter: ''
-    why: ''
+    letter: B
+    why: Measures the share of active customers in the period who placed two or more
+      distinct orders within that period.
   discount_rate:
-    letter: ''
-    why: ''
+    letter: B
+    why: Computes total promotional discount divided by total list price while excluding
+      coupons.
   gross_margin_pct:
-    letter: ''
-    why: ''
+    letter: D
+    why: Calculates gross margin as extended sales price minus wholesale cost divided
+      by extended sales price.
   ending_inventory_units:
-    letter: ''
-    why: ''
+    letter: A
+    why: Takes units on hand from the final weekly inventory snapshot within the period
+      rather than summing or averaging snapshots.
   late_shipment_rate:
-    letter: ''
-    why: ''
+    letter: E
+    why: Evaluates the share of catalog and web sales lines shipped more than 7 days
+      after the sale date.
