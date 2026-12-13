@@ -1,0 +1,7 @@
+# BI-own (status quo): a dashboard built by a separate team. Canonical definition for every metric
+# except these four, which use the named catalog alternative. Fixed before any run (brief 4.4).
+alternatives:
+  net_revenue: return_date
+  return_rate: return_period
+  active_customers: window_365
+  ending_inventory_units: avg_snapshots
