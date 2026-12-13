@@ -1,4 +1,4 @@
-# BI-own: chosen blind by BI Analytics Team on 2026-12-13 (not stated (as submitted by Sandeep in the project thread)) via bi_consumer/independent_pick.
+# BI-own: chosen blind by BI Analytics Team on 2026-12-13 (friend of the author, picked independently (per Sandeep, 2026-12-13)) via bi_consumer/independent_pick.
 # Canonical definition for every metric not listed. Pilot version: bi_consumer/archive/bi_own_pilot.yaml
 alternatives:
   active_customers: purchase_in_period
