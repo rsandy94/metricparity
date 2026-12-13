@@ -57,17 +57,21 @@ def run_sql(query: str) -> str:
 
 @mcp.tool()
 def submit_answer(definition_used: str, refused: bool = False, value: Optional[float] = None,
-                  rows: Optional[list[dict]] = None) -> str:
+                  rows: Optional[list[dict]] = None, current_value: Optional[float] = None,
+                  prior_value: Optional[float] = None) -> str:
     """Submit the final answer. Call exactly once, when done.
     - value: the number, for a single-number answer (including percent changes).
     - rows: for breakdowns and top-N, a list of {"key": <label>, "value": <number>}.
     - definition_used: one or two sentences saying how you defined the metric (tables, columns, filters).
+    - current_value, prior_value: for a percent change between two periods, the metric's value in the later
+      (current) and the earlier (prior) period; value is then the percent change.
     - refused: true if the database cannot answer the question (then give no value/rows and explain in definition_used)."""
     with lock:
         if state["submitted"]:
             return "An answer was already recorded; it is final."
         state["submitted"] = True
-    rec = {"value": value, "rows": rows, "definition_used": definition_used, "refused": refused,
+    parts = None if current_value is None and prior_value is None else {"current": current_value, "prior": prior_value}
+    rec = {"value": value, "rows": rows, "parts": parts, "definition_used": definition_used, "refused": refused,
            "sql_calls": state["sql_calls"], "submitted_at": time.time()}
     with open(args.out, "w") as f:
         json.dump(rec, f, default=str)

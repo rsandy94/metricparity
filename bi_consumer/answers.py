@@ -1,7 +1,7 @@
 """Shared answer shaping. A query spec is:
   {metric, template: single|breakdown|topn|pop, period:{start,end}, dim, top_n, compare:{start,end}|None}
 An answer is {"value": float} (single, pop) or {"rows": [{"key": str, "value": float}, ...]}.
-pop value = (current / prior - 1) * 100.
+pop value = (current / prior - 1) * 100; pop answers also carry "parts": {"current", "prior"} (the metric in each period).
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -30,7 +30,7 @@ def evaluate(rows_fn, q):
         c = q["compare"]
         cur = _scalar(rows_fn(p["start"], p["end"], None, None))
         pri = _scalar(rows_fn(c["start"], c["end"], None, None))
-        return {"value": (cur / pri - 1.0) * 100.0}
+        return {"value": (cur / pri - 1.0) * 100.0, "parts": {"current": cur, "prior": pri}}
     raise ValueError(t)
 
 
