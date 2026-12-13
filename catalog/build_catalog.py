@@ -12,11 +12,11 @@ import yaml
 
 CH = {  # channel, table alias prefix, order key, bill cust, ship cust, ship date, returns table cols
  "store":   dict(t="store_sales",   p="ss", ordp="S", ord="ss_ticket_number", bc="ss_customer_sk",      sc="ss_customer_sk",      shipd="NULL",
-                 rt="store_returns", rj="r.sr_ticket_number = s.ss_ticket_number AND r.sr_item_sk = s.ss_item_sk", ra="r.sr_return_amt", rd="r.sr_returned_date_sk", ri="r.sr_item_sk"),
+                 rt="store_returns", rj="r.sr_ticket_number = s.ss_ticket_number AND r.sr_item_sk = s.ss_item_sk", ra="r.sr_return_amt", rq="r.sr_return_quantity", rd="r.sr_returned_date_sk", ri="r.sr_item_sk"),
  "catalog": dict(t="catalog_sales", p="cs", ordp="C", ord="cs_order_number",  bc="cs_bill_customer_sk", sc="cs_ship_customer_sk", shipd="s.cs_ship_date_sk",
-                 rt="catalog_returns", rj="r.cr_order_number = s.cs_order_number AND r.cr_item_sk = s.cs_item_sk", ra="r.cr_return_amount", rd="r.cr_returned_date_sk", ri="r.cr_item_sk"),
+                 rt="catalog_returns", rj="r.cr_order_number = s.cs_order_number AND r.cr_item_sk = s.cs_item_sk", ra="r.cr_return_amount", rq="r.cr_return_quantity", rd="r.cr_returned_date_sk", ri="r.cr_item_sk"),
  "web":     dict(t="web_sales",     p="ws", ordp="W", ord="ws_order_number",  bc="ws_bill_customer_sk", sc="ws_ship_customer_sk", shipd="s.ws_ship_date_sk",
-                 rt="web_returns",   rj="r.wr_order_number = s.ws_order_number AND r.wr_item_sk = s.ws_item_sk", ra="r.wr_return_amt", rd="r.wr_returned_date_sk", ri="r.wr_item_sk"),
+                 rt="web_returns",   rj="r.wr_order_number = s.ws_order_number AND r.wr_item_sk = s.ws_item_sk", ra="r.wr_return_amt", rq="r.wr_return_quantity", rd="r.wr_returned_date_sk", ri="r.wr_item_sk"),
 }
 
 def lines_cte():
@@ -25,11 +25,11 @@ def lines_cte():
         p = c["p"]
         ship = "CAST(NULL AS DATE)" if ch == "store" else "sh.d_date"
         shj = "" if ch == "store" else f"\n    LEFT JOIN date_dim sh ON sh.d_date_sk = {c['shipd']}"
-        parts.append(f"""  SELECT '{ch}' AS ch, d.d_date AS sold, {ship} AS ship, '{c['ordp']}' || s.{c['ord']} AS ord,
+        parts.append(f"""  SELECT '{ch}' AS ch, d.d_date AS sold, {ship} AS ship, '{c['ordp']}' || s.{c['ord']} AS ord, s.{c['ord']} AS raw_ord,
          s.{p}_item_sk AS item, s.{c['bc']} AS bcust, s.{c['sc']} AS scust, s.{p}_sales_price AS sp, s.{p}_quantity AS qty,
          s.{p}_ext_sales_price AS ext_sales, s.{p}_ext_list_price AS ext_list, s.{p}_ext_discount_amt AS ext_disc,
          s.{p}_ext_wholesale_cost AS ext_whole, s.{p}_coupon_amt AS coupon, s.{p}_net_paid AS net_paid, s.{p}_net_profit AS net_profit,
-         {c['ra']} AS ret_amt,
+         {c['ra']} AS ret_amt, {c['rq']} AS ret_qty,
          CAST(year(d.d_date) AS VARCHAR) || '-Q' || CAST(quarter(d.d_date) AS VARCHAR) AS qtr, i.i_category AS cat
     FROM {c['t']} s
     LEFT JOIN date_dim d ON d.d_date_sk = s.{p}_sold_date_sk{shj}
@@ -41,7 +41,7 @@ def returns_cte():
     parts = []
     for ch, c in CH.items():
         parts.append(f"""  SELECT '{ch}' AS ch, rd.d_date AS rdate, CAST(year(rd.d_date) AS VARCHAR) || '-Q' || CAST(quarter(rd.d_date) AS VARCHAR) AS rqtr,
-         i.i_category AS cat, {c['ra']} AS ret_amt
+         i.i_category AS cat, {c['ra']} AS ret_amt, {c['rq']} AS ret_qty
     FROM {c['rt']} r
     JOIN date_dim rd ON rd.d_date_sk = {c['rd']}
     LEFT JOIN item i ON i.i_item_sk = {c['ri']}""")
@@ -156,6 +156,14 @@ def dims(*names):
     return m
 
 def alt(id_, axes, desc, sql): return dict(id=id_, axes=axes, description=desc, sql=sql)
+def obs(id_, axes, desc, sql):
+    """Alternative first OBSERVED in pilot run 3 (SQL-verified: reports/run3_verification.json); added after the pilot,
+    frozen before the full run. Kept separate from the pre-registered alternatives in all attribution tables."""
+    return dict(id=id_, axes=axes, description=desc, sql=sql, source="observed_pilot_run3")
+
+def first_sales_attr():
+    return ("WITH x AS (\n  SELECT d.d_date AS f FROM customer c JOIN date_dim d ON d.d_date_sk = c.c_first_sales_date_sk\n)\n"
+            "SELECT {KF} AS k, COUNT(*) AS v\nFROM x\nWHERE f BETWEEN DATE '{start}' AND DATE '{end}'\nGROUP BY 1")
 
 CATALOG = [
  dict(id="gross_revenue", number=1, axes=["A1","A3","A4"], dims=dims("channel","quarter","item_category"), params={},
@@ -171,6 +179,8 @@ CATALOG = [
    alt("return_date", ["A4"], "Gross by sold date minus returns by return date", sql_lr("SUM(ext_sales)", "SUM(ret_amt)", "SUM(g) - SUM(r)")),
    alt("net_paid_minus_returns", ["A3"], "net_paid minus matched returns", sql_l("SUM(net_paid) - SUM(COALESCE(ret_amt, 0))")),
    alt("ignore_returns", ["A2"], "Ignore returns (gross)", sql_l("SUM(ext_sales)")),
+   obs("net_paid_ignore_returns", ["A2","A3"], "Sum net_paid, returns not subtracted", sql_l("SUM(net_paid)")),
+   obs("rowwise_null_price", ["A8"], "Canonical, but subtracted line by line, so returns on lines with NULL ext_sales_price are dropped", sql_l("SUM(ext_sales - COALESCE(ret_amt, 0))")),
   ]),
  dict(id="orders", number=4, axes=["A1","A7"], dims=dims("channel","quarter"), params={},
   canonical=dict(description="Distinct ticket (store) / order number (catalog, web)", sql=sql_l("COUNT(DISTINCT ord)")),
@@ -183,12 +193,14 @@ CATALOG = [
   alternatives=[
    alt("avg_line_amount", ["A7","A9"], "Average of line amounts", sql_l("AVG(ext_sales)")),
    alt("net_paid_basis", ["A3"], "net_paid / orders", sql_l("SUM(net_paid) / COUNT(DISTINCT ord)")),
+   obs("net_paid_pooled_order_numbers", ["A3","A7"], "net_paid / distinct order numbers pooled across channels (store, catalog and web numbers collide)", sql_l("SUM(net_paid) / COUNT(DISTINCT raw_ord)")),
   ]),
  dict(id="return_rate", number=7, axes=["A2","A4","A9"], dims=dims("channel","quarter","item_category"), params={},
   canonical=dict(description="Matched returned amount / gross revenue, sale period, percent", sql=sql_l("100.0 * SUM(COALESCE(ret_amt, 0)) / SUM(ext_sales)")),
   alternatives=[
    alt("return_period", ["A4"], "Returns by return date / gross by sold date, percent", sql_lr("SUM(ext_sales)", "SUM(ret_amt)", "100.0 * SUM(r) / SUM(g)")),
    alt("count_based", ["A2","A9"], "Returned lines / lines, percent", sql_l("100.0 * COUNT(ret_amt) / COUNT(*)")),
+   obs("units_return_period", ["A3","A4"], "Returned units by return date / units sold by sold date, percent", sql_lr("SUM(qty)", "SUM(ret_qty)", "100.0 * SUM(r) / SUM(g)")),
   ]),
  dict(id="active_customers", number=9, axes=["A1","A5","A6"], dims=dims("channel"), params={"window": 90},
   canonical=dict(description="Distinct bill-to customers with a purchase in trailing {window} days ending on period end", sql=active("{window}")),
@@ -196,12 +208,14 @@ CATALOG = [
    alt("window_365", ["A6"], "365-day window", active(365)),
    alt("store_only", ["A1"], "Store purchases only, 90-day window", active(90, " AND ch = 'store'")),
    alt("ship_to_customer", ["A5"], "Ship-to customer instead of bill-to, 90-day window", active(90, cust="scust")),
+   obs("purchase_in_period", ["A6"], "Distinct customers with a purchase inside the period itself", q_l("SELECT {K} AS k, COUNT(DISTINCT bcust) AS v", extra_where="bcust IS NOT NULL")),
   ]),
  dict(id="new_customers", number=10, axes=["A1","A4","A5"], dims=dims("quarter"), params={},
   canonical=dict(description="Customers whose first purchase in any channel is in the period", sql=new_cust()),
   alternatives=[
    alt("first_per_channel", ["A1"], "Customers whose first purchase within some channel is in the period", new_cust(per_channel=True)),
    alt("first_store_visit", ["A1"], "First store purchase in the period", new_cust(extra=" AND ch = 'store'")),
+   obs("customer_first_sales_date", ["A12"], "customer.c_first_sales_date_sk falls in the period (stored attribute, not derived from sales; in TPC-DS it is synthetic and inconsistent with the sales tables)", first_sales_attr()),
   ]),
  dict(id="repeat_purchase_rate", number=11, axes=["A7","A9"], dims=dims("quarter"), params={},
   canonical=dict(description="Share of period customers with 2+ distinct orders, percent", sql=repeat()),
@@ -220,6 +234,7 @@ CATALOG = [
   alternatives=[
    alt("avg_line_margin", ["A9"], "Average of per-line margin", sql_l("100.0 * AVG((ext_sales - ext_whole) / NULLIF(ext_sales, 0))")),
    alt("net_profit_basis", ["A3"], "net_profit / net_paid", sql_l("100.0 * SUM(net_profit) / SUM(net_paid)")),
+   obs("net_paid_minus_wholesale", ["A3"], "(net_paid - ext_wholesale_cost) / net_paid, ratio of sums", sql_l("100.0 * (SUM(net_paid) - SUM(ext_whole)) / SUM(net_paid)")),
   ]),
  dict(id="ending_inventory_units", number=17, axes=["A10"], dims=dims("warehouse","item_category"), params={},
   canonical=dict(description="Quantity on hand at the last snapshot in the period", sql=inv_last()),
@@ -233,6 +248,7 @@ CATALOG = [
    alt("threshold_3", ["A4"], "More than 3 days", late(3)),
    alt("threshold_14", ["A4"], "More than 14 days", late(14)),
    alt("order_level", ["A7"], "Share of orders with any line shipped more than 7 days after sale", late(7, order_level=True)),
+   obs("threshold_30", ["A4"], "More than 30 days", late(30)),
   ]),
 ]
 
@@ -244,6 +260,7 @@ if __name__ == "__main__":
     with open("catalog/metrics.yaml", "w") as f:
         f.write("# Generated by catalog/build_catalog.py. Do not edit by hand.\n")
         f.write("# Axes legend: A1 channel scope, A2 returns netting, A3 amount column, A4 time anchor, A5 entity identity,\n")
-        f.write("# A6 activity window, A7 grain/fan-out, A8 null handling, A9 ratio aggregation, A10 snapshot vs flow, A11 attribution.\n")
+        f.write("# A6 activity window, A7 grain/fan-out, A8 null handling, A9 ratio aggregation, A10 snapshot vs flow, A11 attribution,\n")
+        f.write("# A12 stored attribute vs derived from facts (added after pilot run 3). Alternatives with source: observed_pilot_run3 were observed in the pilot, not pre-registered.\n")
         yaml.dump({"metrics": CATALOG}, f, sort_keys=False, width=140, default_flow_style=None)
     print("wrote", len(CATALOG), "metrics,", sum(len(m["alternatives"]) for m in CATALOG), "alternatives")

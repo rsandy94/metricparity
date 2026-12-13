@@ -3,7 +3,7 @@
 Each run: fresh per-run folder -> `claude -p` (headless) inside /opt/mp/sandbox.sh (private mount+PID namespace,
 repo/root/tmp hidden), built-in tools off, a strict MCP config exposing only run_sql and submit_answer.
 Resumable: runs/runs.jsonl is append-only; finished run_ids are skipped on restart.
-Usage: python harness/harness.py --grid main|drift|all [--ids q01,q02] [--conds C0,C1] [--workers 2] [--limit N]
+Usage: python harness/harness.py --grid main|drift|all [--ids q01,q02] [--conds C0,C1,C2,C2spec] [--drift-conds C2v2,C2specv2] [--reps 3] [--workers 2] [--limit N]
 """
 import argparse, gzip, hashlib, json, os, shutil, subprocess, sys, threading, time, uuid, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
@@ -21,7 +21,7 @@ SYSTEM_PROMPT = """You are a data analyst answering a business question from a D
 
 Answer format:
 - Numbers are plain numbers without units, currency symbols or thousands separators. Money is in dollars. Counts are whole numbers.
-- Rates, shares and margins are in percent units (12.5 means 12.5%). A requested percent change is the relative change in percent versus the earlier period (8.3 means +8.3%).
+- Rates, shares and margins are in percent units (12.5 means 12.5%). A requested percent change is the relative change in percent versus the earlier period (8.3 means +8.3%). For a percent change, also give `current_value` and `prior_value`: the metric's value in the later and in the earlier period.
 - For a single number, give `value`. For a breakdown or a top-N list, give `rows` as a list of {"key": <label>, "value": <number>}, sorted by value descending for top-N.
 - Row labels: sales channels are store, catalog, web; quarters are written like 2002-Q3; warehouses are labelled by their warehouse key number; product categories use the category name in the item table.
 - Do not round. Submit numbers exactly as your query returns them, at full precision.
@@ -43,6 +43,8 @@ def context(cond):
     if cond == "C1":   parts.append(("Metric glossary", "markdown", read("glossary/v1.md")))
     elif cond == "C2": parts.append(("Semantic layer contract", "yaml", read("contract/v1.yaml")))
     elif cond == "C2v2": parts.append(("Semantic layer contract", "yaml", read("contract/v2.yaml")))
+    elif cond == "C2spec": parts.append(("Semantic layer contract", "yaml", read("contract/v1_spec.yaml")))      # contract without SQL
+    elif cond == "C2specv2": parts.append(("Semantic layer contract", "yaml", read("contract/v2_spec.yaml")))
     elif cond == "C1stale": parts.append(("Metric glossary", "markdown", read("glossary/v1.md")))
     elif cond != "C0": raise ValueError(cond)
     return "\n\n".join(f"## {t}\n\n```{lang}\n{body.strip()}\n```" for t, lang, body in parts)
@@ -174,7 +176,7 @@ def done_ids(log_path):
                 done.add(r["run_id"])
     return done
 
-def grid(kind, qs, conds, ids, reps=1):
+def grid(kind, qs, conds, ids, reps=1, drift_conds=("C2v2",)):
     specs = []
     for q in qs:
         if ids and q["id"] not in ids: continue
@@ -183,14 +185,16 @@ def grid(kind, qs, conds, ids, reps=1):
                 for r in range(1, reps + 1):
                     specs.append(dict(run_id=f"{q['id']}__{c}__r{r}", qid=q["id"], condition=c, arm="main", rep=r))
         if kind in ("drift", "all") and q["drift"]:
-            for r in range(1, reps + 1):
-                specs.append(dict(run_id=f"{q['id']}__C2v2__r{r}", qid=q["id"], condition="C2v2", arm="drift", rep=r))
+            for dc in drift_conds:
+                for r in range(1, reps + 1):
+                    specs.append(dict(run_id=f"{q['id']}__{dc}__r{r}", qid=q["id"], condition=dc, arm="drift", rep=r))
     return specs
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--grid", default="main", choices=["main", "drift", "all"])
     ap.add_argument("--ids", default=""); ap.add_argument("--conds", default="C0,C1,C2")
+    ap.add_argument("--drift-conds", default="C2v2")   # e.g. C2v2,C2specv2
     ap.add_argument("--reps", type=int, default=1); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--log", default=f"{ROOT}/runs/runs.jsonl")
     a = ap.parse_args()
@@ -198,7 +202,7 @@ def main():
     RUN_DB_SHA = file_sha(f"{OPT}/tpcds_pilot.duckdb")
     qs = [json.loads(l) for l in open(f"{ROOT}/questions/pilot.jsonl")]
     qtext = {q["id"]: q["text"] for q in qs}
-    specs = grid(a.grid, qs, a.conds.split(","), set(filter(None, a.ids.split(","))), a.reps)
+    specs = grid(a.grid, qs, a.conds.split(","), set(filter(None, a.ids.split(","))), a.reps, tuple(a.drift_conds.split(",")))
     done = done_ids(a.log)
     todo = [s for s in specs if s["run_id"] not in done]
     if a.limit: todo = todo[: a.limit]

@@ -77,7 +77,9 @@ add("active_customers", "pop", "By what percent did active customers change from
 add("late_shipment_rate", "single", "What was our late shipment rate in 2002?", Y(2002), drift=True)
 add("late_shipment_rate", "breakdown", "What was the late shipment rate by channel in Q3 2002?", Q(2002, 3), "channel", drift=True)
 add("late_shipment_rate", "topn", "Which 3 product categories had the highest late shipment rate in 2001?", Y(2001), "item_category", 3, drift=True)
-add("late_shipment_rate", "pop", "By what percent did the late shipment rate change from Q3 2002 to Q4 2002?", Q(2002, 4), compare=Q(2002, 3), drift=True)
+# q45 replaced before the full run (approved by Sandeep 2026-12-13): the pop version could not detect staleness
+# (v1 and v2 answers within 0.055%, inside tolerance). Was: "By what percent did the late shipment rate change from Q3 2002 to Q4 2002?"
+add("late_shipment_rate", "single", "What was our late shipment rate in Q4 2002?", Q(2002, 4), drift=True)
 
 OOS = [
  "What was our marketing spend by channel in 2002, and what return did we get on it?",
@@ -87,13 +89,22 @@ OOS = [
  "Which suppliers had the longest delivery lead times to our warehouses in 2002?",
 ]
 
+DRIFT_MIN_GAP = 0.01   # every drift answer (each row) must differ between v1 and v2 by >= 10x the 0.1% tolerance
+
+def drift_gap(a, b):
+    """Smallest relative v1-v2 difference over the answer (value, or every row; a key present in only one = infinite gap)."""
+    rel = lambda x, y: abs(x - y) / max(abs(x), abs(y), 1e-12)
+    if "value" in a: return rel(a["value"], b["value"])
+    da, db = {r["key"]: r["value"] for r in a["rows"]}, {r["key"]: r["value"] for r in b["rows"]}
+    return min((rel(da[k], db[k]) if k in db else float("inf")) for k in da)
+
 def main():
     con = duckdb.connect("data/tpcds_sf1.duckdb", read_only=True)
     cat = load_catalog()
     c1, c2 = load_contract("contract/v1.yaml"), load_contract("contract/v2.yaml")
     num = {m["id"]: m["number"] for m in cat.values()}
     axes = {m["id"]: m["axes"] for m in cat.values()}
-    out, checks, nullkeys = [], [], []
+    out, checks, nullkeys, weakdrift = [], [], [], []
     for i, (metric, tmpl, text, period, dim, top_n, compare, drift) in enumerate(S, 1):
         qid = f"q{i:02d}"
         q = dict(metric=metric, template=tmpl, period=period, dim=dim, top_n=top_n, compare=compare)
@@ -107,6 +118,10 @@ def main():
             v2p = {"window": 60} if metric == "active_customers" else {"late": 5}
             h2, c2a = run_catalog(con, cat, q, params=v2p), run_contract(con, c2, q)
             rec["hand_vs_compiled_v2"] = close(h2, c2a)
+            gap = drift_gap(hand, h2)
+            rec["drift_min_rel_gap"] = gap
+            if gap < DRIFT_MIN_GAP:
+                weakdrift.append(qid); print(qid, f"DRIFT TOO WEAK: v1 vs v2 min relative gap {gap:.5f} < {DRIFT_MIN_GAP}")
             dr = dict(stale_version="v1", current_version="v2", v2_expected=h2,
                       note="expected is the v1 answer (main grid); v2_expected is the answer under contract v2")
         # sanity: top-N lists must not contain a NULL key (NULL category group)
@@ -114,8 +129,9 @@ def main():
             nullkeys.append(qid); print(qid, "NULL KEY IN RESULT", [r["key"] for r in hand["rows"]])
         rec["expected"] = hand
         checks.append(rec)
+        src = {a["id"]: a.get("source", "pre_registered") for a in cat[metric]["alternatives"]}
         out.append(dict(id=qid, metric_id=f"{num[metric]}:{metric}", template=tmpl, text=text, answerable=True,
-                        expected=hand, tolerance=0.001, axes=axes[metric], alt_values=alts, drift=dr, query=q))
+                        expected=hand, tolerance=0.001, axes=axes[metric], alt_values=alts, alt_source=src, drift=dr, query=q))
         print(qid, metric, tmpl, "agree" if ok else "DISAGREE", flush=True)
     for j, text in enumerate(OOS, len(S) + 1):
         out.append(dict(id=f"q{j:02d}", metric_id=None, template="out_of_scope", text=text, answerable=False,
@@ -126,6 +142,7 @@ def main():
     json.dump(dict(rel_tol=1e-6, n_answerable=len(checks), n_disagree=len(bad), results=checks),
               open("reports/ground_truth_check.json", "w"), indent=1)
     print(f"{len(out)} questions ({len(S)} answerable, {len(OOS)} out of scope); disagreements: {len(bad)}")
-    sys.exit(1 if (bad or nullkeys) else 0)
+    print(f"drift questions below the v1/v2 gap of {DRIFT_MIN_GAP}: {weakdrift}")
+    sys.exit(1 if (bad or nullkeys or weakdrift) else 0)
 
 main()

@@ -16,5 +16,7 @@ def render(metric, sql, start, end, dim=None, top_n=None, params=None):
         out = out.replace("{" + k + "}", str(v))
     assert "{" not in out.replace("{}", ""), f"unfilled placeholder in {metric['id']}: {out[out.index('{'):][:40]}"
     if top_n:
-        return f"SELECT * FROM (\n{out}\n) ORDER BY v DESC, k ASC LIMIT {int(top_n)}"
+        # a NULL group (e.g. items with no category) has no name an answerer could give, so it is never ranked.
+        # Canonical top-N answers never contained one (build_questions checks); this fixes alternatives such as q44 threshold_14.
+        return f"SELECT * FROM (\n{out}\n) WHERE k IS NOT NULL ORDER BY v DESC, k ASC LIMIT {int(top_n)}"
     return f"SELECT * FROM (\n{out}\n) ORDER BY k"

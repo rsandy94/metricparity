@@ -58,7 +58,11 @@
    "metric": "gross_revenue",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": 83.93497645746983
+    "value": 83.93497645746983,
+    "parts": {
+     "current": 556845854.74,
+     "prior": 302740601.85
+    }
    }
   },
   {
@@ -116,7 +120,11 @@
    "metric": "net_revenue",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": -0.24751357587757816
+    "value": -0.24751357587757816,
+    "parts": {
+     "current": 2009957571.75,
+     "prior": 2014944833.76
+    }
    }
   },
   {
@@ -170,7 +178,11 @@
    "metric": "orders",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": 0.4174750128926208
+    "value": 0.4174750128926208,
+    "parts": {
+     "current": 40891.0,
+     "prior": 40721.0
+    }
    }
   },
   {
@@ -224,7 +236,11 @@
    "metric": "average_order_value",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": -0.3843624374639476
+    "value": -0.3843624374639476,
+    "parts": {
+     "current": 23040.626230552796,
+     "prior": 23129.527446018205
+    }
    }
   },
   {
@@ -286,7 +302,11 @@
    "metric": "return_rate",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": -1.1357599340006352
+    "value": -1.1357599340006352,
+    "parts": {
+     "current": 4.963303414035733,
+     "prior": 5.02032222239543
+    }
    }
   },
   {
@@ -335,7 +355,11 @@
    "metric": "repeat_purchase_rate",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": 0.3846557900657466
+    "value": 0.3846557900657466,
+    "parts": {
+     "current": 39.07364211929357,
+     "prior": 38.92391901109688
+    }
    }
   },
   {
@@ -389,7 +413,11 @@
    "metric": "discount_rate",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": -0.8472131395330651
+    "value": -0.8472131395330651,
+    "parts": {
+     "current": 28.208795168774078,
+     "prior": 28.4498258313919
+    }
    }
   },
   {
@@ -430,7 +458,11 @@
    "metric": "new_customers",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": -60.48136645962733
+    "value": -60.48136645962733,
+    "parts": {
+     "current": 1527.0,
+     "prior": 3864.0
+    }
    }
   },
   {
@@ -467,7 +499,11 @@
    "metric": "gross_margin_pct",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": -5.687700645177696
+    "value": -5.687700645177696,
+    "parts": {
+     "current": -16.035179045476287,
+     "prior": -17.002214085724535
+    }
    }
   },
   {
@@ -512,7 +548,11 @@
    "metric": "ending_inventory_units",
    "hand_vs_compiled_v1": true,
    "expected": {
-    "value": -0.2701549796660152
+    "value": -0.2701549796660152,
+    "parts": {
+     "current": 21363906.0,
+     "prior": 21421778.0
+    }
    }
   },
   {
@@ -520,6 +560,7 @@
    "metric": "active_customers",
    "hand_vs_compiled_v1": true,
    "hand_vs_compiled_v2": true,
+   "drift_min_rel_gap": 0.16067394578313254,
    "expected": {
     "value": 21248.0
    }
@@ -529,6 +570,7 @@
    "metric": "active_customers",
    "hand_vs_compiled_v1": true,
    "hand_vs_compiled_v2": true,
+   "drift_min_rel_gap": 0.2288496972887602,
    "expected": {
     "rows": [
      {
@@ -551,6 +593,7 @@
    "metric": "active_customers",
    "hand_vs_compiled_v1": true,
    "hand_vs_compiled_v2": true,
+   "drift_min_rel_gap": 0.3520315581854043,
    "expected": {
     "value": 12675.0
    }
@@ -560,8 +603,13 @@
    "metric": "active_customers",
    "hand_vs_compiled_v1": true,
    "hand_vs_compiled_v2": true,
+   "drift_min_rel_gap": 0.16260715690607327,
    "expected": {
-    "value": 56.06645331325302
+    "value": 56.06645331325302,
+    "parts": {
+     "current": 33161.0,
+     "prior": 21248.0
+    }
    }
   },
   {
@@ -569,6 +617,7 @@
    "metric": "late_shipment_rate",
    "hand_vs_compiled_v1": true,
    "hand_vs_compiled_v2": true,
+   "drift_min_rel_gap": 0.021624096751365795,
    "expected": {
     "value": 93.5592490083407
    }
@@ -578,6 +627,7 @@
    "metric": "late_shipment_rate",
    "hand_vs_compiled_v1": true,
    "hand_vs_compiled_v2": true,
+   "drift_min_rel_gap": 0.017115804806991996,
    "expected": {
     "rows": [
      {
@@ -596,6 +646,7 @@
    "metric": "late_shipment_rate",
    "hand_vs_compiled_v1": true,
    "hand_vs_compiled_v2": true,
+   "drift_min_rel_gap": 0.021164415926782497,
    "expected": {
     "rows": [
      {
@@ -618,8 +669,9 @@
    "metric": "late_shipment_rate",
    "hand_vs_compiled_v1": true,
    "hand_vs_compiled_v2": true,
+   "drift_min_rel_gap": 0.021411034875819236,
    "expected": {
-    "value": -0.05465220046364516
+    "value": 93.53716731183246
    }
   }
  ]

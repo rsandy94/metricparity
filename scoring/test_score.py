@@ -1,7 +1,7 @@
 """Unit tests for scoring on synthetic answers (run: python scoring/test_score.py)."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from scoring.score import match, score_run, norm_key, unit_x100
+from scoring.score import match, match_q, score_run, norm_key, unit_x100
 
 Q = {"id": "t", "template": "single", "answerable": True, "expected": {"value": 100.0},
      "alt_values": {"alt_a": {"value": 130.0}, "alt_b": {"value": 100.05}}, "drift": None}
@@ -38,4 +38,16 @@ QD = dict(Q, expected={"value": 100.0}, alt_values={"alt_a": {"value": 100.04}},
 BI2 = dict(BI, bi_contract_v2={"t": {"value": 80.0}})
 r = score_run(run({"value": 100.0, "refused": False}), QD, BI2, world="v2"); assert r["wrong"] and r["attribution"] == ["stale_v1"]
 r = score_run(run({"value": 80.0, "refused": False}), QD, BI2, world="v2"); assert r["correct_0.001"] and r["agrees_bi_contract"]
+# period-over-period scored on both period values (q08-like tiny base): levels within 0.1% -> correct even though the change is ~1.8% off
+EP = {"value": -0.24751357587757816, "parts": {"current": 2009957571.75, "prior": 2014944833.76}}
+assert match_q({"value": -0.2430780827205492, "parts": {"current": 2011373851.79, "prior": 2016274974.34}}, EP, 0.001)
+assert not match({"value": -0.2430780827205492}, EP, 0.001)                        # without parts: old relative rule
+assert not match_q({"value": -0.2430780827205492}, EP, 0.001)                      # ... and match_q falls back to it
+assert not match_q({"value": -0.187, "parts": {"current": 1904027387.52, "prior": 1907595855.72}}, EP, 0.001)  # net_paid levels: >0.1% off
+assert not match_q({"value": 5.0, "parts": {"current": 2009957571.75, "prior": 2014944833.76}}, EP, 0.001)     # right levels, wrong change
+assert match_q({"value": 100.0}, {"value": 100.0}, 0.001)                         # non-pop unchanged
+# attribution: observed-pilot alternatives are reported apart from the pre-registered catalog
+QA = dict(Q, alt_values={"alt_a": {"value": 130.0}, "obs_b": {"value": 55.0}}, alt_source={"alt_a": "pre_registered", "obs_b": "observed_pilot_run3"})
+r = score_run(run({"value": 55.0, "refused": False}), QA, BI)
+assert r["attribution"] == ["obs_b"] and r["attribution_preregistered"] == ["other"]
 print("scoring tests passed")

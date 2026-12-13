@@ -1,0 +1,41 @@
+# Filled in by the independent picker. See worksheet.md.
+picker: ''
+date: ''
+relation_to_author: ''
+picks:
+  gross_revenue:
+    letter: ''
+    why: ''
+  net_revenue:
+    letter: ''
+    why: ''
+  orders:
+    letter: ''
+    why: ''
+  average_order_value:
+    letter: ''
+    why: ''
+  return_rate:
+    letter: ''
+    why: ''
+  active_customers:
+    letter: ''
+    why: ''
+  new_customers:
+    letter: ''
+    why: ''
+  repeat_purchase_rate:
+    letter: ''
+    why: ''
+  discount_rate:
+    letter: ''
+    why: ''
+  gross_margin_pct:
+    letter: ''
+    why: ''
+  ending_inventory_units:
+    letter: ''
+    why: ''
+  late_shipment_rate:
+    letter: ''
+    why: ''

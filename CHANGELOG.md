@@ -135,3 +135,40 @@ All design changes, fixes and drops are logged here (brief section 3, 4.3, 8).
 - Run 2 archived in `runs/pilot2/`, `reports/pilot2/`. Harness got `--reps`. Scoring tolerances, questions, catalog, contract unchanged. Catalog extension was NOT approved and NOT done.
 - Results: `reports/pilot_report.md` (run 3). 474 sessions, 0 harness failures, list-price cost $16.11.
 - `scoring/breakdown_run3.py` is new; its labels for uncatalogued answers come from reading each answer's own definition_used and are not SQL-verified in run 3.
+
+## 2026-12-13 — Pre-full-run design fixes (approved by Sandeep; no model was run)
+Review of run 3: `reports/run3_verification.json` (`scoring/verify_run3_uncatalogued.py`): all 40 uncatalogued C0 wrong answers and the
+2 C1 q08 misses reproduce exactly from a reference query per family. Sandeep approved four fixes; this entry is all of them. Pilot results are
+unchanged: re-scoring run 3 with the archived question set and BI answers gives identical scored rows and per-condition tables.
+
+1. **Contract without SQL (new condition C2spec, drift C2specv2).** `contract/make_spec.py` writes `contract/v1_spec.yaml` / `v2_spec.yaml` from
+   v1/v2: dataset `source` SQL, every `expression.sql` and the SQL filter string removed; replaced by structured `lineage`, field descriptions,
+   per-metric `measure` blocks and a top-level `null_policy`. Parameters are read from the source contract (v2_spec differs from v1_spec only in
+   window 60 / threshold 5). A check fails the build if SQL-like text survives. Harness: conditions `C2spec`, `C2specv2`; `--drift-conds`.
+   C0 and C2 contexts are byte-identical to run 3 (context sha 646869d4…, b542bd89…).
+   **Glossary v1/v2 (C1) gained two sentences** so that C1 and C2spec carry the same decisions: the NULL policy (totals taken separately over
+   known values, so a line with missing ext_sales_price still contributes its matched return; the q08 C1 misses came from exactly this gap) and
+   per-channel order identity. C1 context sha therefore changes from run 3.
+2. **BI-own chosen independently.** `bi_consumer/independent_pick/`: blind worksheet (neutral wording, shuffled, canonical not marked; implementation
+   slips and the c_first_sales_date_sk artefact not offered), `picks.yaml` for the picker, `apply_picks.py` writes `bi_own.yaml` and archives the
+   pilot one. **Not yet applied: needs a person other than the author to fill `picks.yaml`.** `bi_own.yaml` is unchanged until then.
+3. **Period-over-period scoring and q45.** Pop answers (expected, alternatives, BI) now carry `parts: {current, prior}`; `submit_answer` takes
+   `current_value` / `prior_value`; one system-prompt sentence asks for them (system prompt sha changes, same for all conditions). `scoring.score.match_q`:
+   with parts, correct = both period values within the tolerance AND the change within 200 x tolerance percentage points (0.2 pp at 0.1%); without parts,
+   the old relative rule (so runs 1-3 score as before). q45 replaced by "What was our late shipment rate in Q4 2002?" (v1 93.537, v2 95.584); the old pop
+   version's v1/v2 answers differed by 0.055%. `build_questions.py` now fails any drift question whose v1/v2 answers (every row) differ by < 1%.
+4. **Catalog extended and frozen.** 8 alternatives observed in run 3 added with `source: observed_pilot_run3` (net_paid ignoring returns, row-wise
+   NULL-price returns [A8], net_paid with order numbers pooled across channels, unit return rate by return period, active = purchase in period,
+   customer.c_first_sales_date_sk [new axis A12, stored attribute vs derived], margin on net_paid minus wholesale cost, late > 30 days). Questions carry
+   `alt_source`; scoring reports `attribution_preregistered` apart; criterion 4 counts pre-registered alternatives only and reports both.
+   Post-hoc on run 3 (report only): 65 of 68 wrong answers match an alternative (the other 3 are the retired q45, SQL-verified separately), axes
+   A2 A3 A4 A6 A7 A8 A12.
+- Fix found while doing 4: top-N answers for alternatives could rank the NULL item-category group first (q44 threshold_14). `catalog/render.py` now
+  excludes NULL keys from top-N. Canonical top-N answers never contained one, so no expected value changed.
+- Ground truth: expected values identical for all 44 unchanged questions; hand vs compiled agree 45/45 (v1) and 8/8 (v2). Alternatives
+  avg_of_line_rates / avg_line_margin differ from the stored values only by floating-point summation order (max relative 1.2e-13).
+- Archived for re-scoring pilot runs 1-3: `questions/archive/pilot_runs1-3.jsonl`, `bi_consumer/archive/bi_answers_runs1-3.json`
+  (`python scoring/summarize.py runs/runs.jsonl questions/archive/pilot_runs1-3.jsonl bi_consumer/archive/bi_answers_runs1-3.json`).
+- Data regenerated from `data/generate_tpcds.py` in a fresh environment (extension sha matches) reproduces stored ground truth with 0 differences.
+- Still open, needs Sandeep: c_first_sales_date_sk as alternative vs data defect; models and scope of the full run; who picks BI-own; leak test re-run on
+  the final harness; the C2spec check run on the 45 pilot questions (a model run: not started).
