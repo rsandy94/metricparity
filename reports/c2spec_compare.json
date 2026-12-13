@@ -1,0 +1,116 @@
+{
+ "45q_as_scored": {
+  "C0": {
+   "runs": 135,
+   "correct_0_1": 64,
+   "correct_1": 71,
+   "correct_5": 77,
+   "agrees_bi_own": 73,
+   "agrees_bi_stress": 64,
+   "wrong": 66,
+   "wrong_matching_alt": 63,
+   "cells_all_correct": 20,
+   "cells_all_wrong": 23,
+   "cells_mixed": 2
+  },
+  "C1": {
+   "runs": 135,
+   "correct_0_1": 130,
+   "correct_1": 130,
+   "correct_5": 132,
+   "agrees_bi_own": 121,
+   "agrees_bi_stress": 87,
+   "wrong": 5,
+   "wrong_matching_alt": 2,
+   "cells_all_correct": 43,
+   "cells_all_wrong": 1,
+   "cells_mixed": 1
+  },
+  "C2spec": {
+   "runs": 135,
+   "correct_0_1": 135,
+   "correct_1": 135,
+   "correct_5": 135,
+   "agrees_bi_own": 126,
+   "agrees_bi_stress": 93,
+   "wrong": 0,
+   "wrong_matching_alt": 0,
+   "cells_all_correct": 45,
+   "cells_all_wrong": 0,
+   "cells_mixed": 0
+  },
+  "C2": {
+   "runs": 135,
+   "correct_0_1": 132,
+   "correct_1": 132,
+   "correct_5": 132,
+   "agrees_bi_own": 123,
+   "agrees_bi_stress": 87,
+   "wrong": 3,
+   "wrong_matching_alt": 0,
+   "cells_all_correct": 44,
+   "cells_all_wrong": 1,
+   "cells_mixed": 0
+  }
+ },
+ "44q_without_q45": {
+  "C0": {
+   "runs": 132,
+   "correct_0_1": 64,
+   "correct_1": 71,
+   "correct_5": 77,
+   "agrees_bi_own": 73,
+   "agrees_bi_stress": 64,
+   "wrong": 63,
+   "wrong_matching_alt": 63,
+   "cells_all_correct": 20,
+   "cells_all_wrong": 22,
+   "cells_mixed": 2
+  },
+  "C1": {
+   "runs": 132,
+   "correct_0_1": 130,
+   "correct_1": 130,
+   "correct_5": 132,
+   "agrees_bi_own": 121,
+   "agrees_bi_stress": 87,
+   "wrong": 2,
+   "wrong_matching_alt": 2,
+   "cells_all_correct": 43,
+   "cells_all_wrong": 0,
+   "cells_mixed": 1
+  },
+  "C2spec": {
+   "runs": 132,
+   "correct_0_1": 132,
+   "correct_1": 132,
+   "correct_5": 132,
+   "agrees_bi_own": 123,
+   "agrees_bi_stress": 90,
+   "wrong": 0,
+   "wrong_matching_alt": 0,
+   "cells_all_correct": 44,
+   "cells_all_wrong": 0,
+   "cells_mixed": 0
+  },
+  "C2": {
+   "runs": 132,
+   "correct_0_1": 132,
+   "correct_1": 132,
+   "correct_5": 132,
+   "agrees_bi_own": 123,
+   "agrees_bi_stress": 87,
+   "wrong": 0,
+   "wrong_matching_alt": 0,
+   "cells_all_correct": 44,
+   "cells_all_wrong": 0,
+   "cells_mixed": 0
+  }
+ },
+ "correct_refusals_of_15": {
+  "C0": 15,
+  "C1": 15,
+  "C2spec": 15,
+  "C2": 15
+ }
+}

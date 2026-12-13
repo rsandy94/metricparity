@@ -1,0 +1,3 @@
+{"n": 1, "query": "with l as (\nselect ss_sold_date_sk d, ss_ext_discount_amt disc, ss_ext_list_price lp from store_sales\nunion all select cs_sold_date_sk, cs_ext_discount_amt, cs_ext_list_price from catalog_sales\nunion all select ws_sold_date_sk, ws_ext_discount_amt, ws_ext_list_price from web_sales)\nselect d_year, sum(disc)*100.0/sum(lp) r from l join date_dim on d=d_date_sk where d_qoy=4 and d_year in (2001,2002) group by 1", "ok": true, "ms": 27, "rows": 2, "truncated": false}
+{"n": 2, "query": "select (28.208795168774078/28.4498258313919-1)*100", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

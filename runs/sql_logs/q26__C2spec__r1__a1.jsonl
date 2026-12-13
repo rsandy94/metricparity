@@ -1,0 +1,2 @@
+{"n": 1, "query": "with l as (\nselect 'store' ch, ss_sold_date_sk d, ss_ext_discount_amt disc, ss_ext_list_price lp from store_sales\nunion all select 'catalog', cs_sold_date_sk, cs_ext_discount_amt, cs_ext_list_price from catalog_sales\nunion all select 'web', ws_sold_date_sk, ws_ext_discount_amt, ws_ext_list_price from web_sales)\nselect ch, sum(disc)*100.0/sum(lp) v from l join date_dim on d=d_date_sk where d_year=2002 and d_qoy=3 group by ch order by v desc", "ok": true, "ms": 22, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

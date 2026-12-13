@@ -1,0 +1,3 @@
+{"n": 1, "query": "with l as (\nselect 'store' c, ss_ticket_number o, ss_sold_date_sk d, ss_ext_sales_price p from store_sales\nunion all select 'catalog', cs_order_number, cs_sold_date_sk, cs_ext_sales_price from catalog_sales\nunion all select 'web', ws_order_number, ws_sold_date_sk, ws_ext_sales_price from web_sales)\nselect d_year, sum(p) rev, count(distinct c||'-'||o) n, sum(p)/count(distinct c||'-'||o) aov\nfrom l join date_dim on d_date_sk=d where d_qoy=3 and d_year in (2001,2002) group by 1", "ok": true, "ms": 31, "rows": 2, "truncated": false}
+{"n": 2, "query": "select (23040.626230552796/23129.527446018205-1)*100 v", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
