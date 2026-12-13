@@ -1,0 +1,731 @@
+{
+ "rel_tol": 1e-06,
+ "n_answerable": 48,
+ "n_disagree": 0,
+ "note": "invalid candidates where hand and compiled disagreed were never picked; see full_selection.json",
+ "results": [
+  {
+   "id": "q51",
+   "metric": "gross_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 105800822.74
+   }
+  },
+  {
+   "id": "q52",
+   "metric": "gross_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 80923234.07
+     },
+     {
+      "key": "store",
+      "value": 115938390.25
+     },
+     {
+      "key": "web",
+      "value": 40256401.69
+     }
+    ]
+   }
+  },
+  {
+   "id": "q53",
+   "metric": "gross_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Shoes",
+      "value": 32055082.24
+     },
+     {
+      "key": "Children",
+      "value": 31734256.53
+     },
+     {
+      "key": "Electronics",
+      "value": 31623436.36
+     }
+    ]
+   }
+  },
+  {
+   "id": "q54",
+   "metric": "gross_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.08615047479405558,
+    "parts": {
+     "current": 100483106.58,
+     "prior": 100396614.42
+    }
+   }
+  },
+  {
+   "id": "q55",
+   "metric": "net_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 95288974.33
+   }
+  },
+  {
+   "id": "q56",
+   "metric": "net_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 34159508.29
+     },
+     {
+      "key": "store",
+      "value": 52285698.96
+     },
+     {
+      "key": "web",
+      "value": 17707542.78
+     }
+    ]
+   }
+  },
+  {
+   "id": "q57",
+   "metric": "net_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Electronics",
+      "value": 59976134.79
+     },
+     {
+      "key": "Home",
+      "value": 59624635.68
+     },
+     {
+      "key": "Music",
+      "value": 59379088.83
+     }
+    ]
+   }
+  },
+  {
+   "id": "q58",
+   "metric": "net_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.05205985020082515,
+    "parts": {
+     "current": 96418252.75,
+     "prior": 96368083.67
+    }
+   }
+  },
+  {
+   "id": "q59",
+   "metric": "orders",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 4312.0
+   }
+  },
+  {
+   "id": "q60",
+   "metric": "orders",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 1530.0
+     },
+     {
+      "key": "store",
+      "value": 2314.0
+     },
+     {
+      "key": "web",
+      "value": 580.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q61",
+   "metric": "orders",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "1999-Q4",
+      "value": 40409.0
+     },
+     {
+      "key": "1999-Q3",
+      "value": 24085.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q62",
+   "metric": "orders",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -0.22899243329350671,
+    "parts": {
+     "current": 10021.0,
+     "prior": 10044.0
+    }
+   }
+  },
+  {
+   "id": "q63",
+   "metric": "average_order_value",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 23125.86289398907
+   }
+  },
+  {
+   "id": "q64",
+   "metric": "average_order_value",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 22699.36439551192
+     },
+     {
+      "key": "store",
+      "value": 21454.180283123613
+     },
+     {
+      "key": "web",
+      "value": 31158.205642414858
+     }
+    ]
+   }
+  },
+  {
+   "id": "q65",
+   "metric": "average_order_value",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2000-Q1",
+      "value": 23219.959384949347
+     },
+     {
+      "key": "2000-Q2",
+      "value": 23142.22035314449
+     }
+    ]
+   }
+  },
+  {
+   "id": "q66",
+   "metric": "average_order_value",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.11769944241895036,
+    "parts": {
+     "current": 23136.771736141905,
+     "prior": 23109.571898871527
+    }
+   }
+  },
+  {
+   "id": "q67",
+   "metric": "return_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 4.9102449967752095
+   }
+  },
+  {
+   "id": "q68",
+   "metric": "return_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 4.818740320480983
+     },
+     {
+      "key": "store",
+      "value": 5.02380457513949
+     },
+     {
+      "key": "web",
+      "value": 4.928733162810122
+     }
+    ]
+   }
+  },
+  {
+   "id": "q69",
+   "metric": "return_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Home",
+      "value": 5.136619229897312
+     },
+     {
+      "key": "Sports",
+      "value": 5.104671031428521
+     },
+     {
+      "key": "Men",
+      "value": 5.094444367807334
+     }
+    ]
+   }
+  },
+  {
+   "id": "q70",
+   "metric": "return_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -0.45949182224195306,
+    "parts": {
+     "current": 4.994323869956333,
+     "prior": 5.017378312995489
+    }
+   }
+  },
+  {
+   "id": "q71",
+   "metric": "repeat_purchase_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 2.094627895515032
+   }
+  },
+  {
+   "id": "q72",
+   "metric": "repeat_purchase_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "1999-Q1",
+      "value": 6.162662898414194
+     },
+     {
+      "key": "1999-Q2",
+      "value": 6.834415584415584
+     },
+     {
+      "key": "1999-Q3",
+      "value": 11.474032942933134
+     },
+     {
+      "key": "1999-Q4",
+      "value": 18.897116368671362
+     }
+    ]
+   }
+  },
+  {
+   "id": "q73",
+   "metric": "repeat_purchase_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2000-Q4",
+      "value": 18.704669423964514
+     },
+     {
+      "key": "2000-Q3",
+      "value": 12.094843462246777
+     }
+    ]
+   }
+  },
+  {
+   "id": "q74",
+   "metric": "repeat_purchase_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 4.026768180086182,
+    "parts": {
+     "current": 2.4161341853035143,
+     "prior": 2.322608139782655
+    }
+   }
+  },
+  {
+   "id": "q75",
+   "metric": "discount_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 28.635974696836026
+   }
+  },
+  {
+   "id": "q76",
+   "metric": "discount_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2001-Q4",
+      "value": 28.4498258313919
+     },
+     {
+      "key": "2002-Q1",
+      "value": 27.73449695559759
+     }
+    ]
+   }
+  },
+  {
+   "id": "q77",
+   "metric": "discount_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Jewelry",
+      "value": 28.449555829265904
+     },
+     {
+      "key": "Sports",
+      "value": 28.448592718309804
+     },
+     {
+      "key": "Children",
+      "value": 28.37248366001682
+     }
+    ]
+   }
+  },
+  {
+   "id": "q78",
+   "metric": "discount_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.057209237242639155,
+    "parts": {
+     "current": 28.225102298258292,
+     "prior": 28.20896416502543
+    }
+   }
+  },
+  {
+   "id": "q79",
+   "metric": "new_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 69.0
+   }
+  },
+  {
+   "id": "q80",
+   "metric": "new_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2002-Q1",
+      "value": 301.0
+     },
+     {
+      "key": "2002-Q2",
+      "value": 265.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q81",
+   "metric": "new_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2002-Q4",
+      "value": 519.0
+     },
+     {
+      "key": "2002-Q3",
+      "value": 442.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q82",
+   "metric": "new_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -55.94405594405594,
+    "parts": {
+     "current": 126.0,
+     "prior": 286.0
+    }
+   }
+  },
+  {
+   "id": "q83",
+   "metric": "gross_margin_pct",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -15.401853677368257
+   }
+  },
+  {
+   "id": "q84",
+   "metric": "gross_margin_pct",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 1.3300851623010828
+     },
+     {
+      "key": "store",
+      "value": -33.60898144744066
+     },
+     {
+      "key": "web",
+      "value": 0.08860976210420417
+     }
+    ]
+   }
+  },
+  {
+   "id": "q85",
+   "metric": "gross_margin_pct",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Women",
+      "value": -15.884843244095572
+     },
+     {
+      "key": "Jewelry",
+      "value": -15.916043950003532
+     },
+     {
+      "key": "Books",
+      "value": -16.005451964983212
+     }
+    ]
+   }
+  },
+  {
+   "id": "q86",
+   "metric": "gross_margin_pct",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 1.486043161638606,
+    "parts": {
+     "current": -17.7497985536398,
+     "prior": -17.48989122116958
+    }
+   }
+  },
+  {
+   "id": "q87",
+   "metric": "ending_inventory_units",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "1",
+      "value": 4235755.0
+     },
+     {
+      "key": "2",
+      "value": 4266792.0
+     },
+     {
+      "key": "3",
+      "value": 4314982.0
+     },
+     {
+      "key": "4",
+      "value": 4274410.0
+     },
+     {
+      "key": "5",
+      "value": 4264137.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q88",
+   "metric": "ending_inventory_units",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Music",
+      "value": 2245978.0
+     },
+     {
+      "key": "Electronics",
+      "value": 2205510.0
+     },
+     {
+      "key": "Women",
+      "value": 2167727.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q89",
+   "metric": "ending_inventory_units",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.09754734750595517,
+    "parts": {
+     "current": 21361223.0,
+     "prior": 21340406.0
+    }
+   }
+  },
+  {
+   "id": "q90",
+   "metric": "ending_inventory_units",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -0.22596986771918903,
+    "parts": {
+     "current": 21311219.0,
+     "prior": 21359485.0
+    }
+   }
+  },
+  {
+   "id": "q91",
+   "metric": "active_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 12394.0
+   }
+  },
+  {
+   "id": "q92",
+   "metric": "active_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 8082.0
+     },
+     {
+      "key": "store",
+      "value": 12279.0
+     },
+     {
+      "key": "web",
+      "value": 3212.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q93",
+   "metric": "active_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.23274090194655983,
+    "parts": {
+     "current": 33161.0,
+     "prior": 33084.0
+    }
+   }
+  },
+  {
+   "id": "q94",
+   "metric": "active_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.0419228619340517,
+    "parts": {
+     "current": 21477.0,
+     "prior": 21468.0
+    }
+   }
+  },
+  {
+   "id": "q95",
+   "metric": "late_shipment_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 93.43174722790397
+   }
+  },
+  {
+   "id": "q96",
+   "metric": "late_shipment_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 93.01381625165874
+     },
+     {
+      "key": "web",
+      "value": 94.04705510816359
+     }
+    ]
+   }
+  },
+  {
+   "id": "q97",
+   "metric": "late_shipment_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Sports",
+      "value": 93.72261016132916
+     },
+     {
+      "key": "Women",
+      "value": 93.56702354478553
+     },
+     {
+      "key": "Electronics",
+      "value": 93.5510415197254
+     }
+    ]
+   }
+  },
+  {
+   "id": "q98",
+   "metric": "late_shipment_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.030786158549966913,
+    "parts": {
+     "current": 93.58831538556753,
+     "prior": 93.55951200586283
+    }
+   }
+  }
+ ]
+}
