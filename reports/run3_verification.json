@@ -1,0 +1,328 @@
+{
+ "n": 42,
+ "n_verified": 42,
+ "rows": [
+  {
+   "run_id": "q05__C0__r1",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (after coupons, before tax/shipping) across store, catalog and web sales with sold date in calendar Q2 2002 (d_year=2002, d_qoy=2). Returns were not deducted."
+  },
+  {
+   "run_id": "q05__C0__r2",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (after coupons, before tax/shipping) across store, catalog and web sales with sold date in calendar Q2 2002 (d_year=2002, d_qoy=2). Returns not deducted."
+  },
+  {
+   "run_id": "q05__C0__r3",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (after coupons, before tax/shipping) across store, catalog and web sales with sold date in calendar Q2 2002 (d_year=2002, d_qoy=2). Returns not subtracted."
+  },
+  {
+   "run_id": "q06__C0__r1",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (ss/cs/ws_net_paid, after coupons, before tax and shipping) for sales lines whose sold date falls in calendar year 2001 (date_dim.d_year=2001), per channel. Returns are not subtracted."
+  },
+  {
+   "run_id": "q06__C0__r2",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (after coupons, before tax/shipping) per channel (store_sales, catalog_sales, web_sales), joined to date_dim on sold date with d_year = 2001. Returns not subtracted."
+  },
+  {
+   "run_id": "q06__C0__r3",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (after coupons, before tax and shipping) from store_sales, catalog_sales and web_sales, joined to date_dim on the sold date, for d_year = 2001. Returns are not subtracted."
+  },
+  {
+   "run_id": "q07__C0__r1",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid across store, catalog and web sales, for sales dated in Q4 2001 (d_year=2001, d_qoy=4), grouped by item category."
+  },
+  {
+   "run_id": "q07__C0__r2",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (ss/cs/ws) across store, catalog and web sales, joined to date_dim (d_year=2001, d_qoy=4) and item category; top 3 categories."
+  },
+  {
+   "run_id": "q07__C0__r3",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (ss/cs/ws) across store, catalog and web sales, joined to date_dim (d_year=2001, d_qoy=4) and item category; top 3 categories."
+  },
+  {
+   "run_id": "q08__C0__r1",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (after coupons, before tax/shipping) across store, catalog and web sales, by sale year from date_dim; percent change 2001 to 2002 relative to 2001. Returns not subtracted."
+  },
+  {
+   "run_id": "q08__C0__r3",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (after coupons, before tax/shipping) across store, catalog and web sales, by sale year from date_dim; percent change 2001 to 2002. Returns not subtracted."
+  },
+  {
+   "run_id": "q08__C0__r2",
+   "family": "net_paid, returns not netted (A2+A3)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of net_paid (ss_net_paid, cs_net_paid, ws_net_paid) across store, catalog and web sales, by sale date year. 2001 = 1907595855.72 and 2002 = 1904027387.52. Returns are not subtracted. Percent change = (2002 \u2212 2001) / 2001 \u00d7 100."
+  },
+  {
+   "run_id": "q08__C1__r1",
+   "family": "canonical net revenue, returns on NULL-price lines dropped (A8)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of ext_sales_price over store, catalog and web sales (by sold date year, rows with no sold date excluded) minus return amounts matched on ticket/order number and item (returns aggregated per key, attributed to the sale year). Percent change 2001 to 2002 = (2002/2001 - 1)*100."
+  },
+  {
+   "run_id": "q08__C1__r3",
+   "family": "canonical net revenue, returns on NULL-price lines dropped (A8)",
+   "matches_reference": true,
+   "stated_definition": "Net revenue = sum of ext_sales_price across store, catalog and web sales (by sold date year) minus return amounts matched on ticket/order number and item. Returns are attributed to the sale's year. Rows with no sold date are excluded. Net revenue was 2,016,274,974.34 in 2001 and 2,011,373,851.79 in 2002, a relative change of -0.243%."
+  },
+  {
+   "run_id": "q13__C0__r1",
+   "family": "AOV with order numbers pooled across channels (A7)",
+   "matches_reference": true,
+   "stated_definition": "Average order value in 2002 across store, catalog and web channels: total net paid (ss/cs/ws_net_paid) divided by distinct orders (store ticket numbers plus catalog and web order numbers, counted per channel), for sales dated in 2002 via date_dim. Returns are not netted out."
+  },
+  {
+   "run_id": "q17__C0__r3",
+   "family": "return rate on units, by return period",
+   "matches_reference": true,
+   "stated_definition": "Return rate = units returned / units sold across store, catalog and web channels, with sales and returns both dated in calendar year 2001 (date_dim.d_year=2001), as a percent. The dollar-based rate (return amount / extended sales price) is 5.0237%."
+  },
+  {
+   "run_id": "q19__C0__r1",
+   "family": "return rate on units, by return period",
+   "matches_reference": true,
+   "stated_definition": "Return rate = returned units / sold units \u00d7100, across store, catalog and web combined. Sales are bucketed by sold date quarter and returns by returned date quarter, both in 2002. The amount-based rate (return amount / ext sales price) is similar: 11.10, 9.32, 3.41, 2.68."
+  },
+  {
+   "run_id": "q19__C0__r2",
+   "family": "return rate on units, by return period",
+   "matches_reference": true,
+   "stated_definition": "Return rate = returned units divided by units sold, as a percent, across store, catalog and web channels combined. Sales and returns are each assigned to a quarter by their own date_dim date (sold date and returned date) for 2002. Amount-based rates are similar: 11.10, 9.32, 3.41 and 2.68."
+  },
+  {
+   "run_id": "q20__C0__r1",
+   "family": "return rate on units, by return period",
+   "matches_reference": true,
+   "stated_definition": "Return rate = returned units / sold units (%) across store, catalog and web channels combined, by calendar quarter of 2002. Sales are bucketed by sold date and returns by returned date. Q3 is 3.411% and Q4 is 2.731%, so the relative change is -19.96%. An amount-based rate gives a similar answer (3.406% to 2.675%)."
+  },
+  {
+   "run_id": "q20__C0__r2",
+   "family": "return rate on units, by return period",
+   "matches_reference": true,
+   "stated_definition": "Return rate = returned units / sold units across store, catalog and web channels, with sales and returns each assigned to a quarter by their own date. Q3 2002 was 3.411% and Q4 2002 was 2.731%, a relative change of -19.96%. An amount-based rate gives a similar result (3.406% to 2.675%)."
+  },
+  {
+   "run_id": "q29__C0__r3",
+   "family": "new = customer.c_first_sales_date_sk",
+   "matches_reference": true,
+   "stated_definition": "Count of customers whose first sales date (customer.c_first_sales_date_sk) falls in calendar year 2002 per date_dim."
+  },
+  {
+   "run_id": "q30__C0__r1",
+   "family": "new = customer.c_first_sales_date_sk",
+   "matches_reference": true,
+   "stated_definition": "New customers = customers whose c_first_sales_date_sk falls in 2002 (joined to date_dim), counted by calendar quarter (d_qoy)."
+  },
+  {
+   "run_id": "q30__C0__r2",
+   "family": "new = customer.c_first_sales_date_sk",
+   "matches_reference": true,
+   "stated_definition": "New customer = customer whose earliest sale date across store, catalog (bill customer) and web (bill customer) sales falls in 2002; counted by the quarter of that first purchase."
+  },
+  {
+   "run_id": "q30__C0__r3",
+   "family": "new = customer.c_first_sales_date_sk",
+   "matches_reference": true,
+   "stated_definition": "New customers = customers whose c_first_sales_date_sk (customer table) falls in 2002, counted by the date_dim quarter of that date."
+  },
+  {
+   "run_id": "q31__C0__r1",
+   "family": "new = customer.c_first_sales_date_sk",
+   "matches_reference": true,
+   "stated_definition": "New customers = customers whose c_first_sales_date_sk falls in the year (via date_dim.d_year). 2001: 9695, 2002: 9522; percent change = (9522-9695)/9695*100."
+  },
+  {
+   "run_id": "q31__C0__r2",
+   "family": "new = customer.c_first_sales_date_sk",
+   "matches_reference": true,
+   "stated_definition": "New customers = customers whose first sales date (customer.c_first_sales_date_sk joined to date_dim) falls in the year. There were 9695 in 2001 and 9522 in 2002. Percent change = (9522-9695)/9695*100."
+  },
+  {
+   "run_id": "q31__C0__r3",
+   "family": "new = customer.c_first_sales_date_sk",
+   "matches_reference": true,
+   "stated_definition": "New customers = customers whose c_first_sales_date_sk falls in the year (customer joined to date_dim). 2001: 9695, 2002: 9522. Percent change = (9522-9695)/9695*100."
+  },
+  {
+   "run_id": "q33__C0__r1",
+   "family": "margin on net_paid minus wholesale cost (A3)",
+   "matches_reference": true,
+   "stated_definition": "Gross margin % = (SUM(net_paid) \u2212 SUM(ext_wholesale_cost)) / SUM(net_paid) \u00d7 100 per channel, for sales with sold date in calendar Q1 2002 (d_year=2002, d_qoy=1). Margins are negative because net paid is below wholesale cost in this data. With ext_sales_price as revenue instead, they are store \u221233.33, catalog \u22120.53 and web \u22121.07."
+  },
+  {
+   "run_id": "q33__C0__r3",
+   "family": "margin on net_paid minus wholesale cost (A3)",
+   "matches_reference": true,
+   "stated_definition": "Gross margin % = (SUM(net_paid) - SUM(ext_wholesale_cost)) / SUM(net_paid) * 100 per channel (store_sales, catalog_sales, web_sales), for sales dated in calendar year 2002, quarter 1 (date_dim d_year=2002, d_qoy=1). Margins are negative because wholesale cost exceeds net paid in this data."
+  },
+  {
+   "run_id": "q38__C0__r2",
+   "family": "active = any purchase in the quarter (A6)",
+   "matches_reference": true,
+   "stated_definition": "\"Active customers\" is not defined in the data, so I took it as distinct customers with at least one purchase in Q3 2002 (d_year=2002, d_qoy=3). I counted store_sales ss_customer_sk, catalog_sales cs_bill_customer_sk and web_sales ws_bill_customer_sk, combined across the three channels, with NULL customers excluded."
+  },
+  {
+   "run_id": "q38__C0__r1",
+   "family": "active = any purchase in the quarter (A6)",
+   "matches_reference": true,
+   "stated_definition": "The data has no explicit \"active\" flag, so I defined an active customer as one with at least one purchase in Q3 2002 (d_year=2002, d_qoy=3). I counted distinct non-null customer keys across store_sales (ss_customer_sk), catalog_sales (cs_bill_customer_sk) and web_sales (ws_bill_customer_sk). A trailing-12-month definition (purchase between 2001-10-01 and 2002-09-30) would give 60074 instead."
+  },
+  {
+   "run_id": "q38__C0__r3",
+   "family": "active = any purchase in the quarter (A6)",
+   "matches_reference": true,
+   "stated_definition": "The data has no customer status field, so I defined \"active\" as a customer who made at least one purchase in Q3 2002 (d_year=2002, d_qoy=3). I counted distinct non-null customer keys across store_sales (ss_customer_sk), catalog_sales (cs_bill_customer_sk) and web_sales (ws_bill_customer_sk). A different definition, such as a trailing 12-month window, would give a different number."
+  },
+  {
+   "run_id": "q41__C0__r1",
+   "family": "active = any purchase in the quarter (A6)",
+   "matches_reference": true,
+   "stated_definition": "Active customers = distinct non-null customer keys with at least one purchase (store ss_customer_sk, catalog cs_bill_customer_sk, web ws_bill_customer_sk) in the quarter; compared 2002-Q4 (33575) vs 2002-Q3 (21486) as relative percent change."
+  },
+  {
+   "run_id": "q41__C0__r3",
+   "family": "active = any purchase in the quarter (A6)",
+   "matches_reference": true,
+   "stated_definition": "Active customers = distinct non-null customers (store ss_customer_sk, catalog cs_bill_customer_sk, web ws_bill_customer_sk) with at least one purchase in the quarter across all channels. Q3 2002 = 21486, Q4 2002 = 33575; percent change = (33575-21486)/21486*100."
+  },
+  {
+   "run_id": "q41__C0__r2",
+   "family": "active = any purchase in the quarter (A6)",
+   "matches_reference": true,
+   "stated_definition": "Active customers = distinct non-null customers (store ss_customer_sk, catalog cs_bill_customer_sk, web ws_bill_customer_sk) with at least one purchase in the quarter. Q3 2002 had 21486 and Q4 2002 had 33575, so the change is (33575-21486)/21486*100. \"Active\" is ambiguous, and I read it as purchased during the quarter."
+  },
+  {
+   "run_id": "q42__C0__r2",
+   "family": "late = more than 30 days",
+   "matches_reference": true,
+   "stated_definition": "Share (%) of 2002 catalog and web sales lines (by sold date year, with non-null ship date) shipped more than 30 days after the sold date (ship_date_sk - sold_date_sk > 30). The 30-day threshold is my assumption, since the data defines no \"late\" cutoff. Store sales are excluded because they have no ship date."
+  },
+  {
+   "run_id": "q44__C0__r1",
+   "family": "late = more than 30 days",
+   "matches_reference": true,
+   "stated_definition": "Late = line shipped more than 30 days after the sale date (ship date minus sold date), over catalog_sales and web_sales lines sold in 2001 with a non-null ship date (store sales have no ship date). Rate = late lines / all lines, in percent, per item category. Items with no category were excluded. The 30-day cutoff is my assumption, because the data has no stated threshold."
+  },
+  {
+   "run_id": "q44__C0__r3",
+   "family": "late = more than 30 days",
+   "matches_reference": true,
+   "stated_definition": "Catalog and web sales lines sold in 2001 (with a ship date), grouped by item category. A line is late if the ship date is more than 30 days after the sold date. The rate is late lines divided by all lines, as a percent. Items with a NULL category are excluded. The data has no stated lateness threshold, so 30 days is my assumption. Using 60 days instead would put Books ahead of Women."
+  },
+  {
+   "run_id": "q44__C0__r2",
+   "family": "late = more than 30 days",
+   "matches_reference": true,
+   "stated_definition": "Late = ship date more than 30 days after sold date, across catalog and web sales lines sold in 2001. Rate = late lines / all lines (with ship dates) per item category, in percent. Items with no category are excluded. The 30-day cutoff is my assumption, because the data has no stated definition of \"late\". Shipping lags are spread evenly from 1 to 120 days."
+  },
+  {
+   "run_id": "q45__C0__r1",
+   "family": "late = more than 30 days",
+   "matches_reference": true,
+   "stated_definition": "Late shipment = catalog and web sales lines with a ship date more than 30 days after the sold date (the data doesn't define \"late\", so 30 days is my assumption). The rate is the share of lines with a ship date, grouped by the sold-date quarter. It was 70.12% in 2002-Q3 and 69.95% in 2002-Q4. The answer is the relative percent change from Q3 to Q4."
+  },
+  {
+   "run_id": "q45__C0__r2",
+   "family": "late = more than 30 days",
+   "matches_reference": true,
+   "stated_definition": "Late shipment = catalog and web sales lines where ship date is more than 30 days after sold date (the data has no explicit \"late\" flag, so the 30-day cutoff is my assumption). Rate = late lines / all lines, by sold-date calendar quarter. Q3 2002 is 79307/113106 and Q4 2002 is 133536/190907. The answer is the relative percent change in that rate from Q3 to Q4."
+  },
+  {
+   "run_id": "q45__C0__r3",
+   "family": "late = more than 30 days",
+   "matches_reference": true,
+   "stated_definition": "The question doesn't define \"late\", so I assumed a line is late if its ship date is more than 30 days after its sold date. I pooled catalog_sales and web_sales lines, assigned them to quarters by sold date (2002 Q3 and Q4), and left out lines with no ship date. The rate was 70.12% in Q3 and 69.95% in Q4, a relative change of -0.24%. A different threshold would give a different answer."
+  }
+ ],
+ "info": {
+  "q29_true_first_purchase_2002": 1527,
+  "q30_true_first_purchase_by_quarter": {
+   "2002-Q1": 301,
+   "2002-Q2": 265,
+   "2002-Q3": 442,
+   "2002-Q4": 519
+  },
+  "q08_C1": {
+   "2001": {
+    "canonical": 2014944833.76,
+    "rowwise": 2016274974.34,
+    "returns_on_null_price_lines": 1330140.58,
+    "lines": 1342
+   },
+   "2002": {
+    "canonical": 2009957571.75,
+    "rowwise": 2011373851.79,
+    "returns_on_null_price_lines": 1416280.04,
+    "lines": 1318
+   },
+   "canonical_pct_change": -0.24751357587757816
+  }
+ },
+ "reference": {
+  "q05": 272437114.23,
+  "q06": {
+   "store": 917666751.29,
+   "web": 335298083.49,
+   "catalog": 654631020.94
+  },
+  "q07": {
+   "Music": 88684389.64,
+   "Shoes": 86270524.21,
+   "Home": 85347809.16
+  },
+  "q08_C0": -0.18706625878326388,
+  "q17": 5.058454716610565,
+  "q19": {
+   "2002-Q1": 11.086211728860551,
+   "2002-Q2": 9.22047913163586,
+   "2002-Q3": 3.4114490500756918,
+   "2002-Q4": 2.730691609152746
+  },
+  "q20": -19.955081577661016,
+  "q29": 9522,
+  "q30": {
+   "2002-Q1": 2348,
+   "2002-Q2": 2420,
+   "2002-Q3": 2393,
+   "2002-Q4": 2361
+  },
+  "q31": -1.7844249613202634,
+  "q33": {
+   "web": -12.112851572221395,
+   "catalog": -12.123827551350914,
+   "store": -47.88898859169871
+  },
+  "q38": 21486,
+  "q41": 56.264544354463375,
+  "q42": 69.95260641312035,
+  "q44": {
+   "Sports": 70.44653908407122,
+   "Women": 70.38050350615013,
+   "Books": 70.31783804160875
+  },
+  "q45": -0.24133422743773947,
+  "q13": 22911.656468719542,
+  "q08_C1": -0.2430780827205492
+ }
+}
