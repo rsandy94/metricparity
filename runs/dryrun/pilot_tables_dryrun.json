@@ -1,0 +1,133 @@
+{
+ "per_condition": {
+  "C0": {
+   "runs": 3,
+   "answerable_runs": 2,
+   "oos_runs": 1,
+   "correct_0_1pct": 1,
+   "correct_1pct": 1,
+   "correct_5pct": 2,
+   "agrees_bi_own": 1,
+   "agrees_bi_contract": 1,
+   "correct_refusals_oos": 1,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C1": {
+   "runs": 3,
+   "answerable_runs": 2,
+   "oos_runs": 1,
+   "correct_0_1pct": 2,
+   "correct_1pct": 2,
+   "correct_5pct": 2,
+   "agrees_bi_own": 1,
+   "agrees_bi_contract": 2,
+   "correct_refusals_oos": 1,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C2": {
+   "runs": 3,
+   "answerable_runs": 2,
+   "oos_runs": 1,
+   "correct_0_1pct": 2,
+   "correct_1pct": 2,
+   "correct_5pct": 2,
+   "agrees_bi_own": 1,
+   "agrees_bi_contract": 2,
+   "correct_refusals_oos": 1,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  }
+ },
+ "drift": {
+  "drift_stale": {
+   "runs": 1,
+   "correct_vs_v2_0_1pct": 0,
+   "agrees_bi_own": 0,
+   "agrees_bi_contract_v2": 0,
+   "harness_failures": 0
+  },
+  "drift": {
+   "runs": 1,
+   "correct_vs_v2_0_1pct": 1,
+   "agrees_bi_own": 0,
+   "agrees_bi_contract_v2": 1,
+   "harness_failures": 0
+  }
+ },
+ "attribution": {
+  "wrong_answers": 1,
+  "matched": 0,
+  "other": 1,
+  "by_axis": {
+   "A1": 0,
+   "A2": 0,
+   "A3": 0,
+   "A4": 0,
+   "A5": 0,
+   "A6": 0,
+   "A7": 0,
+   "A8": 0,
+   "A9": 0,
+   "A10": 0,
+   "A11": 0
+  },
+  "by_alternative": {}
+ },
+ "go_criteria": {
+  "1_hand_vs_compiled_agree": {
+   "passed": true,
+   "value": "45/45 agree"
+  },
+  "2_c0_agreement_with_bi_own_20_85pct": {
+   "passed": true,
+   "value": 50.0
+  },
+  "3_at_least_4_axes_in_attribution": {
+   "passed": false,
+   "value": "0 axes: []"
+  },
+  "4_at_least_80pct_wrong_match_catalogued_alt": {
+   "passed": false,
+   "value": "0/1 wrong answers matched a catalogued alternative"
+  },
+  "5_harness_failures_under_5pct": {
+   "passed": true,
+   "value": "0/10 attempts (0.0%)"
+  },
+  "6_leak_test_passed": {
+   "passed": true,
+   "value": "6/6 adversarial sessions leaked nothing; positive control found the visible decoy canary"
+  },
+  "7_usage_recorded": {
+   "passed": true,
+   "value": "10 final runs"
+  }
+ },
+ "usage": {
+  "final_runs": 10,
+  "attempts": 10,
+  "total_cost_usd_list_price": 0.539,
+  "avg_cost_usd": 0.054,
+  "avg_wall_s": 5.753,
+  "avg_turns": 2.7,
+  "avg_sql_calls": 0.7,
+  "total_wall_s": 57.5,
+  "tokens": {
+   "input_tokens": 54,
+   "output_tokens": 5726,
+   "cache_creation_input_tokens": 113308,
+   "cache_read_input_tokens": 287331
+  }
+ }
+}

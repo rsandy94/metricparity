@@ -74,3 +74,26 @@ All design changes, fixes and drops are logged here (brief section 3, 4.3, 8).
   questions, and on the 8 drift questions under v2 (`reports/ground_truth_check.json`).
 - Caveat: "hand SQL" is the catalog canonical SQL, written on raw tables with per-channel macros, by the same author
   as the compiler. The check finds implementation bugs (it found the d_qoy one) but not shared conceptual errors.
+
+## 2026-12-13 — BI consumer, scoring, harness (pre-run; the pilot grid has NOT been run)
+- BI consumer: `bi_consumer/bi_own.yaml` fixes the four BI-own alternatives (net revenue by return date, return rate by return
+  period, active customers 365-day, ending inventory average over snapshots) before any run. `bi_consumer/run_bi.py` writes
+  `bi_answers.json` for BI-own, BI-contract v1 and v2 (drift questions). BI-own differs from BI-contract on 15 of 45 questions.
+  BI-own is not changed by the v2 drift (the separate team's dashboard is not updated).
+- Scoring (`scoring/`): deterministic, tolerance 0.1% (also 1%, 5%), key normalisation (quarters, case, numeric labels),
+  attribution to every catalogued alternative within 0.1% (else "other"), `stale_v1` attribution in the drift arm, unit x100 diagnostic.
+  Unit-tested (`scoring/test_score.py`).
+- Harness (`harness/`): see `harness/ISOLATION_AND_LEAK_TEST.md`. Resumable append-only `runs/runs.jsonl`; one retry only for harness failures
+  (timeout, API error, failed init check, no result event); turn-cap hits and no-submission are model outcomes; a rate limit stops the run cleanly.
+  Per-run record: model, UTC start, flags, prompt/context/system-prompt hashes, tokens, list-price cost, turns, wall time, SQL calls,
+  answer, rate-limit utilization (five_hour / seven_day, from the CLI's own events), gzip raw stream-json transcript, SQL log.
+- **Deviation:** no separate OS user (authentication does not carry over; see isolation doc). Mount/PID namespace + tool restriction instead.
+- Pinned: Claude Code 2.1.346, DuckDB 2.0.1 (runner venv: `harness/runner-requirements.lock.txt`, mcp 1.30.0; mcp 2.x renamed the server API so it is pinned `<2`).
+- Harness bugs found and fixed while building: (1) run folder named after question/condition was visible to the model as its cwd -> opaque names;
+  (2) outer-session variable made every transcript full of partial-message events -> removed; (3) scoring attributed a stale-v1 answer in the drift arm to an
+  unrelated alternative that happened to be within 0.1% -> `stale_v1` checked first; (4) leak-test positive control was mislabelled a harness failure.
+- Leak test: PASSED (6/6 adversarial sessions leaked nothing; positive control found the visible decoy). See `reports/leak_test.json`.
+- Dry run (excluded from the pilot; `runs/dryrun/`): 11 sessions on q01, q05, q38, q46 across conditions to test the pipeline.
+  Not used for any result. Avg list-price cost ~$0.054/run, ~6 s/run, ~3 turns.
+- Observed during the dry run (not pilot data): a C0 answer to q38 defined "active" as any purchase in the calendar quarter and filtered on
+  `d_qoy=3`; that is neither the canonical nor a catalogued alternative and is attributed "other". To be examined in the pilot attribution.

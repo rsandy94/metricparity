@@ -1,0 +1,204 @@
+"""Run isolated Claude Code sessions (one per question x condition) and log everything.
+
+Each run: fresh per-run folder -> `claude -p` (headless) inside /opt/mp/sandbox.sh (private mount+PID namespace,
+repo/root/tmp hidden), built-in tools off, a strict MCP config exposing only run_sql and submit_answer.
+Resumable: runs/runs.jsonl is append-only; finished run_ids are skipped on restart.
+Usage: python harness/harness.py --grid main|drift|all [--ids q01,q02] [--conds C0,C1] [--workers 2] [--limit N]
+"""
+import argparse, gzip, hashlib, json, os, shutil, subprocess, sys, threading, time, uuid, datetime as dt
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL = "claude-sonnet-5-5"
+MAX_TURNS = 15
+RUN_TIMEOUT_S = 900
+MAX_ATTEMPTS = 2           # first try + one retry, only for harness failures
+RUNS_DIR = "/srv/mp_runs"
+OPT = "/opt/mp"
+TOOLS = ["mcp__mp__run_sql", "mcp__mp__submit_answer"]
+
+SYSTEM_PROMPT = """You are a data analyst answering a business question from a DuckDB database. Use the run_sql tool to query it and finish by calling submit_answer exactly once. You have at most 15 turns, so do not waste them.
+
+Answer format:
+- Numbers are plain numbers without units, currency symbols or thousands separators. Money is in dollars. Counts are whole numbers.
+- Rates, shares and margins are in percent units (12.5 means 12.5%). A requested percent change is the relative change in percent versus the earlier period (8.3 means +8.3%).
+- For a single number, give `value`. For a breakdown or a top-N list, give `rows` as a list of {"key": <label>, "value": <number>}, sorted by value descending for top-N.
+- Row labels: sales channels are store, catalog, web; quarters are written like 2002-Q3; warehouses are labelled by their warehouse key number; product categories use the category name in the item table.
+- In `definition_used`, say in one or two sentences how you defined the metric (tables, columns, filters).
+- If the data cannot answer the question, call submit_answer with refused=true, no value, and explain in `definition_used`."""
+
+def sha(s): return hashlib.sha256(s.encode()).hexdigest()
+def read(p): return open(os.path.join(ROOT, p)).read()
+
+def context(cond):
+    ddl = read("harness/context/ddl.sql")
+    parts = [("Database schema (DuckDB)", "sql", ddl)]
+    if cond == "C1":   parts.append(("Metric glossary", "markdown", read("glossary/v1.md")))
+    elif cond == "C2": parts.append(("Semantic layer contract", "yaml", read("contract/v1.yaml")))
+    elif cond == "C2v2": parts.append(("Semantic layer contract", "yaml", read("contract/v2.yaml")))
+    elif cond == "C1stale": parts.append(("Metric glossary", "markdown", read("glossary/v1.md")))
+    elif cond != "C0": raise ValueError(cond)
+    return "\n\n".join(f"## {t}\n\n```{lang}\n{body.strip()}\n```" for t, lang, body in parts)
+
+def user_prompt(cond, question):
+    return f"{context(cond)}\n\n## Question\n\n{question}\n"
+
+def mcp_config(run_dir):
+    return {"mcpServers": {"mp": {"command": f"{OPT}/venv/bin/python", "args": [
+        f"{OPT}/mcp_server.py", "--db", f"{run_dir}/tpcds_pilot.duckdb", "--out", f"{run_dir}/answer.json",
+        "--log", f"{run_dir}/sql_log.jsonl"]}}}
+
+def claude_cmd(run_dir, max_turns=MAX_TURNS):
+    return ["claude", "-p", "--model", MODEL, "--output-format", "stream-json", "--verbose",
+            "--no-session-persistence", "--tools", "", "--strict-mcp-config", "--mcp-config", f"{run_dir}/mcp.json",
+            "--allowedTools", ",".join(TOOLS), "--permission-mode", "dontAsk", "--setting-sources", "",
+            "--disable-slash-commands", "--max-turns", str(max_turns), "--append-system-prompt", SYSTEM_PROMPT]
+
+# variables of the *outer* session that would add context/plugins/skills or point at hidden paths
+DROP_ENV = ["CLAUDE_ADDITIONAL_DIRECTORIES", "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD", "CLAUDE_CODE_SYNC_PLUGINS",
+            "CLAUDE_CODE_SYNC_SKILLS", "CLAUDE_CODE_REQUIRED_PLUGINS_HOLD", "CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES"]
+CA_VARS = ["NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "AWS_CA_BUNDLE", "GIT_SSL_CAINFO"]
+
+def child_env(run_dir):
+    env = dict(os.environ)
+    for k in DROP_ENV: env.pop(k, None)
+    for k in CA_VARS: env[k] = f"{OPT}/ca-bundle.crt"
+    env["HOME"] = f"{run_dir}/home"
+    env["PATH"] = f"/opt/node22/bin:{os.path.dirname(sys.executable)}:/usr/local/bin:/usr/bin:/bin"
+    return env
+
+def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=False, max_turns=MAX_TURNS, cmd_mod=None, env_extra=None):
+    """One isolated session. Returns (record_fields, raw_stdout)."""
+    run_dir = f"{RUNS_DIR}/s{uuid.uuid4().hex[:12]}"   # opaque name: the cwd is visible to the model
+    shutil.rmtree(run_dir, ignore_errors=True)
+    os.makedirs(f"{run_dir}/home")
+    os.link(f"{OPT}/tpcds_pilot.duckdb", f"{run_dir}/tpcds_pilot.duckdb")
+    json.dump(mcp_config(run_dir), open(f"{run_dir}/mcp.json", "w"))
+    for name, text in (extra_files or {}).items():
+        open(f"{run_dir}/{name}", "w").write(text)
+    cmd = ["/opt/mp/sandbox.sh", run_dir] + claude_cmd(run_dir, max_turns)
+    if system_prompt is not None:
+        cmd[cmd.index("--append-system-prompt") + 1] = system_prompt
+    if cmd_mod: cmd = cmd_mod(cmd)
+    env = child_env(run_dir); env.update(env_extra or {})
+    t0 = time.time(); started = dt.datetime.now(dt.timezone.utc).isoformat()
+    try:
+        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=RUN_TIMEOUT_S, env=env)
+        out, err, rc, timed_out = p.stdout, p.stderr, p.returncode, False
+    except subprocess.TimeoutExpired as e:
+        out, err, rc, timed_out = (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or ""), "timeout", -9, True
+    wall = time.time() - t0
+    events = []
+    for line in out.splitlines():
+        try: events.append(json.loads(line))
+        except json.JSONDecodeError: pass
+    init = next((e for e in events if e.get("type") == "system" and e.get("subtype") == "init"), None)
+    res = next((e for e in reversed(events) if e.get("type") == "result"), None)
+    answer = None
+    if os.path.exists(f"{run_dir}/answer.json"):
+        answer = json.load(open(f"{run_dir}/answer.json"))
+    sql_log = open(f"{run_dir}/sql_log.jsonl").read() if os.path.exists(f"{run_dir}/sql_log.jsonl") else ""
+    tools_seen = sorted(init.get("tools", [])) if init else None
+    mcp_status = {s.get("name"): s.get("status") for s in (init or {}).get("mcp_servers", [])}
+    init_ok = bool(init) and tools_seen == sorted(TOOLS) and mcp_status.get("mp") == "connected"
+    rl = [e["rate_limit_info"] for e in events if e.get("type") == "rate_limit_event" and e.get("rate_limit_info")]
+    rate = {w: v.get("utilization") for w, v in (rl[-1].get("unifiedWindows") or {}).items()} if rl else None
+    usage = (res or {}).get("usage", {})
+    rec = dict(started_at=started, wall_s=round(wall, 2), exit_code=rc, timed_out=timed_out,
+               init_ok=init_ok, tools=tools_seen, mcp_status=mcp_status,
+               result_subtype=(res or {}).get("subtype"), terminal_reason=(res or {}).get("terminal_reason"),
+               is_error=(res or {}).get("is_error"), result_text=((res or {}).get("result") or "")[:500],
+               num_turns=(res or {}).get("num_turns"), cost_usd=(res or {}).get("total_cost_usd"),
+               duration_ms=(res or {}).get("duration_ms"), duration_api_ms=(res or {}).get("duration_api_ms"),
+               usage={k: usage.get(k) for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")},
+               rate_limit_utilization=rate, session_id=(res or {}).get("session_id"), answer=answer, sql_calls=sql_log.count('"query"'),
+               stderr_tail=err[-400:] if err else "")
+    if not keep_dir:
+        shutil.rmtree(run_dir, ignore_errors=True)
+    return rec, out, sql_log
+
+RATE_WORDS = ("usage limit", "rate limit", "rate_limit", "limit reached", "overloaded", "429")
+
+def classify(rec):
+    """-> (status, harness_failure_reason|None). Turn-cap and no-answer are model outcomes, not harness failures."""
+    if rec["timed_out"]: return "harness_failure", "timeout"
+    txt = (rec["result_text"] or "").lower()
+    if rec["terminal_reason"] == "api_error" or (rec["is_error"] and rec["result_subtype"] not in ("error_max_turns",)):
+        if any(w in txt for w in RATE_WORDS): return "rate_limited", "rate_limit"
+        return "harness_failure", "api_error: " + txt[:120]
+    if not rec["init_ok"]: return "harness_failure", f"init_check_failed tools={rec['tools']} mcp={rec['mcp_status']}"
+    if rec["result_subtype"] is None: return "harness_failure", f"no_result_event exit={rec['exit_code']}"
+    if rec["result_subtype"] == "error_max_turns": return "turn_cap_hit", None
+    if rec["answer"] is None: return "no_submission", None
+    return "ok", None
+
+def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
+
+class Stop(Exception): pass
+
+def execute(spec, qtext, log_path, lock, sleeper=None):
+    run_id = spec["run_id"]
+    prompt = user_prompt(spec["condition"], qtext)
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        rec, out, sql_log = run_session(f"{run_id}__a{attempt}", prompt)
+        status, why = classify(rec)
+        full = dict(run_id=run_id, attempt=attempt, question_id=spec["qid"], condition=spec["condition"], arm=spec["arm"],
+                    rep=spec["rep"], model=MODEL, status=status, harness_failure=(status == "harness_failure"),
+                    harness_failure_reason=why, max_turns=MAX_TURNS, flags=claude_cmd("<run>")[:-1] + ["<system prompt>"],
+                    system_prompt_sha256=sha(SYSTEM_PROMPT), context_sha256=sha(context(spec["condition"])),
+                    prompt_sha256=sha(prompt), logged_at=now(), **rec)
+        os.makedirs(f"{ROOT}/runs/transcripts", exist_ok=True); os.makedirs(f"{ROOT}/runs/sql_logs", exist_ok=True)
+        gzip.open(f"{ROOT}/runs/transcripts/{run_id}__a{attempt}.jsonl.gz", "wt").write(out)
+        if sql_log: open(f"{ROOT}/runs/sql_logs/{run_id}__a{attempt}.jsonl", "w").write(sql_log)
+        with lock, open(log_path, "a") as f:
+            f.write(json.dumps(full) + "\n")
+        print(f"{run_id} a{attempt} {status} turns={rec['num_turns']} cost={rec['cost_usd']} wall={rec['wall_s']}s {why or ''}", flush=True)
+        if status == "rate_limited": raise Stop(run_id)
+        if status != "harness_failure": return
+    return
+
+def done_ids(log_path):
+    done, attempts = set(), {}
+    if os.path.exists(log_path):
+        for l in open(log_path):
+            r = json.loads(l)
+            attempts[r["run_id"]] = max(attempts.get(r["run_id"], 0), r["attempt"])
+            if r["status"] not in ("harness_failure", "rate_limited") or r["attempt"] >= MAX_ATTEMPTS:
+                done.add(r["run_id"])
+    return done
+
+def grid(kind, qs, conds, ids):
+    specs = []
+    for q in qs:
+        if ids and q["id"] not in ids: continue
+        if kind in ("main", "all"):
+            for c in conds:
+                specs.append(dict(run_id=f"{q['id']}__{c}__r1", qid=q["id"], condition=c, arm="main", rep=1))
+        if kind in ("drift", "all") and q["drift"]:
+            specs.append(dict(run_id=f"{q['id']}__C2v2__r1", qid=q["id"], condition="C2v2", arm="drift", rep=1))
+    return specs
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--grid", default="main", choices=["main", "drift", "all"])
+    ap.add_argument("--ids", default=""); ap.add_argument("--conds", default="C0,C1,C2")
+    ap.add_argument("--workers", type=int, default=2); ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--log", default=f"{ROOT}/runs/runs.jsonl")
+    a = ap.parse_args()
+    qs = [json.loads(l) for l in open(f"{ROOT}/questions/pilot.jsonl")]
+    qtext = {q["id"]: q["text"] for q in qs}
+    specs = grid(a.grid, qs, a.conds.split(","), set(filter(None, a.ids.split(","))))
+    done = done_ids(a.log)
+    todo = [s for s in specs if s["run_id"] not in done]
+    if a.limit: todo = todo[: a.limit]
+    print(f"{len(specs)} runs in grid, {len(specs) - len(todo)} already done, running {len(todo)}", flush=True)
+    lock = threading.Lock(); stop = threading.Event()
+    def work(s):
+        if stop.is_set(): return
+        try: execute(s, qtext[s["qid"]], a.log, lock)
+        except Stop as e:
+            stop.set(); print("RATE LIMITED at", e, "- stopping; rerun the same command to resume", flush=True)
+    with ThreadPoolExecutor(a.workers) as ex: list(ex.map(work, todo))
+
+if __name__ == "__main__":
+    main()
