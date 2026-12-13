@@ -1,0 +1,626 @@
+{
+ "rel_tol": 1e-06,
+ "n_answerable": 45,
+ "n_disagree": 0,
+ "results": [
+  {
+   "id": "q01",
+   "metric": "gross_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 2115618406.84
+   }
+  },
+  {
+   "id": "q02",
+   "metric": "gross_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 323888432.04
+     },
+     {
+      "key": "store",
+      "value": 456252590.11
+     },
+     {
+      "key": "web",
+      "value": 164143314.92
+     }
+    ]
+   }
+  },
+  {
+   "id": "q03",
+   "metric": "gross_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Music",
+      "value": 222341337.33
+     },
+     {
+      "key": "Shoes",
+      "value": 217351101.29
+     },
+     {
+      "key": "Electronics",
+      "value": 214882721.99
+     }
+    ]
+   }
+  },
+  {
+   "id": "q04",
+   "metric": "gross_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 83.93497645746983
+   }
+  },
+  {
+   "id": "q05",
+   "metric": "net_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 287549163.07
+   }
+  },
+  {
+   "id": "q06",
+   "metric": "net_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 691971583.7
+     },
+     {
+      "key": "store",
+      "value": 968157228.04
+     },
+     {
+      "key": "web",
+      "value": 354816022.02
+     }
+    ]
+   }
+  },
+  {
+   "id": "q07",
+   "metric": "net_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Music",
+      "value": 93668443.97
+     },
+     {
+      "key": "Shoes",
+      "value": 91431795.69
+     },
+     {
+      "key": "Electronics",
+      "value": 90200093.79
+     }
+    ]
+   }
+  },
+  {
+   "id": "q08",
+   "metric": "net_revenue",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -0.24751357587757816
+   }
+  },
+  {
+   "id": "q09",
+   "metric": "orders",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 13568.0
+   }
+  },
+  {
+   "id": "q10",
+   "metric": "orders",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 31892.0
+     },
+     {
+      "key": "store",
+      "value": 47982.0
+     },
+     {
+      "key": "web",
+      "value": 11915.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q11",
+   "metric": "orders",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2001-Q4",
+      "value": 40721.0
+     },
+     {
+      "key": "2001-Q3",
+      "value": 24499.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q12",
+   "metric": "orders",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.4174750128926208
+   }
+  },
+  {
+   "id": "q13",
+   "metric": "average_order_value",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 23048.713972698253
+   }
+  },
+  {
+   "id": "q14",
+   "metric": "average_order_value",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 22732.10628743805
+     },
+     {
+      "key": "store",
+      "value": 21306.316487439402
+     },
+     {
+      "key": "web",
+      "value": 30460.210175029173
+     }
+    ]
+   }
+  },
+  {
+   "id": "q15",
+   "metric": "average_order_value",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2001-Q3",
+      "value": 23129.527446018205
+     },
+     {
+      "key": "2001-Q2",
+      "value": 23120.86496777578
+     }
+    ]
+   }
+  },
+  {
+   "id": "q16",
+   "metric": "average_order_value",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -0.3843624374639476
+   }
+  },
+  {
+   "id": "q17",
+   "metric": "return_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 5.017378312995489
+   }
+  },
+  {
+   "id": "q18",
+   "metric": "return_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 5.004842631447856
+     },
+     {
+      "key": "store",
+      "value": 5.044363408037789
+     },
+     {
+      "key": "web",
+      "value": 4.83291670314776
+     }
+    ]
+   }
+  },
+  {
+   "id": "q19",
+   "metric": "return_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2002-Q1",
+      "value": 5.018881530607265
+     },
+     {
+      "key": "2002-Q2",
+      "value": 5.017972048402995
+     },
+     {
+      "key": "2002-Q3",
+      "value": 5.02032222239543
+     },
+     {
+      "key": "2002-Q4",
+      "value": 4.963303414035733
+     }
+    ]
+   }
+  },
+  {
+   "id": "q20",
+   "metric": "return_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -1.1357599340006352
+   }
+  },
+  {
+   "id": "q21",
+   "metric": "repeat_purchase_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 39.07364211929357
+   }
+  },
+  {
+   "id": "q22",
+   "metric": "repeat_purchase_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 6.552524201936155
+   }
+  },
+  {
+   "id": "q23",
+   "metric": "repeat_purchase_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2002-Q1",
+      "value": 6.650887573964496
+     },
+     {
+      "key": "2002-Q2",
+      "value": 6.077258768385324
+     },
+     {
+      "key": "2002-Q3",
+      "value": 11.402773899283254
+     },
+     {
+      "key": "2002-Q4",
+      "value": 18.975428145941923
+     }
+    ]
+   }
+  },
+  {
+   "id": "q24",
+   "metric": "repeat_purchase_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 0.3846557900657466
+   }
+  },
+  {
+   "id": "q25",
+   "metric": "discount_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 28.210942659494357
+   }
+  },
+  {
+   "id": "q26",
+   "metric": "discount_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 50.05574557840613
+     },
+     {
+      "key": "store",
+      "value": 4.993692535203178
+     },
+     {
+      "key": "web",
+      "value": 49.794750113920884
+     }
+    ]
+   }
+  },
+  {
+   "id": "q27",
+   "metric": "discount_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2001-Q3",
+      "value": 28.551383575047254
+     },
+     {
+      "key": "2001-Q4",
+      "value": 28.4498258313919
+     }
+    ]
+   }
+  },
+  {
+   "id": "q28",
+   "metric": "discount_rate",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -0.8472131395330651
+   }
+  },
+  {
+   "id": "q29",
+   "metric": "new_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 1527.0
+   }
+  },
+  {
+   "id": "q30",
+   "metric": "new_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "2002-Q1",
+      "value": 301.0
+     },
+     {
+      "key": "2002-Q2",
+      "value": 265.0
+     },
+     {
+      "key": "2002-Q3",
+      "value": 442.0
+     },
+     {
+      "key": "2002-Q4",
+      "value": 519.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q31",
+   "metric": "new_customers",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -60.48136645962733
+   }
+  },
+  {
+   "id": "q32",
+   "metric": "gross_margin_pct",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -16.237443261949267
+   }
+  },
+  {
+   "id": "q33",
+   "metric": "gross_margin_pct",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": -0.5324642521677594
+     },
+     {
+      "key": "store",
+      "value": -33.33415904355109
+     },
+     {
+      "key": "web",
+      "value": -1.0714067384127843
+     }
+    ]
+   }
+  },
+  {
+   "id": "q34",
+   "metric": "gross_margin_pct",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -5.687700645177696
+   }
+  },
+  {
+   "id": "q35",
+   "metric": "ending_inventory_units",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": 21421778.0
+   }
+  },
+  {
+   "id": "q36",
+   "metric": "ending_inventory_units",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "1",
+      "value": 4247412.0
+     },
+     {
+      "key": "2",
+      "value": 4268630.0
+     },
+     {
+      "key": "3",
+      "value": 4273566.0
+     },
+     {
+      "key": "4",
+      "value": 4280572.0
+     },
+     {
+      "key": "5",
+      "value": 4293726.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q37",
+   "metric": "ending_inventory_units",
+   "hand_vs_compiled_v1": true,
+   "expected": {
+    "value": -0.2701549796660152
+   }
+  },
+  {
+   "id": "q38",
+   "metric": "active_customers",
+   "hand_vs_compiled_v1": true,
+   "hand_vs_compiled_v2": true,
+   "expected": {
+    "value": 21248.0
+   }
+  },
+  {
+   "id": "q39",
+   "metric": "active_customers",
+   "hand_vs_compiled_v1": true,
+   "hand_vs_compiled_v2": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 13005.0
+     },
+     {
+      "key": "store",
+      "value": 18995.0
+     },
+     {
+      "key": "web",
+      "value": 5126.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "q40",
+   "metric": "active_customers",
+   "hand_vs_compiled_v1": true,
+   "hand_vs_compiled_v2": true,
+   "expected": {
+    "value": 12675.0
+   }
+  },
+  {
+   "id": "q41",
+   "metric": "active_customers",
+   "hand_vs_compiled_v1": true,
+   "hand_vs_compiled_v2": true,
+   "expected": {
+    "value": 56.06645331325302
+   }
+  },
+  {
+   "id": "q42",
+   "metric": "late_shipment_rate",
+   "hand_vs_compiled_v1": true,
+   "hand_vs_compiled_v2": true,
+   "expected": {
+    "value": 93.5592490083407
+   }
+  },
+  {
+   "id": "q43",
+   "metric": "late_shipment_rate",
+   "hand_vs_compiled_v1": true,
+   "hand_vs_compiled_v2": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "catalog",
+      "value": 93.28262789502129
+     },
+     {
+      "key": "web",
+      "value": 94.21099266976344
+     }
+    ]
+   }
+  },
+  {
+   "id": "q44",
+   "metric": "late_shipment_rate",
+   "hand_vs_compiled_v1": true,
+   "hand_vs_compiled_v2": true,
+   "expected": {
+    "rows": [
+     {
+      "key": "Sports",
+      "value": 93.68275730743598
+     },
+     {
+      "key": "Jewelry",
+      "value": 93.66192076192318
+     },
+     {
+      "key": "Music",
+      "value": 93.64769118006352
+     }
+    ]
+   }
+  },
+  {
+   "id": "q45",
+   "metric": "late_shipment_rate",
+   "hand_vs_compiled_v1": true,
+   "hand_vs_compiled_v2": true,
+   "expected": {
+    "value": -0.05465220046364516
+   }
+  }
+ ]
+}

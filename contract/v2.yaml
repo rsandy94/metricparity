@@ -1,0 +1,180 @@
+# MetricParity semantic-layer contract, v2 (drift test: metric 9 window 60 days, metric 19 threshold 5 days).
+# Field names follow the Apache Ossie (formerly Open Semantic Interchange) core spec, draft 0.3.0.dev0:
+#   name, description, datasets[name, source, primary_key, fields[name, expression.sql, dimension, datatype]],
+#   metrics[name, expression.sql, description, ai_context, nonportable_extensions].
+# Ossie's portable SQL subset has no as-of window, cohort or snapshot semantics, so those parts live in a
+# `metricparity` nonportable extension block (kind + parameters). expression.sql is the aggregate the
+# compiler runs for kind "aggregate"; for other kinds it documents the measured quantity.
+version: "v2"
+name: metricparity_contract
+description: Tool-neutral metric definitions over TPC-DS (store, catalog and web channels).
+
+datasets:
+  - name: sales_lines
+    description: One row per sales line across store, catalog and web. Each line carries the return matched to it (same ticket/order and item).
+    primary_key: [order_id, item_sk]
+    source: |
+      WITH ret_s AS (SELECT sr_ticket_number AS o, sr_item_sk AS i, SUM(sr_return_amt) AS amt FROM store_returns GROUP BY 1, 2),
+           ret_c AS (SELECT cr_order_number AS o, cr_item_sk AS i, SUM(cr_return_amount) AS amt FROM catalog_returns GROUP BY 1, 2),
+           ret_w AS (SELECT wr_order_number AS o, wr_item_sk AS i, SUM(wr_return_amt) AS amt FROM web_returns GROUP BY 1, 2)
+      SELECT 'store' AS channel, 'S' || s.ss_ticket_number AS order_id, s.ss_item_sk AS item_sk,
+             sd.d_date AS sold_date, CAST(NULL AS DATE) AS ship_date,
+             s.ss_customer_sk AS bill_customer_sk, s.ss_customer_sk AS ship_customer_sk,
+             s.ss_ext_sales_price AS ext_sales_price, s.ss_ext_list_price AS ext_list_price,
+             s.ss_ext_discount_amt AS ext_discount_amt, s.ss_ext_wholesale_cost AS ext_wholesale_cost,
+             r.amt AS matched_return_amt, it.i_category AS item_category
+      FROM store_sales s
+      LEFT JOIN date_dim sd ON sd.d_date_sk = s.ss_sold_date_sk
+      LEFT JOIN item it ON it.i_item_sk = s.ss_item_sk
+      LEFT JOIN ret_s r ON r.o = s.ss_ticket_number AND r.i = s.ss_item_sk
+      UNION ALL
+      SELECT 'catalog', 'C' || s.cs_order_number, s.cs_item_sk, sd.d_date, shd.d_date,
+             s.cs_bill_customer_sk, s.cs_ship_customer_sk,
+             s.cs_ext_sales_price, s.cs_ext_list_price, s.cs_ext_discount_amt, s.cs_ext_wholesale_cost,
+             r.amt, it.i_category
+      FROM catalog_sales s
+      LEFT JOIN date_dim sd ON sd.d_date_sk = s.cs_sold_date_sk
+      LEFT JOIN date_dim shd ON shd.d_date_sk = s.cs_ship_date_sk
+      LEFT JOIN item it ON it.i_item_sk = s.cs_item_sk
+      LEFT JOIN ret_c r ON r.o = s.cs_order_number AND r.i = s.cs_item_sk
+      UNION ALL
+      SELECT 'web', 'W' || s.ws_order_number, s.ws_item_sk, sd.d_date, shd.d_date,
+             s.ws_bill_customer_sk, s.ws_ship_customer_sk,
+             s.ws_ext_sales_price, s.ws_ext_list_price, s.ws_ext_discount_amt, s.ws_ext_wholesale_cost,
+             r.amt, it.i_category
+      FROM web_sales s
+      LEFT JOIN date_dim sd ON sd.d_date_sk = s.ws_sold_date_sk
+      LEFT JOIN date_dim shd ON shd.d_date_sk = s.ws_ship_date_sk
+      LEFT JOIN item it ON it.i_item_sk = s.ws_item_sk
+      LEFT JOIN ret_w r ON r.o = s.ws_order_number AND r.i = s.ws_item_sk
+    fields:
+      - {name: channel,            expression: {sql: channel},            dimension: {is_time: false}, datatype: String}
+      - {name: order_id,           expression: {sql: order_id},           datatype: String}
+      - {name: item_sk,            expression: {sql: item_sk},            datatype: Integer}
+      - {name: sold_date,          expression: {sql: sold_date},          dimension: {is_time: true},  datatype: Date}
+      - {name: ship_date,          expression: {sql: ship_date},          datatype: Date}
+      - {name: bill_customer_sk,   expression: {sql: bill_customer_sk},   datatype: Integer}
+      - {name: ship_customer_sk,   expression: {sql: ship_customer_sk},   datatype: Integer}
+      - {name: ext_sales_price,    expression: {sql: ext_sales_price},    datatype: Decimal}
+      - {name: ext_list_price,     expression: {sql: ext_list_price},     datatype: Decimal}
+      - {name: ext_discount_amt,   expression: {sql: ext_discount_amt},   datatype: Decimal}
+      - {name: ext_wholesale_cost, expression: {sql: ext_wholesale_cost}, datatype: Decimal}
+      - {name: matched_return_amt, expression: {sql: matched_return_amt}, datatype: Decimal}
+      - {name: item_category,      expression: {sql: item_category},      dimension: {is_time: false}, datatype: String}
+      - name: quarter
+        expression: {sql: "CAST(EXTRACT(year FROM sold_date) AS VARCHAR) || '-Q' || CAST(EXTRACT(quarter FROM sold_date) AS VARCHAR)"}
+        dimension: {is_time: true}
+        datatype: String
+
+  - name: inventory_snapshots
+    description: Weekly on-hand quantity per item and warehouse.
+    primary_key: [snapshot_date, item_sk, warehouse]
+    source: |
+      SELECT d.d_date AS snapshot_date, i.inv_item_sk AS item_sk, i.inv_warehouse_sk AS warehouse_sk,
+             i.inv_quantity_on_hand AS quantity_on_hand, it.i_category AS item_category
+      FROM inventory i
+      JOIN date_dim d ON d.d_date_sk = i.inv_date_sk
+      LEFT JOIN item it ON it.i_item_sk = i.inv_item_sk
+    fields:
+      - {name: snapshot_date,     expression: {sql: snapshot_date},     dimension: {is_time: true}, datatype: Date}
+      - {name: item_sk,           expression: {sql: item_sk},           datatype: Integer}
+      - {name: quantity_on_hand,  expression: {sql: quantity_on_hand},  datatype: Integer}
+      - {name: item_category,     expression: {sql: item_category},     dimension: {is_time: false}, datatype: String}
+      - {name: warehouse,         expression: {sql: "CAST(warehouse_sk AS VARCHAR)"}, dimension: {is_time: false}, datatype: String}
+
+metrics:
+  - name: gross_revenue
+    display_name: Gross revenue
+    description: Sum of extended sales price over store, catalog and web lines, by date of sale.
+    expression: {sql: "SUM(sales_lines.ext_sales_price)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: aggregate, dataset: sales_lines, time_field: sold_date, dimensions: [channel, quarter, item_category]}
+
+  - name: net_revenue
+    display_name: Net revenue
+    description: Gross revenue minus the returned amount of returns matched to the sale (same ticket/order and item), by date of sale.
+    expression: {sql: "SUM(sales_lines.ext_sales_price) - SUM(COALESCE(sales_lines.matched_return_amt, 0))"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: aggregate, dataset: sales_lines, time_field: sold_date, dimensions: [channel, quarter, item_category]}
+
+  - name: orders
+    display_name: Orders
+    description: Distinct store tickets plus distinct catalog and web order numbers, by date of sale.
+    expression: {sql: "COUNT(DISTINCT sales_lines.order_id)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: aggregate, dataset: sales_lines, time_field: sold_date, dimensions: [channel, quarter]}
+
+  - name: average_order_value
+    display_name: Average order value
+    description: Gross revenue divided by orders (ratio of sums).
+    expression: {sql: "SUM(sales_lines.ext_sales_price) / COUNT(DISTINCT sales_lines.order_id)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: aggregate, dataset: sales_lines, time_field: sold_date, dimensions: [channel, quarter]}
+
+  - name: return_rate
+    display_name: Return rate (value)
+    description: Returned amount of returns matched to sales in the period, divided by gross revenue of the period; percent.
+    expression: {sql: "100.0 * SUM(COALESCE(sales_lines.matched_return_amt, 0)) / SUM(sales_lines.ext_sales_price)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: aggregate, dataset: sales_lines, time_field: sold_date, dimensions: [channel, quarter, item_category]}
+
+  - name: active_customers
+    display_name: Active customers
+    description: Distinct bill-to customers with a purchase in the trailing 60-day window ending on the as-of date (end of the period). Rows with no customer are excluded.
+    expression: {sql: "COUNT(DISTINCT sales_lines.bill_customer_sk)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: trailing_distinct, dataset: sales_lines, time_field: sold_date, entity: bill_customer_sk, window_days: 60, dimensions: [channel]}
+
+  - name: new_customers
+    display_name: New customers
+    description: Distinct bill-to customers whose first purchase in any channel falls in the period.
+    expression: {sql: "COUNT(DISTINCT sales_lines.bill_customer_sk)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: first_event_distinct, dataset: sales_lines, time_field: sold_date, entity: bill_customer_sk, dimensions: [quarter]}
+
+  - name: repeat_purchase_rate
+    display_name: Repeat purchase rate
+    description: Percent of customers with at least one order in the period who placed two or more distinct orders in the period.
+    expression: {sql: "100.0 * COUNT(DISTINCT sales_lines.bill_customer_sk) FILTER (WHERE order_count >= 2) / COUNT(DISTINCT sales_lines.bill_customer_sk)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: entity_share, dataset: sales_lines, time_field: sold_date, entity: bill_customer_sk, unit: order_id, min_units: 2, dimensions: [quarter]}
+
+  - name: discount_rate
+    display_name: Discount rate
+    description: Extended discount amount divided by extended list price (ratio of sums); percent.
+    expression: {sql: "100.0 * SUM(sales_lines.ext_discount_amt) / SUM(sales_lines.ext_list_price)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: aggregate, dataset: sales_lines, time_field: sold_date, dimensions: [channel, quarter, item_category]}
+
+  - name: gross_margin_pct
+    display_name: Gross margin %
+    description: (Revenue minus extended wholesale cost) divided by revenue, ratio of sums; revenue is extended sales price; percent.
+    expression: {sql: "100.0 * (SUM(sales_lines.ext_sales_price) - SUM(sales_lines.ext_wholesale_cost)) / SUM(sales_lines.ext_sales_price)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: aggregate, dataset: sales_lines, time_field: sold_date, dimensions: [channel, quarter, item_category]}
+
+  - name: ending_inventory_units
+    display_name: Ending inventory units
+    description: Quantity on hand summed across items and warehouses at the last snapshot date inside the period.
+    expression: {sql: "SUM(inventory_snapshots.quantity_on_hand)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: snapshot_last, dataset: inventory_snapshots, time_field: snapshot_date, dimensions: [warehouse, item_category]}
+
+  - name: late_shipment_rate
+    display_name: Late shipment rate
+    description: Percent of catalog and web lines (with known sale and ship dates) shipped more than 5 days after the sale.
+    expression: {sql: "100.0 * AVG(CASE WHEN sales_lines.ship_date - sales_lines.sold_date > 5 THEN 1.0 ELSE 0.0 END)"}
+    nonportable_extensions:
+      - vendor_name: metricparity
+        data: {kind: aggregate, dataset: sales_lines, time_field: sold_date, filter: "channel IN ('catalog', 'web') AND ship_date IS NOT NULL AND sold_date IS NOT NULL", dimensions: [channel, quarter, item_category]}
