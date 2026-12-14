@@ -17,7 +17,11 @@ for r in recs:
         if not r.get("served_by"): problems.append(f"{rid}: OpenRouter did not report a host")
         if r.get("provider_cost_usd") is None: problems.append(f"{rid}: OpenRouter cost missing")
 hosts = sorted({h for r in recs for h in (r.get("served_by") or [])})
-if len(hosts) > 1: problems.append(f"served by more than one host {hosts}: the preset is not pinning a single host")
+pinned = sorted({h for r in recs for h in (r.get("provider_only") or [])})
+norm = lambda x: "".join(ch for ch in x.lower() if ch.isalnum())
+if pinned and hosts and not all(any(norm(h).startswith(norm(p)) or norm(p).startswith(norm(h)) for p in pinned) for h in hosts):
+    problems.append(f"served by {hosts}, but the run pinned {pinned}")
+if len(hosts) > 1: problems.append(f"served by more than one host {hosts}: host pinning is not working")
 print(f"{len(recs)} sessions; model(s) {sorted({r['model'] for r in recs})}; hosts {hosts or 'n/a'}; "
       f"turns {[r['num_turns'] for r in recs]}; sql calls {[r['sql_calls'] for r in recs]}")
 print("SMOKE PASSED" if not problems else "SMOKE FAILED:\n  " + "\n  ".join(problems))

@@ -8,10 +8,12 @@ Usage: python harness/harness.py --grid main|drift|all [--ids q01,q02] [--conds 
 
 Providers:
   anthropic   (default) the outer session's own Claude sign-in, as in the pilot.
-  openrouter  Claude Code pointed at OpenRouter's Anthropic-compatible endpoint. Needs OPENROUTER_API_KEY in the outer
-              environment. Pin one host per model with an OpenRouter preset (provider order = one host, fallbacks off)
-              and pass it as --model @preset/<name>. After each session the harness asks OpenRouter's generation endpoint
-              which host served each model call and what it cost, and logs both (served_by, provider_cost_usd).
+  openrouter  Claude Code talks to a local relay (harness/or_relay.py) that forwards to OpenRouter's Anthropic-compatible
+              endpoint. Needs OPENROUTER_API_KEY in the outer environment; the key stays in the relay, outside the sandbox.
+              --model is the OpenRouter model slug (e.g. deepseek/deepseek-v4.1-flash-1017); --or-only pins the serving
+              host(s), e.g. --or-only deepseek, with fallbacks off. The relay writes both into every request, so no
+              OpenRouter preset is needed. After each session the harness asks OpenRouter's generation endpoint which host
+              served each model call and what it cost, and logs both (served_by, provider_cost_usd).
 --tag keeps each model's runs apart: log runs/<tag>/runs.jsonl, transcripts runs/<tag>/transcripts, sql logs runs/<tag>/sql_logs.
 --max-cost stops the grid once the logged cost in this log (provider cost for openrouter, Claude Code's list-price
               cost for anthropic) reaches the cap; rerun the same command after raising it to resume.
@@ -31,17 +33,25 @@ TOOLS = ["mcp__mp__run_sql", "mcp__mp__submit_answer"]
 PROVIDER = "anthropic"
 OPENROUTER_BASE = "https://openrouter.ai/api"
 OPENROUTER_KEY_ENV = "OPENROUTER_API_KEY"
+OR_ONLY = []               # OpenRouter host(s) allowed to serve; fallbacks always off
+RELAY = None
 OUT = f"{ROOT}/runs"       # per-tag output dir, set by configure()
 QFILE = "questions/pilot.jsonl"
 
-def configure(model=None, provider="anthropic", tag=None):
+def configure(model=None, provider="anthropic", tag=None, or_only=None):
     """Set the model under test, its provider and the output folder. Used by harness.py and leak_test.py."""
-    global MODEL, PROVIDER, OUT
+    global MODEL, PROVIDER, OUT, OR_ONLY, RELAY
     if model: MODEL = model
     if provider not in ("anthropic", "openrouter"): raise ValueError(provider)
     if provider == "openrouter" and not os.environ.get(OPENROUTER_KEY_ENV):
         sys.exit(f"--provider openrouter needs {OPENROUTER_KEY_ENV} in the environment")
     PROVIDER = provider
+    OR_ONLY = [h for h in (or_only or []) if h]
+    if provider == "openrouter":
+        if not OR_ONLY: sys.exit("--provider openrouter needs --or-only <host> (one host, fallbacks off)")
+        from or_relay import Relay
+        if RELAY: RELAY.close()
+        RELAY = Relay(OPENROUTER_BASE, os.environ[OPENROUTER_KEY_ENV], MODEL, OR_ONLY)
     OUT = f"{ROOT}/runs/{tag}" if tag else f"{ROOT}/runs"
     return OUT
 
@@ -105,8 +115,10 @@ def child_env(run_dir):
     env["PATH"] = f"/opt/node22/bin:{os.path.dirname(sys.executable)}:/usr/local/bin:/usr/bin:/bin"
     key = env.pop(OPENROUTER_KEY_ENV, None)      # never visible under its own name inside the sandbox
     if PROVIDER == "openrouter":
-        env["ANTHROPIC_BASE_URL"] = OPENROUTER_BASE   # Claude Code appends /v1/messages
-        env["ANTHROPIC_AUTH_TOKEN"] = key
+        env["ANTHROPIC_BASE_URL"] = RELAY.url         # local relay; it adds the real key, model and host pin
+        env["ANTHROPIC_AUTH_TOKEN"] = "relay-local-not-a-secret"
+        for k in ("NO_PROXY", "no_proxy"):
+            env[k] = ",".join(filter(None, [env.get(k, ""), "127.0.0.1", "localhost"]))
         env["ANTHROPIC_API_KEY"] = ""                 # must be blank so the auth token is used
         for k in ("CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_CUSTOM_HEADERS"):
             env.pop(k, None)                          # outer cloud-session sign-in must not override the OpenRouter endpoint
@@ -181,7 +193,7 @@ def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=F
                num_turns=(res or {}).get("num_turns"), cost_usd=(res or {}).get("total_cost_usd"),
                duration_ms=(res or {}).get("duration_ms"), duration_api_ms=(res or {}).get("duration_api_ms"),
                usage={k: usage.get(k) for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")},
-               provider=PROVIDER, served_by=served_by, provider_cost_usd=provider_cost, generations=gens,
+               provider=PROVIDER, provider_only=OR_ONLY or None, served_by=served_by, provider_cost_usd=provider_cost, generations=gens,
                rate_limit_utilization=rate, session_id=(res or {}).get("session_id"), answer=answer, sql_calls=sql_log.count('"query"'),
                stderr_tail=err[-400:] if err else "")
     if not keep_dir:
@@ -272,16 +284,17 @@ def main():
     ap.add_argument("--model", default=MODEL); ap.add_argument("--provider", default="anthropic", choices=["anthropic", "openrouter"])
     ap.add_argument("--tag", default=None); ap.add_argument("--questions", default="questions/pilot.jsonl")
     ap.add_argument("--max-cost", type=float, default=None)
+    ap.add_argument("--or-only", default="", help="OpenRouter host(s) allowed to serve, comma-separated (openrouter only)")
     a = ap.parse_args()
     global RUN_DB_SHA, COST_CAP, QFILE, QFILE_SHA
-    out_dir = configure(a.model, a.provider, a.tag)
+    out_dir = configure(a.model, a.provider, a.tag, a.or_only.split(","))
     a.log = a.log or f"{out_dir}/runs.jsonl"
     os.makedirs(os.path.dirname(a.log), exist_ok=True)
     RUN_DB_SHA = file_sha(f"{OPT}/tpcds_pilot.duckdb")
     COST_CAP = a.max_cost
     if os.path.exists(a.log):
         SPENT[0] = sum(run_cost(json.loads(l)) or 0 for l in open(a.log))
-    print(f"model={MODEL} provider={PROVIDER} log={a.log} spent_so_far=${SPENT[0]:.2f} cap={COST_CAP}", flush=True)
+    print(f"model={MODEL} provider={PROVIDER} only={OR_ONLY or '-'} log={a.log} spent_so_far=${SPENT[0]:.2f} cap={COST_CAP}", flush=True)
     if COST_CAP is not None and SPENT[0] >= COST_CAP: sys.exit("cost cap already reached; raise --max-cost to continue")
     QFILE = a.questions; QFILE_SHA = file_sha(os.path.join(ROOT, QFILE))
     qs = [json.loads(l) for l in open(os.path.join(ROOT, a.questions))]
