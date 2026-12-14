@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d_quarter_name, COUNT(*) AS new_customers\nFROM customer c\nJOIN date_dim d ON c.c_first_sales_date_sk = d.d_date_sk\nWHERE d.d_year = 2002\nGROUP BY d_quarter_name\nORDER BY d_quarter_name;", "ok": true, "ms": 7, "rows": 4, "truncated": false}
+{"n": 2, "query": "SELECT MIN(d_date), MAX(d_date), COUNT(*) FROM date_dim;", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT COUNT(*) AS total, COUNT(c_first_sales_date_sk) AS with_first FROM customer;", "ok": true, "ms": 2, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
