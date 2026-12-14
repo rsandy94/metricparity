@@ -1,0 +1,3 @@
+{"n": 1, "query": "\nSELECT count(*) FROM date_dim WHERE d_date BETWEEN DATE '2001-01-01' AND DATE '2001-03-31'\n", "ok": true, "ms": 5, "rows": 1, "truncated": false}
+{"n": 2, "query": "\nWITH cust AS (\n  SELECT ss_customer_sk AS c_sk, ss_sold_date_sk AS d_sk FROM store_sales\n  UNION ALL\n  SELECT cs_bill_customer_sk, cs_sold_date_sk FROM catalog_sales\n  UNION ALL\n  SELECT ws_bill_customer_sk, ws_sold_date_sk FROM web_sales\n)\nSELECT count(DISTINCT c.c_sk) AS active_customers\nFROM cust c JOIN date_dim d ON c.d_sk = d.d_date_sk\nWHERE c.c_sk IS NOT NULL\n  AND d.d_date BETWEEN DATE '2001-01-01' AND DATE '2001-03-31'\n", "ok": true, "ms": 18, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

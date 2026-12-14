@@ -1,0 +1,3 @@
+{"n": 1, "query": "WITH cs AS (\n  SELECT cs_sold_date_sk AS sd, cs_ship_date_sk AS shp FROM catalog_sales\n  UNION ALL\n  SELECT ws_sold_date_sk, ws_ship_date_sk FROM web_sales\n)\nSELECT\n  COUNT(*) FILTER (WHERE shp IS NOT NULL AND sd IS NOT NULL) AS eligible,\n  COUNT(*) FILTER (WHERE shp IS NOT NULL AND sd IS NOT NULL AND (ds2.d_date - ds1.d_date) > 7) AS late\nFROM cs\nJOIN date_dim ds1 ON cs.sd = ds1.d_date_sk\nLEFT JOIN date_dim ds2 ON cs.shp = ds2.d_date_sk\nWHERE ds1.d_date >= DATE '2001-12-01' AND ds1.d_date <= DATE '2001-12-31'", "ok": true, "ms": 14, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT 69431.0/74312.0*100 AS late_rate", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

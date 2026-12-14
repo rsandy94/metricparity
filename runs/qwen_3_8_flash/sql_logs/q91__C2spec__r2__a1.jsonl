@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH lines AS (\n  SELECT ss_customer_sk AS c_sk, ss_sold_date_sk AS dsk FROM store_sales\n  UNION ALL\n  SELECT cs_bill_customer_sk, cs_sold_date_sk FROM catalog_sales\n  UNION ALL\n  SELECT ws_bill_customer_sk, ws_sold_date_sk FROM web_sales\n)\nSELECT COUNT(DISTINCT c_sk) AS active_customers\nFROM lines JOIN date_dim ON lines.dsk = date_dim.d_date_sk\nWHERE c_sk IS NOT NULL\n  AND d_date BETWEEN DATE '2001-01-01' AND DATE '2001-03-31'", "ok": true, "ms": 21, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
