@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d_date, COUNT(*) n FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk WHERE (d_date >= DATE '2001-06-01' AND d_date <= DATE '2001-06-30') OR (d_date >= DATE '2002-06-01' AND d_date <= DATE '2002-06-30') GROUP BY d_date ORDER BY d_date", "ok": true, "ms": 8, "rows": 8, "truncated": false}
+{"n": 2, "query": "SELECT inv_date_sk, SUM(inv_quantity_on_hand) tot FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk WHERE d_date IN (DATE '2001-06-28', DATE '2002-06-27') GROUP BY inv_date_sk ORDER BY inv_date_sk", "ok": true, "ms": 4, "rows": 2, "truncated": false}
+{"n": 3, "query": "SELECT (21311219.0 - 21359485.0) / 21359485.0 * 100 AS pct_change", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
