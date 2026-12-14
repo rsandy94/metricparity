@@ -1,0 +1,3 @@
+{"n": 1, "query": "with q as (select d.d_qoy qq, i.inv_date_sk, d.d_date, sum(inv_quantity_on_hand) s from inventory i join date_dim d on d.d_date_sk=i.inv_date_sk where d.d_year=2002 and d.d_qoy in (3,4) group by all), l as (select qq, max(d_date) md from q group by qq) select q.qq, q.d_date, q.s from q join l on q.qq=l.qq and q.d_date=l.md", "ok": true, "ms": 20, "rows": 2, "truncated": false}
+{"n": 2, "query": "select (21363906.0-21421778)/21421778*100", "ok": true, "ms": 5, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

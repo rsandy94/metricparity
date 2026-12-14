@@ -1,0 +1,2 @@
+{"n": 1, "query": "with u as (select cs_item_sk i, cs_sold_date_sk s, cs_ship_date_sk h from catalog_sales union all select ws_item_sk, ws_sold_date_sk, ws_ship_date_sk from web_sales)\nselect i_category, count(*) n, avg((h-s>30)::int)*100 r30, avg((h-s>60)::int)*100 r60, avg((h-s>90)::int)*100 r90, avg((h-s>7)::int)*100 r7\nfrom u join date_dim d on d.d_date_sk=s join item on i_item_sk=i where d_year=2001 and h is not null group by 1 order by r90 desc", "ok": true, "ms": 47, "rows": 11, "truncated": false}
+{"submit_answer": true, "refused": false}

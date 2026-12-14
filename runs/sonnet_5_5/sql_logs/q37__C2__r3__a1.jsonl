@@ -1,0 +1,3 @@
+{"n": 1, "query": "WITH s AS (SELECT d.d_date dt, i.inv_quantity_on_hand q, CAST(EXTRACT(year FROM d.d_date) AS VARCHAR)||'-Q'||CAST(EXTRACT(quarter FROM d.d_date) AS VARCHAR) qt FROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk), l AS (SELECT qt, MAX(dt) m FROM s WHERE qt IN ('2002-Q3','2002-Q4') GROUP BY qt) SELECT l.qt, l.m, SUM(q) FROM s JOIN l ON s.qt=l.qt AND s.dt=l.m GROUP BY 1,2 ORDER BY 1", "ok": true, "ms": 449, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT 100.0*(21363906-21421778)/21421778", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

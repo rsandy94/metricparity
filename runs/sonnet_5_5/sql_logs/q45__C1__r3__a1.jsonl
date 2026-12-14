@@ -1,0 +1,2 @@
+{"n": 1, "query": "with l as (\nselect cs_sold_date_sk s, cs_ship_date_sk h from catalog_sales union all select ws_sold_date_sk, ws_ship_date_sk from web_sales)\nselect 100.0*avg(case when sh.d_date - sd.d_date > 7 then 1 else 0 end), count(*) from l join date_dim sd on sd.d_date_sk=s join date_dim sh on sh.d_date_sk=h where sd.d_year=2002 and sd.d_qoy=4", "ok": true, "ms": 23, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

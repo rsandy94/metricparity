@@ -1,0 +1,3 @@
+{"n": 1, "query": "WITH s AS (SELECT d.d_date dt, i.inv_quantity_on_hand q FROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk WHERE d.d_year=2002),\nx AS (SELECT d_qoy qn, 1 FROM date_dim LIMIT 0),\np AS (SELECT CASE WHEN dt BETWEEN DATE '2002-07-01' AND DATE '2002-09-30' THEN 3 WHEN dt BETWEEN DATE '2002-10-01' AND DATE '2002-12-31' THEN 4 END qn, dt, q FROM s),\nl AS (SELECT qn, max(dt) m FROM p WHERE qn IS NOT NULL GROUP BY 1)\nSELECT l.qn, l.m, sum(p.q) FROM l JOIN p ON p.dt=l.m GROUP BY 1,2 ORDER BY 1", "ok": true, "ms": 34, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT 100.0*(21363906-21421778)/21421778", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

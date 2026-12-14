@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH s AS (SELECT d.d_date dt, i.inv_warehouse_sk w, i.inv_quantity_on_hand q FROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk WHERE d.d_date BETWEEN '2002-10-01' AND '2002-12-31') SELECT CAST(w AS VARCHAR) k, SUM(q) v FROM s WHERE dt=(SELECT MAX(dt) FROM s) GROUP BY w ORDER BY v DESC", "ok": true, "ms": 17, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}
