@@ -73,6 +73,18 @@ assert g[0]["ok"] and g[0]["provider_name"] == "DeepSeek" and g[0]["total_cost"]
 assert not g[1]["ok"] and "error" in g[1] and len(calls) == 3
 assert calls[0].startswith("https://openrouter.ai/api/v1/generation?id=gen-1")
 
+# --or-lookup later: the background thread looks generations up after the session and appends them to a side file;
+# the cost counts toward the cap
+import tempfile, threading as _th
+H.DeferredLookup.DELAY_S = 0; H.SPENT[0] = 0.0; H.COST_CAP = 0.002
+_p = os.path.join(tempfile.mkdtemp(), "generations_deferred.jsonl")
+_dl = H.DeferredLookup(_p, _th.Lock()); _dl.put("q01__C2__r1", 1, ["gen-1", "gen-2"]); _dl.put("q02__C2__r1", 1, ["bad-3"]); _dl.drain()
+_lines = [json.loads(l) for l in open(_p)]
+assert _lines[0]["run_id"] == "q01__C2__r1" and _lines[0]["served_by"] == ["DeepSeek"] and _lines[0]["provider_cost_usd"] == 0.0024
+assert _lines[1]["provider_cost_usd"] is None and not _lines[1]["generations"][0]["ok"]
+assert H.STOP_EVT.is_set()          # 0.0024 >= cap 0.002
+H.STOP_EVT.clear(); H.COST_CAP = None; H.SPENT[0] = 0.0
+
 # out of OpenRouter credit stops the grid instead of counting as a harness failure
 rec = dict(timed_out=False, result_text="API Error: 402 Insufficient credits", terminal_reason="api_error", is_error=True,
            result_subtype="success", init_ok=True, answer=None)
