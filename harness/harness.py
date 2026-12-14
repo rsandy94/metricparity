@@ -203,7 +203,8 @@ def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=F
     return rec, out, sql_log
 
 RATE_WORDS = ("usage limit", "rate limit", "rate_limit", "limit reached", "overloaded", "429",
-              "insufficient credits", "402", "payment required")   # out of OpenRouter credit: stop, don't count as a failure
+              "insufficient credits", "402", "payment required",
+              "hour limit", "hit your")   # Claude plan: "you've hit your 5-hour limit" (added 2026-12-14)   # out of OpenRouter credit: stop, don't count as a failure
 
 def classify(rec):
     """-> (status, harness_failure_reason|None). Turn-cap and no-answer are model outcomes, not harness failures."""
@@ -222,10 +223,12 @@ def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
 
 class Stop(Exception): pass
 
-def execute(spec, qtext, log_path, lock, sleeper=None):
+def execute(spec, qtext, log_path, lock, sleeper=None, last_attempt=0, counted=0):
+    """last_attempt: highest attempt number already logged for this run (new attempts are numbered after it, so no
+    transcript is overwritten); counted: logged attempts that count toward MAX_ATTEMPTS (limit refusals do not)."""
     run_id = spec["run_id"]
     prompt = user_prompt(spec["condition"], qtext)
-    for attempt in range(1, MAX_ATTEMPTS + 1):
+    for attempt in range(last_attempt + 1, last_attempt + 1 + MAX_ATTEMPTS - counted):
         rec, out, sql_log = run_session(f"{run_id}__a{attempt}", prompt)
         status, why = classify(rec)
         full = dict(run_id=run_id, attempt=attempt, question_id=spec["qid"], condition=spec["condition"], arm=spec["arm"],
@@ -252,15 +255,27 @@ def run_cost(r):
     """Cost of one logged attempt: what OpenRouter billed, or Claude Code's list-price figure for Anthropic runs."""
     return r.get("provider_cost_usd") if r.get("provider", "anthropic") == "openrouter" else r.get("cost_usd")
 
-def done_ids(log_path):
-    done, attempts = set(), {}
+def is_limit_refusal(r):
+    """A rate/usage/credit-limit refusal: never counts toward MAX_ATTEMPTS. Also catches attempts logged as
+    harness_failure before "hour limit" was added to RATE_WORDS (the log itself is append-only and never edited)."""
+    return r["status"] == "rate_limited" or (r["status"] == "harness_failure" and
+                                             any(w in (r.get("harness_failure_reason") or "") for w in RATE_WORDS))
+
+def log_state(log_path):
+    """-> (done run_ids, {run_id: highest attempt logged}, {run_id: attempts counted toward MAX_ATTEMPTS})"""
+    done, last, counted = set(), {}, {}
     if os.path.exists(log_path):
         for l in open(log_path):
-            r = json.loads(l)
-            attempts[r["run_id"]] = max(attempts.get(r["run_id"], 0), r["attempt"])
-            if r["status"] not in ("harness_failure", "rate_limited") or r["attempt"] >= MAX_ATTEMPTS:
-                done.add(r["run_id"])
-    return done
+            r = json.loads(l); rid = r["run_id"]
+            last[rid] = max(last.get(rid, 0), r["attempt"])
+            if is_limit_refusal(r): continue
+            counted[rid] = counted.get(rid, 0) + 1
+            if r["status"] != "harness_failure" or counted[rid] >= MAX_ATTEMPTS:
+                done.add(rid)
+    return done, last, counted
+
+def done_ids(log_path):
+    return log_state(log_path)[0]
 
 def grid(kind, qs, conds, ids, reps=1, drift_conds=("C2v2",)):
     specs = []
@@ -302,14 +317,14 @@ def main():
     qs = [json.loads(l) for l in open(os.path.join(ROOT, a.questions))]
     qtext = {q["id"]: q["text"] for q in qs}
     specs = grid(a.grid, qs, a.conds.split(","), set(filter(None, a.ids.split(","))), a.reps, tuple(a.drift_conds.split(",")))
-    done = done_ids(a.log)
+    done, last_att, counted = log_state(a.log)
     todo = [s for s in specs if s["run_id"] not in done]
     if a.limit: todo = todo[: a.limit]
     print(f"{len(specs)} runs in grid, {len(specs) - len(todo)} already done, running {len(todo)}", flush=True)
     lock = threading.Lock(); stop = threading.Event()
     def work(s):
         if stop.is_set(): return
-        try: execute(s, qtext[s["qid"]], a.log, lock)
+        try: execute(s, qtext[s["qid"]], a.log, lock, last_attempt=last_att.get(s["run_id"], 0), counted=counted.get(s["run_id"], 0))
         except Stop as e:
             stop.set(); print("STOPPED at", e, "- rate limit, credit or cost cap; rerun the same command to resume", flush=True)
     with ThreadPoolExecutor(a.workers) as ex: list(ex.map(work, todo))
