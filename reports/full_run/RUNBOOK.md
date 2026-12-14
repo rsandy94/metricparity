@@ -14,10 +14,7 @@ Scope (approved by Sandeep 2026-12-13): 100 questions in `questions/full.jsonl`,
 ## One-time environment setup (Sandeep, in the cloud environment settings)
 - Network: add `openrouter.ai` to Allowed domains (only needed for the two OpenRouter sessions).
 - Environment variable `OPENROUTER_API_KEY` = your OpenRouter key (OpenRouter sessions only). Keep a small balance on it.
-- In OpenRouter, create one preset per model that pins a single host with fallbacks off, for example:
-  - `mp-deepseek`: model DeepSeek V4.1 Flash, provider order = [DeepSeek], allow fallbacks = off
-  - `mp-qwen`: model Qwen 3.8 Flash, provider order = [Alibaba], allow fallbacks = off
-  Use the model's own lab as the host where offered, so the weights are not a third-party quantised copy. Record the preset settings (screenshot or JSON) in `reports/<tag>/preset.md`.
+- No OpenRouter preset is needed. The harness pins the model and a single host itself (`--model <slug> --or-only <host>`, fallbacks off) through a local relay; see `harness/or_relay.py`. Use the model's own lab as the host where OpenRouter offers it, so the weights are not a third-party quantised copy.
 
 ## Setup in each session
 ```
@@ -41,12 +38,17 @@ python -I harness/test_harness.py       # offline, must print "harness tests pas
 | | Sonnet 5.5 | DeepSeek V4.1 Flash | Qwen 3.8 Flash |
 |---|---|---|---|
 | TAG | `sonnet_5_5` | `deepseek_v4_1_flash` | `qwen_3_8_flash` |
-| MODEL | `claude-sonnet-5-5` | `@preset/mp-deepseek` | `@preset/mp-qwen` |
+| MODEL | `claude-sonnet-5-5` | `deepseek/deepseek-v4.1-flash-1017` | Qwen 3.8 Flash slug from step 0 (e.g. `qwen/qwen3.8-flash`) |
+| ONLY (host) | — | `deepseek` | `alibaba` |
 | PROVIDER | `anthropic` (your Claude plan) | `openrouter` | `openrouter` |
 | CAP (USD) | 90 (list price; plan usage) | 45 | 22 |
 | Branch | `full-run/sonnet_5_5` | `full-run/deepseek_v4_1_flash` | `full-run/qwen_3_8_flash` |
 
-Set `M="--model MODEL --provider PROVIDER"` from the table, then:
+Set `M="--model MODEL --provider PROVIDER"` from the table, and for the OpenRouter models add `--or-only ONLY`. Then:
+
+0. **OpenRouter preflight (OpenRouter models only; free, no model call).** Confirm the slug exists and the pinned host serves it:
+   `curl -sS https://openrouter.ai/api/v1/models/MODEL/endpoints | python3 -c "import sys,json; d=json.load(sys.stdin)['data']; print(d['id']); [print(e.get('provider_name'), e.get('tag'), e.get('quantization')) for e in d['endpoints']]"`
+   The ONLY host must be in the list. Write the list (host, quantization) into `reports/TAG/host.md`. If the host is missing, stop and ask Sandeep which host to pin; do not pick one yourself.
 
 1. **Smoke test (3 sessions).**
    `python harness/harness.py --grid main --ids q01,q02,q03 --conds C2 --reps 1 --tag TAG_smoke $M`

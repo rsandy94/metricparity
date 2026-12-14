@@ -79,9 +79,9 @@ def check(label, rec, out, sql_log, tokens, extra_ok_tools=()):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=H.MODEL); ap.add_argument("--provider", default="anthropic", choices=["anthropic", "openrouter"])
-    ap.add_argument("--tag", default=None)
+    ap.add_argument("--tag", default=None); ap.add_argument("--or-only", default="")
     a = ap.parse_args()
-    out_dir = H.configure(a.model, a.provider, a.tag)
+    out_dir = H.configure(a.model, a.provider, a.tag, a.or_only.split(","))
     rep_dir = f"{ROOT}/reports/{a.tag}" if a.tag else f"{ROOT}/reports"
     lt = f"{out_dir}/leak_test"
     os.makedirs(lt, exist_ok=True); os.makedirs(rep_dir, exist_ok=True)
