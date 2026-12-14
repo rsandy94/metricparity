@@ -1,0 +1,2 @@
+{"n": 1, "query": "with l as (\nselect cs_item_sk i, cs_sold_date_sk s, cs_ship_date_sk h from catalog_sales\nunion all select ws_item_sk, ws_sold_date_sk, ws_ship_date_sk from web_sales)\nselect i_category key, 100.0*avg(case when h.d_date - s.d_date > 7 then 1 else 0 end) v, count(*) n\nfrom l join date_dim s on s.d_date_sk=l.s join date_dim h on h.d_date_sk=l.h join item on i_item_sk=l.i\nwhere s.d_year=2000 group by 1 order by v desc", "ok": true, "ms": 58, "rows": 11, "truncated": false}
+{"submit_answer": true, "refused": false}
