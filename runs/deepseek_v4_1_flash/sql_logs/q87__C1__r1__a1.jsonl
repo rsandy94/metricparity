@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT inv_warehouse_sk, d_date, inv_quantity_on_hand FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk WHERE d_year = 2000 ORDER BY d_date DESC LIMIT 5", "ok": true, "ms": 12, "rows": 5, "truncated": false}
+{"n": 2, "query": "SELECT MAX(d_date) FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk WHERE d_year = 2000", "ok": true, "ms": 6, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT inv_warehouse_sk, SUM(inv_quantity_on_hand) AS units FROM inventory WHERE inv_date_sk = (SELECT inv_date_sk FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk WHERE d_year = 2000 ORDER BY d_date DESC LIMIT 1) GROUP BY inv_warehouse_sk ORDER BY units DESC", "ok": true, "ms": 7, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

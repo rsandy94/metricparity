@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT d_year, max(d_date_sk) AS max_sk, max(d_date) AS max_date\nFROM date_dim\nWHERE d_qoy = 2 AND d_year IN (1999, 2000)\n  AND d_date_sk IN (SELECT DISTINCT inv_date_sk FROM inventory)\nGROUP BY d_year ORDER BY d_year", "ok": true, "ms": 12, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT count(*) AS n, count(DISTINCT inv_date_sk) AS dates, min(inv_date_sk), max(inv_date_sk) FROM inventory", "ok": true, "ms": 9, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT inv_date_sk, sum(inv_quantity_on_hand) AS units\nFROM inventory\nWHERE inv_date_sk IN (2451354, 2451725)\nGROUP BY inv_date_sk ORDER BY inv_date_sk", "ok": true, "ms": 2, "rows": 2, "truncated": false}
+{"n": 4, "query": "SELECT (21361223.0 - 21340406.0) / 21340406.0 * 100 AS pct_change", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
