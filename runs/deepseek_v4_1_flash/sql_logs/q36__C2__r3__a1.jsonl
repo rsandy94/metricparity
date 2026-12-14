@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT MAX(d.d_date) AS last_snap, MIN(d.d_date) AS first_snap FROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk WHERE d.d_year = 2002 AND d.d_qoy = 4", "ok": true, "ms": 8, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT COUNT(*) AS n, MIN(d.d_date), MAX(d.d_date) FROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk", "ok": true, "ms": 12, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT CAST(i.inv_warehouse_sk AS VARCHAR) AS warehouse, SUM(i.inv_quantity_on_hand) AS units\nFROM inventory i\nWHERE i.inv_date_sk = (SELECT d_date_sk FROM date_dim WHERE d_date = DATE '2002-12-26')\nGROUP BY 1 ORDER BY units DESC", "ok": true, "ms": 4, "rows": 5, "truncated": false}
+{"n": 4, "query": "SELECT d.d_date, COUNT(*) AS rows, COUNT(DISTINCT i.inv_warehouse_sk) AS wh, SUM(i.inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk\nWHERE d.d_date >= DATE '2002-12-01' GROUP BY 1 ORDER BY 1 DESC LIMIT 6", "ok": true, "ms": 6, "rows": 4, "truncated": false}
+{"submit_answer": true, "refused": false}
