@@ -48,6 +48,9 @@ assert seen["path"] == "/api/v1/messages?beta=true" and seen["auth"] == "Bearer 
 assert seen["body"]["model"] == SLUG and seen["body"]["provider"] == {"only": ["deepseek"], "allow_fallbacks": False}
 assert seen["leaked_headers"] == []
 r.close(); up.shutdown()
+from or_relay import provider_prefs
+assert provider_prefs(["deepinfra/fp8"]) == {"only": ["deepinfra"], "allow_fallbacks": False, "quantizations": ["fp8"]}
+assert provider_prefs(["deepseek"]) == {"only": ["deepseek"], "allow_fallbacks": False}
 
 # cost: OpenRouter-billed cost for openrouter runs, Claude Code's figure otherwise; missing stays missing
 assert H.run_cost(dict(provider="openrouter", provider_cost_usd=0.004, cost_usd=0.2)) == 0.004
