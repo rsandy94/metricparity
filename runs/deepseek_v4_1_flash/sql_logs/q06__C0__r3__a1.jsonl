@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT 'store' AS channel, SUM(ss_net_paid) AS net_rev\nFROM store_sales s JOIN date_dim d ON s.ss_sold_date_sk = d.d_date_sk\nWHERE d.d_year = 2001\nUNION ALL\nSELECT 'catalog', SUM(cs_net_paid)\nFROM catalog_sales s JOIN date_dim d ON s.cs_sold_date_sk = d.d_date_sk\nWHERE d.d_year = 2001\nUNION ALL\nSELECT 'web', SUM(ws_net_paid)\nFROM web_sales s JOIN date_dim d ON s.ws_sold_date_sk = d.d_date_sk\nWHERE d.d_year = 2001", "ok": true, "ms": 20, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}
