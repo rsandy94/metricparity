@@ -1,0 +1,2 @@
+{"n": 1, "query": "with l as (\nselect ss_sold_date_sk d, ss_customer_sk c from store_sales\nunion all select cs_sold_date_sk, cs_bill_customer_sk from catalog_sales\nunion all select ws_sold_date_sk, ws_bill_customer_sk from web_sales)\nselect e, count(distinct c) n from (\nselect DATE '2001-12-31' e, c, d from l union all select DATE '2002-12-31', c, d from l) x\njoin date_dim dd on dd.d_date_sk=x.d\nwhere c is not null and dd.d_date<=e and dd.d_date>e-90\ngroup by e order by e", "ok": true, "ms": 83, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": false}

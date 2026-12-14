@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH s AS (SELECT d.d_date sd, i.inv_item_sk, i.inv_quantity_on_hand q FROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk WHERE d.d_date BETWEEN '2001-10-01' AND '2001-12-31'), m AS (SELECT max(sd) md FROM s) SELECT it.i_category, SUM(q) v FROM s JOIN m ON s.sd=m.md LEFT JOIN item it ON it.i_item_sk=s.inv_item_sk GROUP BY 1 ORDER BY 2 DESC LIMIT 5", "ok": true, "ms": 17, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,2 @@
+{"n": 1, "query": "with d as (select d.d_year y, d.d_date, sum(i.inv_quantity_on_hand) q from inventory i join date_dim d on d.d_date_sk=i.inv_date_sk where d.d_moy=6 and d.d_year in (2001,2002) group by 1,2), m as (select y, max(d_date) md from d group by y) select d.y, d.d_date, q from d join m on d.y=m.y and d.d_date=m.md", "ok": true, "ms": 13, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": false}
