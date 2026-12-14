@@ -39,7 +39,7 @@ python -I harness/test_harness.py       # offline, must print "harness tests pas
 |---|---|---|---|
 | TAG | `sonnet_5_5` | `deepseek_v4_1_flash` | `qwen_3_8_flash` |
 | MODEL | `claude-sonnet-5-5` | `deepseek/deepseek-v4.1-flash-1017` | Qwen 3.8 Flash slug from step 0 (e.g. `qwen/qwen3.8-flash`) |
-| ONLY (host) | — | `deepseek` | `alibaba` |
+| ONLY (host) | — | chosen by step 0b from: `deepseek deepinfra/fp8 nebius/fp8 parasail/fp8 crusoe/fp8` | chosen by step 0b from: `alibaba deepinfra/fp8 together fireworks` |
 | PROVIDER | `anthropic` (your Claude plan) | `openrouter` | `openrouter` |
 | CAP (USD) | 90 (list price; plan usage) | 45 | 22 |
 | Branch | `full-run/sonnet_5_5` | `full-run/deepseek_v4_1_flash` | `full-run/qwen_3_8_flash` |
@@ -49,6 +49,9 @@ Set `M="--model MODEL --provider PROVIDER"` from the table, and for the OpenRout
 0. **OpenRouter preflight (OpenRouter models only; free, no model call).** Confirm the slug exists and the pinned host serves it:
    `curl -sS https://openrouter.ai/api/v1/models/MODEL/endpoints | python3 -c "import sys,json; d=json.load(sys.stdin)['data']; print(d['id']); [print(e.get('provider_name'), e.get('tag'), e.get('quantization')) for e in d['endpoints']]"`
    The ONLY host must be in the list. Write the list (host, quantization) into `reports/TAG/host.md`. If the host is missing, stop and ask Sandeep which host to pin; do not pick one yourself.
+0b. **Host probe (OpenRouter models only; one tiny tool-use call per host tried, well under $0.01).** The candidate order is fixed in the table (the lab's own host first, then full-precision fp8 hosts):
+   `python harness/or_probe.py MODEL <candidates in table order>`
+   Use the printed `CHOSEN HOST` as ONLY for every later step. Paste the probe output into `reports/TAG/host.md`. If no host works, stop and report. (Added 2026-12-14: the DeepSeek host returned 404 `model_not_found` for Claude Code's tool-use requests.)
 
 1. **Smoke test (3 sessions).**
    `python harness/harness.py --grid main --ids q01,q02,q03 --conds C2 --reps 1 --tag TAG_smoke $M`

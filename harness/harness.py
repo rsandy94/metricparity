@@ -159,6 +159,7 @@ def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=F
         cmd[cmd.index("--append-system-prompt") + 1] = system_prompt
     if cmd_mod: cmd = cmd_mod(cmd)
     env = child_env(run_dir); env.update(env_extra or {})
+    n_err0 = len(RELAY.errors) if RELAY else 0
     t0 = time.time(); started = dt.datetime.now(dt.timezone.utc).isoformat()
     try:
         p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=RUN_TIMEOUT_S, env=env)
@@ -195,7 +196,8 @@ def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=F
                usage={k: usage.get(k) for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")},
                provider=PROVIDER, provider_only=OR_ONLY or None, served_by=served_by, provider_cost_usd=provider_cost, generations=gens,
                rate_limit_utilization=rate, session_id=(res or {}).get("session_id"), answer=answer, sql_calls=sql_log.count('"query"'),
-               stderr_tail=err[-400:] if err else "")
+               stderr_tail=err[-400:] if err else "",
+               upstream_errors=(RELAY.errors[n_err0:][:5] if RELAY else None))   # OpenRouter error text (with >1 worker it may include a parallel session's)
     if not keep_dir:
         shutil.rmtree(run_dir, ignore_errors=True)
     return rec, out, sql_log

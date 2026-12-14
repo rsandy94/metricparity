@@ -16,6 +16,15 @@ import http.server, json, os, ssl, threading, urllib.request, urllib.error
 
 PASS_HEADERS = ("content-type", "anthropic-version", "accept")
 
+def provider_prefs(only):
+    """Host specs like "deepseek" or "deepinfra/fp8" -> OpenRouter provider preferences, fallbacks always off.
+    A "/fp8"-style suffix also restricts the quantization."""
+    hosts = [h.split("/")[0] for h in only]
+    quants = sorted({h.split("/", 1)[1] for h in only if "/" in h})
+    p = {"only": hosts, "allow_fallbacks": False}
+    if quants: p["quantizations"] = quants
+    return p
+
 def ssl_context():
     for k in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"):
         if os.environ.get(k) and os.path.exists(os.environ[k]):
@@ -26,7 +35,8 @@ class Relay:
     def __init__(self, upstream, key, model, only=None):
         self.upstream, self.key, self.model, self.only = upstream.rstrip("/"), key, model, list(only or [])
         self.ctx = ssl_context() if upstream.startswith("https") else None
-        self.log = []          # (path, status) per request, for tests
+        self.log = []          # (path, status) per request
+        self.errors = []       # upstream error bodies (first 500 chars), so a failure says why
         relay = self
 
         class H(http.server.BaseHTTPRequestHandler):
@@ -40,7 +50,7 @@ class Relay:
                         d = json.loads(body)
                         d["model"] = relay.model
                         if relay.only:
-                            d["provider"] = {"only": relay.only, "allow_fallbacks": False}
+                            d["provider"] = provider_prefs(relay.only)
                         body = json.dumps(d).encode()
                     except ValueError:
                         pass
@@ -60,6 +70,12 @@ class Relay:
                     self.send_response(502); self.send_header("content-type", "application/json")
                     self.send_header("content-length", str(len(msg))); self.end_headers(); self.wfile.write(msg); return
                 relay.log.append((self.path, status))
+                if status >= 400:
+                    err = resp.read()
+                    relay.errors.append(err[:500].decode("utf-8", "replace"))
+                    import sys; print(f"[or_relay] upstream {status}: {err[:300].decode('utf-8', 'replace')}", file=sys.stderr, flush=True)
+                    self.send_response(status); self.send_header("content-type", resp.headers.get("content-type", "application/json"))
+                    self.send_header("content-length", str(len(err))); self.end_headers(); self.wfile.write(err); return
                 self.send_response(status)
                 self.send_header("content-type", resp.headers.get("content-type", "application/json"))
                 self.send_header("transfer-encoding", "chunked"); self.end_headers()
