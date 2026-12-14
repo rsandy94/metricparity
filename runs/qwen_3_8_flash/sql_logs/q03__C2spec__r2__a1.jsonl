@@ -1,0 +1,3 @@
+{"n": 1, "query": "WITH lines AS (\n  SELECT ss_sold_date_sk AS dsk, ss_item_sk AS isk, ss_ext_sales_price AS amt FROM store_sales\n  UNION ALL\n  SELECT cs_sold_date_sk, cs_item_sk, cs_ext_sales_price FROM catalog_sales\n  UNION ALL\n  SELECT ws_sold_date_sk, ws_item_sk, ws_ext_sales_price FROM web_sales\n)\nSELECT i_category, SUM(amt) AS gross_rev\nFROM lines\nJOIN date_dim ON dsk = d_date_sk\nJOIN item ON isk = i_item_sk\nWHERE d_year = 2001\nGROUP BY i_category\nORDER BY gross_rev DESC\nLIMIT 10;", "ok": true, "ms": 67, "rows": 10, "truncated": false}
+{"n": 2, "query": "SELECT COUNT(*) AS n_rows, COUNT(DISTINCT i_item_sk) AS n_items FROM item;", "ok": true, "ms": 3, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

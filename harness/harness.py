@@ -131,6 +131,9 @@ def openrouter_generations(ids, tries=10):   # ~110 s of backoff: some records a
     """Ask OpenRouter which host served each model call and what it cost. Missing data is logged as missing, never filled in."""
     key = os.environ.get(OPENROUTER_KEY_ENV); out = []
     for mid in ids:
+        sm = RELAY.stream_meta.get(mid) if RELAY else None
+        if sm and sm.get("provider_name") and sm.get("total_cost") is not None:
+            out.append(dict(id=mid, ok=True, source="stream", **sm)); continue   # host + billed cost from OpenRouter's response itself
         # Claude Code sees Anthropic-format ids ("msg_<suffix>"); /generation needs the "gen-<ts>-<suffix>" id the relay saw
         gid = RELAY.gen_ids.get(mid[4:], mid) if (RELAY and mid.startswith("msg_")) else mid
         rec = dict(id=gid, ok=False, **({"message_id": mid} if gid != mid else {}))

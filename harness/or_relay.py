@@ -38,6 +38,8 @@ class Relay:
         self.log = []          # (path, status) per request
         self.errors = []       # upstream error bodies (first 500 chars), so a failure says why
         self.gen_ids = {}      # message-id suffix -> OpenRouter generation id (x-generation-id header); /generation needs the gen- id
+        self.stream_meta = {}  # message id -> {"provider_name", "total_cost", ...} read from OpenRouter's own response
+                               # (message_start.message.provider, final usage.cost): billed cost, available at once, unlike /generation
         relay = self
 
         class H(http.server.BaseHTTPRequestHandler):
@@ -84,16 +86,46 @@ class Relay:
                 self.send_header("content-type", resp.headers.get("content-type", "application/json"))
                 self.send_header("transfer-encoding", "chunked"); self.end_headers()
                 read = getattr(resp, "read1", None) or resp.read
+                seen = bytearray()
                 while True:
                     chunk = read(65536)
                     if not chunk: break
+                    seen += chunk
                     self.wfile.write(b"%x\r\n%s\r\n" % (len(chunk), chunk)); self.wfile.flush()
                 self.wfile.write(b"0\r\n\r\n"); self.wfile.flush()
+                relay._record_meta(bytes(seen), resp.headers.get("content-type", ""))
 
         self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
         self.server.daemon_threads = True
         self.port = self.server.server_address[1]
         self.url = f"http://127.0.0.1:{self.port}"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def _record_meta(self, body, ctype):
+        """Read host and billed cost from a forwarded response (SSE stream or plain JSON). Only what OpenRouter reported is kept."""
+        try:
+            if "event-stream" in ctype:
+                objs = []
+                for line in body.split(b"\n"):
+                    if line.startswith(b"data:"):
+                        try: objs.append(json.loads(line[5:].strip()))
+                        except ValueError: pass
+            else:
+                objs = [json.loads(body)]
+        except ValueError:
+            return
+        mid = prov = model = None; usage = {}
+        for o in objs:
+            if not isinstance(o, dict): continue
+            m = o.get("message") if o.get("type") == "message_start" else (o if o.get("type") == "message" else None)
+            if isinstance(m, dict):
+                mid = m.get("id") or mid; prov = m.get("provider") or prov; model = m.get("model") or model
+                usage.update({k: v for k, v in (m.get("usage") or {}).items() if v is not None})
+            if o.get("type") == "message_delta":
+                usage.update({k: v for k, v in (o.get("usage") or {}).items() if v is not None})
+        if mid:
+            self.stream_meta[mid] = dict(provider_name=prov, model=model, total_cost=usage.get("cost"),
+                                         input_tokens=usage.get("input_tokens"), output_tokens=usage.get("output_tokens"),
+                                         is_byok=usage.get("is_byok"))
 
     def close(self): self.server.shutdown()

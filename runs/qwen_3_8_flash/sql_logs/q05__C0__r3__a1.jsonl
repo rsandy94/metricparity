@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT d_quarter_name, COUNT(*) FROM date_dim WHERE d_year=2002 GROUP BY 1 ORDER BY 1", "ok": true, "ms": 5, "rows": 4, "truncated": false}
+{"n": 2, "query": "SELECT MIN(d_date), MAX(d_date) FROM date_dim WHERE d_year=2002 AND d_qoy=2", "ok": true, "ms": 2, "rows": 1, "truncated": false}
+{"n": 3, "query": "WITH q AS (SELECT d_date_sk FROM date_dim WHERE d_year=2002 AND d_qoy=2)\nSELECT\n (SELECT SUM(ss_net_paid) FROM store_sales JOIN q ON ss_sold_date_sk=d_date_sk) AS store_net,\n (SELECT SUM(cs_net_paid) FROM catalog_sales JOIN q ON cs_sold_date_sk=d_date_sk) AS catalog_net,\n (SELECT SUM(ws_net_paid) FROM web_sales JOIN q ON ws_sold_date_sk=d_date_sk) AS web_net", "ok": true, "ms": 15, "rows": 1, "truncated": false}
+{"n": 4, "query": "SELECT 130520770.43 + 94927321.39 + 46989022.41", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
