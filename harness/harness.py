@@ -125,6 +125,8 @@ def child_env(run_dir):
         for k in ("ANTHROPIC_DEFAULT_SONNET_MODEL", "ANTHROPIC_DEFAULT_OPUS_MODEL", "ANTHROPIC_DEFAULT_HAIKU_MODEL", "ANTHROPIC_SMALL_FAST_MODEL"):
             env[k] = MODEL                            # any background call also goes to the model under test, never to a Claude model
         env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
+        env["ENABLE_TOOL_SEARCH"] = "false"         # else Claude Code adds a deferred placeholder tool that OpenRouter rejects (400)
+                                                    # three times before retrying with the same two tools; this sends them first time
     return env
 
 def openrouter_generations(ids, tries=4):
@@ -184,6 +186,8 @@ def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=F
     rate = {w: v.get("utilization") for w, v in (rl[-1].get("unifiedWindows") or {}).items()} if rl else None
     usage = (res or {}).get("usage", {})
     gen_ids = list(dict.fromkeys(e["message"]["id"] for e in events if e.get("type") == "assistant" and (e.get("message") or {}).get("id")))
+    if PROVIDER == "openrouter" and RELAY:
+        gen_ids = [RELAY.generation_id(m) for m in gen_ids]   # msg_<x> -> gen-<ts>-<x> from the relay (the lookup rejects msg_ ids)
     gens = openrouter_generations(gen_ids) if PROVIDER == "openrouter" else None
     served_by = sorted({g["provider_name"] for g in gens if g.get("provider_name")}) if gens else None
     provider_cost = round(sum(g["total_cost"] or 0 for g in gens), 6) if gens and all(g["ok"] for g in gens) else None
