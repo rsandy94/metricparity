@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT * FROM date_dim WHERE d_year=2001 AND d_qoy=4 LIMIT 5", "ok": true, "ms": 5, "rows": 5, "truncated": false}
+{"n": 2, "query": "SELECT COUNT(*) FROM store_sales WHERE ss_sold_date_sk IS NULL", "ok": true, "ms": 7, "rows": 1, "truncated": false}
+{"n": 3, "query": "WITH q4 AS (SELECT d_date_sk FROM date_dim WHERE d_year=2001 AND d_qoy=4),\nsales AS (\n  SELECT ss_item_sk AS item_sk, ss_net_paid AS net FROM store_sales JOIN q4 ON ss_sold_date_sk=d_date_sk\n  UNION ALL\n  SELECT cs_item_sk, cs_net_paid FROM catalog_sales JOIN q4 ON cs_sold_date_sk=d_date_sk\n  UNION ALL\n  SELECT ws_item_sk, ws_net_paid FROM web_sales JOIN q4 ON ws_sold_date_sk=d_date_sk\n)\nSELECT i_category, SUM(net) AS net_rev\nFROM sales JOIN item ON item_sk=i_item_sk\nGROUP BY i_category ORDER BY net_rev DESC LIMIT 10", "ok": true, "ms": 35, "rows": 10, "truncated": false}
+{"submit_answer": true, "refused": false}

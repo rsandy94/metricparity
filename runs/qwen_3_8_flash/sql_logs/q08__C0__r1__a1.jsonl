@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT d_year, SUM(amt) AS net_rev FROM (\n  SELECT ss_sold_date_sk AS dsk, ss_net_paid AS amt FROM store_sales\n  UNION ALL\n  SELECT cs_sold_date_sk, cs_net_paid FROM catalog_sales\n  UNION ALL\n  SELECT ws_sold_date_sk, ws_net_paid FROM web_sales\n) s JOIN date_dim ON d_date_sk = dsk\nWHERE d_year IN (2001, 2002)\nGROUP BY d_year ORDER BY d_year", "ok": true, "ms": 18, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT (1904027387.52 - 1907595855.72) / 1907595855.72 * 100 AS pct", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
