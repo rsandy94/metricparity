@@ -1,0 +1,6 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 13, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT MIN(d_date), MAX(d_date) FROM date_dim WHERE d_date IS NOT NULL", "ok": true, "ms": 2, "rows": 1, "truncated": false}
+{"n": 3, "query": "WITH rev AS (\n  SELECT 'store' AS ch, ss_sold_date_sk AS dsk, ss_ext_sales_price AS amt FROM store_sales\n  UNION ALL\n  SELECT 'catalog', cs_sold_date_sk, cs_ext_sales_price FROM catalog_sales\n  UNION ALL\n  SELECT 'web', ws_sold_date_sk, ws_ext_sales_price FROM web_sales\n)\nSELECT d.d_year, d.d_moy, SUM(r.amt) AS gross_rev\nFROM rev r JOIN date_dim d ON r.dsk = d.d_date_sk\nWHERE (d.d_year = 2001 AND d.d_moy = 3) OR (d.d_year = 2002 AND d.d_moy = 3)\nGROUP BY 1,2 ORDER BY 1", "ok": true, "ms": 24, "rows": 2, "truncated": false}
+{"n": 4, "query": "SELECT d_year, MIN(d_date), MAX(d_date) FROM date_dim WHERE d_date BETWEEN '1997-01-01' AND '2003-12-31' GROUP BY d_year ORDER BY d_year", "ok": true, "ms": 3, "rows": 7, "truncated": false}
+{"n": 5, "query": "SELECT (100483106.58 - 100396614.42) / 100396614.42 * 100 AS pct_change", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

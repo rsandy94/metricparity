@@ -1,0 +1,4 @@
+{"n": 1, "query": "SHOW TABLES", "ok": true, "ms": 12, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT column_name FROM information_schema.columns WHERE table_name IN ('store_sales','catalog_sales','web_sales') AND (lower(column_name) LIKE '%promo%' OR lower(column_name) LIKE '%cost%' OR lower(column_name) LIKE '%market%' OR lower(column_name) LIKE '%coupon%' OR lower(column_name) LIKE '%ad%')", "ok": true, "ms": 7, "rows": 19, "truncated": false}
+{"n": 3, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%promo%' OR lower(table_name) LIKE '%promo%' OR lower(table_name) LIKE '%market%' OR lower(table_name) LIKE '%ad_%' OR lower(table_name) LIKE '%campaign%'", "ok": true, "ms": 9, "rows": 16, "truncated": false}
+{"submit_answer": true, "refused": true}

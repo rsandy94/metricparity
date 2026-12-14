@@ -1,0 +1,2 @@
+{"n": 1, "query": "SHOW TABLES", "ok": true, "ms": 9, "rows": 12, "truncated": false}
+{"submit_answer": true, "refused": true}

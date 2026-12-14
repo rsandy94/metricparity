@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY 1", "ok": true, "ms": 12, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT column_name, table_name FROM information_schema.columns WHERE LOWER(column_name) LIKE '%cost%' OR LOWER(column_name) LIKE '%promo%' OR LOWER(column_name) LIKE '%spend%' OR LOWER(column_name) LIKE '%market%' OR LOWER(column_name) LIKE '%advertis%' ORDER BY table_name, column_name", "ok": true, "ms": 12, "rows": 15, "truncated": false}
+{"submit_answer": true, "refused": true}

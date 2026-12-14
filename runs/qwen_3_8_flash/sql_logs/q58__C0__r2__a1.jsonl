@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY 1", "ok": true, "ms": 10, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT MIN(d_date), MAX(d_date) FROM date_dim WHERE d_date_sk IN (SELECT DISTINCT ss_sold_date_sk FROM store_sales)", "ok": true, "ms": 18, "rows": 1, "truncated": false}
+{"n": 3, "query": "WITH rev AS (\n  SELECT d.d_year, d.d_moy,\n    SUM(ss_net_paid) AS store_rev\n  FROM store_sales s JOIN date_dim d ON s.ss_sold_date_sk = d.d_date_sk\n  GROUP BY 1,2\n  UNION ALL\n  SELECT d.d_year, d.d_moy, SUM(cs_net_paid) FROM catalog_sales c JOIN date_dim d ON c.cs_sold_date_sk = d.d_date_sk GROUP BY 1,2\n  UNION ALL\n  SELECT d.d_year, d.d_moy, SUM(ws_net_paid) FROM web_sales w JOIN date_dim d ON w.ws_sold_date_sk = d.d_date_sk GROUP BY 1,2\n)\nSELECT d_year, d_moy, SUM(store_rev) AS net_rev FROM rev WHERE (d_year=2001 AND d_moy=6) OR (d_year=2002 AND d_moy=6) GROUP BY 1,2 ORDER BY 1", "ok": true, "ms": 15, "rows": 2, "truncated": false}
+{"n": 4, "query": "SELECT (91152223.61 - 91349800.74) / 91349800.74 * 100 AS pct", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

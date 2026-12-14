@@ -1,0 +1,4 @@
+{"n": 1, "query": "SHOW TABLES", "ok": true, "ms": 11, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT\n  (SELECT COUNT(DISTINCT ss_promo_sk) FROM store_sales) AS store_promos,\n  (SELECT COUNT(DISTINCT cs_promo_sk) FROM catalog_sales) AS catalog_promos,\n  (SELECT COUNT(DISTINCT ws_promo_sk) FROM web_sales) AS web_promos", "ok": true, "ms": 10, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%cost%' OR lower(column_name) LIKE '%promo%' OR lower(column_name) LIKE '%spend%' OR lower(column_name) LIKE '%mkt%' OR lower(column_name) LIKE '%budget%' ORDER BY table_name", "ok": true, "ms": 13, "rows": 15, "truncated": false}
+{"submit_answer": true, "refused": true}

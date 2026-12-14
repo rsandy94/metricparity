@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 10, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT column_name FROM information_schema.columns WHERE table_name IN ('item','warehouse','inventory') AND (column_name ILIKE '%supp%' OR column_name ILIKE '%lead%' OR column_name ILIKE '%deliver%' OR column_name ILIKE '%recv%')", "ok": true, "ms": 2, "rows": 0, "truncated": false}
+{"submit_answer": true, "refused": true}

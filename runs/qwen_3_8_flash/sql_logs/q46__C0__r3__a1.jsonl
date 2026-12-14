@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 10, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT database_name, schema_name, table_name FROM duckdb_tables() ORDER BY 1,2,3", "ok": true, "ms": 3, "rows": 12, "truncated": false}
+{"n": 3, "query": "SELECT count(*) AS n, count(ss_promo_sk) AS non_null_promo FROM store_sales LIMIT 1", "ok": true, "ms": 6, "rows": 1, "truncated": false}
+{"n": 4, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%cost%' OR lower(column_name) LIKE '%budget%' OR lower(column_name) LIKE '%promo%' OR lower(column_name) LIKE '%marketing%' OR lower(column_name) LIKE '%spend%' ORDER BY table_name, column_name", "ok": true, "ms": 9, "rows": 15, "truncated": false}
+{"submit_answer": true, "refused": true}

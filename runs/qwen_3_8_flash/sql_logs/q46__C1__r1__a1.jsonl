@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 11, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT\n  (SELECT COUNT(*) FROM store_sales WHERE ss_promo_sk IS NOT NULL) AS ss_promo_lines,\n  (SELECT COUNT(*) FROM store_sales) AS ss_lines,\n  (SELECT MIN(d_date) FROM date_dim) AS min_d, (SELECT MAX(d_date) FROM date_dim) AS max_d", "ok": true, "ms": 5, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": true}
