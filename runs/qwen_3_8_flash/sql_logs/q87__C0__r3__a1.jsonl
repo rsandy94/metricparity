@@ -1,0 +1,7 @@
+{"n": 1, "query": "SELECT MIN(d_date), MAX(d_date) FROM date_dim WHERE d_year = 2000;", "ok": true, "ms": 6, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT COUNT(*) n, MIN(inv_date_sk) mn, MAX(inv_date_sk) mx FROM inventory;", "ok": true, "ms": 2, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT d.d_date_sk, d.d_date FROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk GROUP BY d.d_date_sk, d.d_date ORDER BY d.d_date DESC LIMIT 5;", "ok": true, "ms": 48, "rows": 5, "truncated": false}
+{"n": 4, "query": "SELECT d_date_sk, d_date FROM date_dim WHERE d_date BETWEEN '2000-12-25' AND '2001-01-05';", "ok": true, "ms": 1, "rows": 12, "truncated": false}
+{"n": 5, "query": "SELECT d.d_date, COUNT(*) n FROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk WHERE d.d_date <= '2000-12-31' GROUP BY d.d_date ORDER BY d.d_date DESC LIMIT 5;", "ok": true, "ms": 14, "rows": 5, "truncated": false}
+{"n": 6, "query": "SELECT i.inv_warehouse_sk AS warehouse, SUM(i.inv_quantity_on_hand) AS units FROM inventory i WHERE i.inv_date_sk = (SELECT MAX(inv_date_sk) FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk AND d_year = 2000) GROUP BY i.inv_warehouse_sk ORDER BY units DESC;", "ok": true, "ms": 7, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}
