@@ -1,0 +1,7 @@
+{"n": 1, "query": "SELECT table_name, column_name FROM information_schema.columns ORDER BY table_name, ordinal_position", "ok": true, "ms": 16, "rows": 200, "truncated": true}
+{"n": 2, "query": "SELECT COUNT(*) FROM item", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT i_category, COUNT(*) n, COUNT(DISTINCT i_brand) brands, COUNT(DISTINCT i_manufact) manufs FROM item GROUP BY 1 ORDER BY 1", "ok": true, "ms": 6, "rows": 11, "truncated": false}
+{"n": 4, "query": "SELECT i_item_sk, i_item_id, i_brand, i_manufact, i_category, i_class, i_current_price, i_wholesale_cost FROM item WHERE lower(i_category) LIKE '%electron%' LIMIT 15", "ok": true, "ms": 2, "rows": 15, "truncated": false}
+{"n": 5, "query": "SELECT table_schema, table_name FROM information_schema.tables ORDER BY 1,2", "ok": true, "ms": 2, "rows": 12, "truncated": false}
+{"n": 6, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%comp%' OR lower(table_name) LIKE '%comp%' OR lower(column_name) LIKE '%brand%'", "ok": true, "ms": 2, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": true}
