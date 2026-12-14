@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY 1", "ok": true, "ms": 9, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT column_name, data_type FROM information_schema.columns WHERE table_name ILIKE '%ship%' OR column_name ILIKE '%ship_mode%' ORDER BY 1,2", "ok": true, "ms": 8, "rows": 3, "truncated": false}
+{"n": 3, "query": "SELECT 'web' src, ws_ship_mode_sk sk, COUNT(*) n FROM web_sales GROUP BY 2 UNION ALL SELECT 'catalog', cs_ship_mode_sk, COUNT(*) FROM catalog_sales GROUP BY 2 ORDER BY 1,2", "ok": true, "ms": 6, "rows": 42, "truncated": false}
+{"submit_answer": true, "refused": true}

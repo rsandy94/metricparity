@@ -1,0 +1,19 @@
+{
+ "source": "OpenRouter /api/v1/generation total_cost, summed per attempt; no estimates",
+ "attempts": 1248,
+ "attempts_cost_logged_in_runs_jsonl": 388,
+ "attempts_cost_from_backfill": 860,
+ "attempts_still_missing": 0,
+ "billed_logged_usd": 0.295251,
+ "billed_backfilled_usd": 0.919578,
+ "billed_total_usd": 1.214829,
+ "served_by": [
+  "DeepInfra"
+ ],
+ "served_model": [
+  "deepseek/deepseek-v4.1-flash-20261017"
+ ],
+ "generations": 5793,
+ "note": "tables.json reads runs.jsonl only, so its provider_billed_cost_usd (0.2953) and provider_cost_missing_attempts (860) omit the backfill. Sessions 1-447 used --or-lookup now (59 lookups lagged past the retry window); 448-1248 used --or-lookup later (generations_deferred.jsonl). total_cost_usd_list_price in tables.json is Claude Code's own Anthropic-price figure, not a bill.",
+ "smoke_and_leak": "smoke tests and leak test sessions are not included here"
+}
