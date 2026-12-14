@@ -1,0 +1,3 @@
+{"n": 1, "query": "with t as (select ss_sold_date_sk d, ss_net_paid p from store_sales union all select cs_sold_date_sk, cs_net_paid from catalog_sales union all select ws_sold_date_sk, ws_net_paid from web_sales)\nselect d_year, sum(p) from t join date_dim on d=d_date_sk where d_year in (2001,2002) group by 1", "ok": true, "ms": 36, "rows": 2, "truncated": false}
+{"n": 2, "query": "select (1904027387.52-1907595855.72)/1907595855.72*100", "ok": true, "ms": 3, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
