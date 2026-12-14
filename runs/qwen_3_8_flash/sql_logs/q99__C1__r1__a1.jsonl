@@ -1,0 +1,8 @@
+{"n": 1, "query": "SELECT\n  (SELECT SUM(ss_ext_sales_price) FROM store_sales JOIN date_dim ON ss_sold_date_sk = d_date_sk WHERE d_year = 2004) AS store_rev,\n  (SELECT SUM(cs_ext_sales_price) FROM catalog_sales JOIN date_dim ON cs_sold_date_sk = d_date_sk WHERE d_year = 2004) AS catalog_rev,\n  (SELECT SUM(ws_ext_sales_price) FROM web_sales JOIN date_dim ON ws_sold_date_sk = d_date_sk WHERE d_year = 2004) AS web_rev", "ok": true, "ms": 9, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT MIN(d_year), MAX(d_year), COUNT(*) FROM date_dim", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT COUNT(*) FROM store_sales", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 4, "query": "SELECT SUM(ss_ext_sales_price) FROM store_sales JOIN date_dim ON ss_sold_date_sk = d_date_sk WHERE d_year = 2004", "ok": true, "ms": 3, "rows": 1, "truncated": false}
+{"n": 5, "query": "SELECT MIN(d_date), MAX(d_date), COUNT(DISTINCT d_year) FROM store_sales JOIN date_dim ON ss_sold_date_sk = d_date_sk", "ok": true, "ms": 17, "rows": 1, "truncated": false}
+{"n": 6, "query": "SELECT d_year, COUNT(*) FROM store_sales JOIN date_dim ON ss_sold_date_sk = d_date_sk GROUP BY d_year ORDER BY d_year", "ok": true, "ms": 13, "rows": 6, "truncated": false}
+{"n": 7, "query": "SELECT 'catalog' AS ch, MAX(d_date) AS max_d, MIN(d_date) AS min_d FROM catalog_sales JOIN date_dim ON cs_sold_date_sk = d_date_sk\nUNION ALL\nSELECT 'web', MAX(d_date), MIN(d_date) FROM web_sales JOIN date_dim ON ws_sold_date_sk = d_date_sk", "ok": true, "ms": 7, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": true}
