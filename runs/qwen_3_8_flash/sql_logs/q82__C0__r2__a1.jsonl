@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d.d_year, d.d_moy, COUNT(*) AS n\nFROM customer c\nJOIN date_dim d ON c.c_first_sales_date_sk = d.d_date_sk\nWHERE (d.d_year = 2001 AND d.d_moy = 1) OR (d.d_year = 2002 AND d.d_moy = 1)\nGROUP BY 1,2 ORDER BY 1,2", "ok": true, "ms": 8, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT COUNT(*) AS total, COUNT(c_first_sales_date_sk) AS with_first_sales FROM customer", "ok": true, "ms": 2, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT (824-767)*100.0/767 AS pct_change", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
