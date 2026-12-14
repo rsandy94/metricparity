@@ -1,0 +1,5 @@
+{"n": 1, "query": "WITH snaps AS (\n  SELECT inv_date_sk, d_date,\n         CASE WHEN d_date BETWEEN DATE '1999-04-01' AND DATE '1999-06-30' THEN 'Q2-1999'\n              WHEN d_date BETWEEN DATE '2000-04-01' AND DATE '2000-06-30' THEN 'Q2-2000'\n         END AS per\n  FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk\n  GROUP BY inv_date_sk, d_date\n)\nSELECT per, MAX(d_date) AS last_snap\nFROM snaps WHERE per IS NOT NULL GROUP BY per", "ok": true, "ms": 13, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT inv_date_sk, SUM(inv_quantity_on_hand) AS units\nFROM inventory\nWHERE inv_date_sk IN (\n  SELECT d_date_sk FROM date_dim WHERE d_date IN (DATE '1999-06-24', DATE '2000-06-29')\n)\nGROUP BY inv_date_sk", "ok": true, "ms": 5, "rows": 2, "truncated": false}
+{"n": 3, "query": "SELECT d_date_sk, d_date FROM date_dim WHERE d_date IN (DATE '1999-06-24', DATE '2000-06-29')", "ok": true, "ms": 2, "rows": 2, "truncated": false}
+{"n": 4, "query": "SELECT 21340406 AS prior, 21361223 AS current, (21361223 - 21340406) * 100.0 / 21340406 AS pct_change", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
