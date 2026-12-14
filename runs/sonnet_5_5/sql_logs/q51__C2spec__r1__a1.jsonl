@@ -1,0 +1,2 @@
+{"n": 1, "query": "with u as (select ss_sold_date_sk d, ss_ext_sales_price p from store_sales union all select cs_sold_date_sk, cs_ext_sales_price from catalog_sales union all select ws_sold_date_sk, ws_ext_sales_price from web_sales) select sum(p) from u join date_dim on d=d_date_sk where d_year=2001 and d_moy=7", "ok": true, "ms": 21, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

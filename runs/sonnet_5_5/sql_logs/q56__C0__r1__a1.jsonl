@@ -1,0 +1,2 @@
+{"n": 1, "query": "with d as (select d_date_sk from date_dim where d_year=2001 and d_moy=1)\nselect 'store' k, sum(ss_net_paid) v from store_sales where ss_sold_date_sk in (select d_date_sk from d)\nunion all select 'catalog', sum(cs_net_paid) from catalog_sales where cs_sold_date_sk in (select d_date_sk from d)\nunion all select 'web', sum(ws_net_paid) from web_sales where ws_sold_date_sk in (select d_date_sk from d)", "ok": true, "ms": 27, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}
