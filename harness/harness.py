@@ -127,18 +127,23 @@ def child_env(run_dir):
         env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
     return env
 
-def openrouter_generations(ids, tries=4):
+def openrouter_generations(ids, tries=10):   # ~110 s of backoff: some records appear after >40 s
     """Ask OpenRouter which host served each model call and what it cost. Missing data is logged as missing, never filled in."""
     key = os.environ.get(OPENROUTER_KEY_ENV); out = []
-    for gid in ids:
-        rec = dict(id=gid, ok=False)
+    for mid in ids:
+        # Claude Code sees Anthropic-format ids ("msg_<suffix>"); /generation needs the "gen-<ts>-<suffix>" id the relay saw
+        gid = RELAY.gen_ids.get(mid[4:], mid) if (RELAY and mid.startswith("msg_")) else mid
+        rec = dict(id=gid, ok=False, **({"message_id": mid} if gid != mid else {}))
         for i in range(tries):
             try:
                 req = urllib.request.Request(f"{OPENROUTER_BASE}/v1/generation?" + urllib.parse.urlencode({"id": gid}),
                                              headers={"Authorization": f"Bearer {key}"})
                 d = json.load(urllib.request.urlopen(req, timeout=30)).get("data") or {}
-                rec = dict(id=gid, ok=True, **{k: d.get(k) for k in ("provider_name", "model", "total_cost", "native_tokens_prompt",
+                if d.get("total_cost") is None or not d.get("provider_name"):
+                    raise ValueError("generation record not ready (no provider_name/total_cost yet)")
+                rec = dict(rec, ok=True, **{k: d.get(k) for k in ("provider_name", "model", "total_cost", "native_tokens_prompt",
                            "native_tokens_completion", "native_tokens_reasoning", "native_tokens_cached", "finish_reason", "cache_discount")})
+                rec.pop("error", None)
                 break
             except (urllib.error.URLError, ValueError, TimeoutError) as e:
                 rec["error"] = str(e)[:200]; time.sleep(2 * (i + 1))   # the record can take a moment to appear

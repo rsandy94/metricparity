@@ -37,6 +37,7 @@ class Relay:
         self.ctx = ssl_context() if upstream.startswith("https") else None
         self.log = []          # (path, status) per request
         self.errors = []       # upstream error bodies (first 500 chars), so a failure says why
+        self.gen_ids = {}      # message-id suffix -> OpenRouter generation id (x-generation-id header); /generation needs the gen- id
         relay = self
 
         class H(http.server.BaseHTTPRequestHandler):
@@ -70,6 +71,9 @@ class Relay:
                     self.send_response(502); self.send_header("content-type", "application/json")
                     self.send_header("content-length", str(len(msg))); self.end_headers(); self.wfile.write(msg); return
                 relay.log.append((self.path, status))
+                gid = resp.headers.get("x-generation-id") or ""
+                if gid.startswith("gen-"):
+                    relay.gen_ids[gid.rsplit("-", 1)[-1]] = gid   # Anthropic-format id is "msg_" + the same suffix
                 if status >= 400:
                     err = resp.read()
                     relay.errors.append(err[:500].decode("utf-8", "replace"))
