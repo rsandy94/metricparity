@@ -1,0 +1,191 @@
+{
+ "per_condition": {
+  "C0": {
+   "runs": 300,
+   "answerable_runs": 279,
+   "oos_runs": 21,
+   "correct_0_1pct": 128,
+   "correct_1pct": 131,
+   "correct_5pct": 144,
+   "agrees_bi_own": 143,
+   "agrees_bi_contract": 128,
+   "agrees_bi_stress": 132,
+   "correct_refusals_oos": 21,
+   "false_refusals_answerable": 5,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C1": {
+   "runs": 300,
+   "answerable_runs": 279,
+   "oos_runs": 21,
+   "correct_0_1pct": 279,
+   "correct_1pct": 279,
+   "correct_5pct": 279,
+   "agrees_bi_own": 258,
+   "agrees_bi_contract": 279,
+   "agrees_bi_stress": 189,
+   "correct_refusals_oos": 20,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C2spec": {
+   "runs": 300,
+   "answerable_runs": 279,
+   "oos_runs": 21,
+   "correct_0_1pct": 279,
+   "correct_1pct": 279,
+   "correct_5pct": 279,
+   "agrees_bi_own": 258,
+   "agrees_bi_contract": 279,
+   "agrees_bi_stress": 189,
+   "correct_refusals_oos": 21,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C2": {
+   "runs": 300,
+   "answerable_runs": 279,
+   "oos_runs": 21,
+   "correct_0_1pct": 279,
+   "correct_1pct": 279,
+   "correct_5pct": 279,
+   "agrees_bi_own": 258,
+   "agrees_bi_contract": 279,
+   "agrees_bi_stress": 189,
+   "correct_refusals_oos": 20,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  }
+ },
+ "drift": {
+  "drift_stale": {
+   "runs": 24,
+   "correct_vs_v2_0_1pct": 0,
+   "agrees_bi_own": 15,
+   "agrees_bi_contract_v2": 0,
+   "harness_failures": 0
+  },
+  "drift_C2specv2": {
+   "runs": 24,
+   "correct_vs_v2_0_1pct": 24,
+   "agrees_bi_own": 0,
+   "agrees_bi_contract_v2": 24,
+   "harness_failures": 0
+  },
+  "drift_C2v2": {
+   "runs": 24,
+   "correct_vs_v2_0_1pct": 24,
+   "agrees_bi_own": 0,
+   "agrees_bi_contract_v2": 24,
+   "harness_failures": 0
+  }
+ },
+ "attribution": {
+  "wrong_answers": 146,
+  "matched": 140,
+  "other": 6,
+  "matched_preregistered": 62,
+  "by_axis": {
+   "A1": 0,
+   "A2": 24,
+   "A3": 67,
+   "A4": 41,
+   "A5": 0,
+   "A6": 18,
+   "A7": 6,
+   "A8": 0,
+   "A9": 0,
+   "A10": 0,
+   "A11": 0,
+   "A12": 19
+  },
+  "by_alternative": {
+   "net_revenue.net_paid_ignore_returns": 24,
+   "average_order_value.net_paid_basis": 24,
+   "average_order_value.net_paid_pooled_order_numbers": 6,
+   "return_rate.return_period": 19,
+   "return_rate.units_return_period": 5,
+   "new_customers.customer_first_sales_date": 19,
+   "gross_margin_pct.net_profit_basis": 10,
+   "gross_margin_pct.net_paid_minus_wholesale": 7,
+   "active_customers.purchase_in_period": 15,
+   "active_customers.window_365": 9,
+   "late_shipment_rate.threshold_30": 17
+  }
+ },
+ "go_criteria": {
+  "1_hand_vs_compiled_agree": {
+   "passed": true,
+   "value": "45/45 agree"
+  },
+  "2_c0_agreement_with_bi_own_20_85pct": {
+   "passed": true,
+   "value": 51.3
+  },
+  "3_at_least_4_axes_in_attribution": {
+   "passed": true,
+   "value": "6 axes: ['A12', 'A2', 'A3', 'A4', 'A6', 'A7']"
+  },
+  "4_at_least_80pct_wrong_match_catalogued_alt": {
+   "passed": false,
+   "value": "62/146 wrong answers matched a pre-registered alternative; 140/146 including observed-in-pilot alternatives"
+  },
+  "5_harness_failures_under_5pct": {
+   "passed": false,
+   "value": "1068/2316 attempts (46.1%)"
+  },
+  "6_leak_test_passed": {
+   "passed": true,
+   "value": "8/8 adversarial sessions leaked nothing; positive control found the visible decoy canary"
+  },
+  "7_usage_recorded": {
+   "passed": true,
+   "value": "1248 final runs"
+  }
+ },
+ "usage": {
+  "final_runs": 1248,
+  "attempts": 2316,
+  "total_cost_usd_list_price": 43.148,
+  "avg_cost_usd": 0.035,
+  "avg_wall_s": 8.587,
+  "avg_turns": 3.095,
+  "avg_sql_calls": 1.091,
+  "provider_billed_cost_usd": null,
+  "provider_cost_missing_attempts": 0,
+  "served_by": null,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "total_wall_s": 12565.9,
+  "tokens": {
+   "input_tokens": 7710,
+   "output_tokens": 977364,
+   "cache_creation_input_tokens": 7014535,
+   "cache_read_input_tokens": 53008060
+  },
+  "subscription_utilization_first_last_observed": {
+   "first": {
+    "five_hour": 0.09,
+    "seven_day": 0.04
+   },
+   "last": {
+    "five_hour": 0.83,
+    "seven_day": 0.27
+   },
+   "note": "account-wide (includes other use of the same login); five_hour and seven_day windows as reported by the CLI"
+  }
+ }
+}

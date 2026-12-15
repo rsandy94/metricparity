@@ -1,0 +1,154 @@
+{
+ "note": "Cost for attempts whose provider_cost_usd was not logged, looked up afterwards from OpenRouter /generation. runs.jsonl is unchanged.",
+ "entries": [
+  {
+   "run_id": "q01__C2__r2",
+   "attempt": 1,
+   "status": "ok",
+   "logged_provider_cost_usd": null,
+   "generations": [
+    {
+     "id": "gen-1797227097-oItl5ThOa1MMnvE669FN",
+     "source": "generation_lookup_backfill",
+     "provider_name": "Alibaba",
+     "total_cost": 0.00179045
+    },
+    {
+     "id": "gen-1797227107-qRsrm9WwfZFma09ypqPR",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.00027849
+    },
+    {
+     "id": "gen-1797227112-SESHpZwQCYCsthIJm73Q",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.000232194
+    }
+   ],
+   "backfilled_cost_usd": 0.002301
+  },
+  {
+   "run_id": "q01__C2__r1",
+   "attempt": 1,
+   "status": "ok",
+   "logged_provider_cost_usd": null,
+   "generations": [
+    {
+     "id": "gen-1797227090-Cyyt8zLk7r2sqUgxKRJR",
+     "source": "generation_lookup_backfill",
+     "provider_name": "Alibaba",
+     "total_cost": 0.00184053
+    },
+    {
+     "id": "gen-1797227103-UMlA26YgbiwqnE3UiTCe",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.000334526
+    },
+    {
+     "id": "gen-1797227112-ODzJgqGCEizquMcHI6FN",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.000287254
+    }
+   ],
+   "backfilled_cost_usd": 0.002462
+  },
+  {
+   "run_id": "q78__C0__r3",
+   "attempt": 1,
+   "status": "rate_limited",
+   "logged_provider_cost_usd": null,
+   "generations": [
+    {
+     "id": "msg_F4azICcdVENvdi8Lu9lq",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.00167738
+    },
+    {
+     "id": "msg_5nXf44LWbnFVUa786T9Z",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.00069293
+    },
+    {
+     "id": "msg_9645rYPNULkbQowvspK5",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.00038701
+    },
+    {
+     "id": "msg_DDSI47JD5dU9qXMVHN5n",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.00038677
+    },
+    {
+     "id": "msg_AhlP9aytHZC4eQCNDLqW",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.000402044
+    },
+    {
+     "id": "5c92305b-d223-4e09-bd17-6920d14c8ab1",
+     "source": "not_a_generation",
+     "note": "Claude Code's own placeholder id for the upstream 429 error message; no OpenRouter generation, nothing billed"
+    }
+   ],
+   "backfilled_cost_usd": 0.003546
+  },
+  {
+   "run_id": "q79__C0__r3",
+   "attempt": 1,
+   "status": "rate_limited",
+   "logged_provider_cost_usd": null,
+   "generations": [
+    {
+     "id": "msg_rXIvofEgotgLSXEAH6BN",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.00133369
+    },
+    {
+     "id": "msg_ZEX5E47n90vGPsXGH3pU",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.00043016
+    },
+    {
+     "id": "msg_MrgzHw3ckLwqRDASx8Ji",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.000461634
+    },
+    {
+     "id": "msg_pZsCoaLBTqZ2nrPAngsL",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.000798134
+    },
+    {
+     "id": "msg_W7K7ZFtWNnPctkwBzL3D",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.000736394
+    },
+    {
+     "id": "msg_K3N5hpP3ps9QTybs2N8R",
+     "source": "logged",
+     "provider_name": "Alibaba",
+     "total_cost": 0.000547818
+    },
+    {
+     "id": "37c681d1-bc62-42d6-a570-2764d56bc8e1",
+     "source": "not_a_generation",
+     "note": "Claude Code's own placeholder id for the upstream 429 error message; no OpenRouter generation, nothing billed"
+    }
+   ],
+   "backfilled_cost_usd": 0.004308
+  }
+ ],
+ "backfilled_total_usd": 0.012617
+}

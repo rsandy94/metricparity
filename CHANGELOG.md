@@ -221,3 +221,12 @@ unchanged: re-scoring run 3 with the archived question set and BI answers gives 
 - `harness/or_relay.py` now passes OpenRouter's error body back and logs it. Every run records it as `upstream_errors`.
 - Host specs can carry a quantization (`deepinfra/fp8` → only DeepInfra, only fp8), still with fallbacks off.
 - New `harness/or_probe.py` and runbook step 0b. The probe sends one tiny tool-use request per candidate host in a fixed order: the lab's own host first, then full-precision fp8 hosts. The first host that answers is pinned for the whole run. The order was set before any benchmark question ran on these models. Probe output goes into `reports/<tag>/host.md`.
+
+## 2026-12-15 — Full run: consolidated report (no new model runs)
+- Added `scoring/consolidate_full.py` (reads the three models' `runs.jsonl` / `scored.jsonl` and cost files, writes
+  `reports/final/consolidated.json`) and `scoring/cc_versions_full.py` (Claude Code version and tool calls per final run,
+  from the transcripts in the run PRs; writes `reports/final/claude_code_versions.json`). Scoring rules unchanged:
+  `scoring/summarize.py` re-run on each `runs.jsonl` reproduces each run PR's `scored.jsonl` byte for byte.
+- Copied in from PRs 6, 9, 10 (unchanged): `runs/<tag>/runs.jsonl`, `scored.jsonl`, the DeepSeek generation lookup
+  files, and `reports/<tag>/`. Transcripts and SQL logs stay in those PRs.
+- Report: `reports/final/FINAL_REPORT.md`, including the cross-run inconsistencies found (section 6).
