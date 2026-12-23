@@ -129,18 +129,26 @@ def child_env(run_dir):
                                                     # three times before retrying with the same two tools; this sends them first time
     return env
 
-def openrouter_generations(ids, tries=4):
+def openrouter_generations(ids, tries=10):   # ~110 s of backoff: some records appear after >40 s
     """Ask OpenRouter which host served each model call and what it cost. Missing data is logged as missing, never filled in."""
     key = os.environ.get(OPENROUTER_KEY_ENV); out = []
-    for gid in ids:
-        rec = dict(id=gid, ok=False)
+    for mid in ids:
+        sm = RELAY.stream_meta.get(mid) if RELAY else None
+        if sm and sm.get("provider_name") and sm.get("total_cost") is not None:
+            out.append(dict(id=mid, ok=True, source="stream", **sm)); continue   # host + billed cost from OpenRouter's response itself
+        # Claude Code sees Anthropic-format ids ("msg_<suffix>"); /generation needs the "gen-<ts>-<suffix>" id the relay saw
+        gid = RELAY.gen_ids.get(mid[4:], mid) if (RELAY and mid.startswith("msg_")) else mid
+        rec = dict(id=gid, ok=False, **({"message_id": mid} if gid != mid else {}))
         for i in range(tries):
             try:
                 req = urllib.request.Request(f"{OPENROUTER_BASE}/v1/generation?" + urllib.parse.urlencode({"id": gid}),
                                              headers={"Authorization": f"Bearer {key}"})
                 d = json.load(urllib.request.urlopen(req, timeout=30)).get("data") or {}
-                rec = dict(id=gid, ok=True, **{k: d.get(k) for k in ("provider_name", "model", "total_cost", "native_tokens_prompt",
+                if d.get("total_cost") is None or not d.get("provider_name"):
+                    raise ValueError("generation record not ready (no provider_name/total_cost yet)")
+                rec = dict(rec, ok=True, **{k: d.get(k) for k in ("provider_name", "model", "total_cost", "native_tokens_prompt",
                            "native_tokens_completion", "native_tokens_reasoning", "native_tokens_cached", "finish_reason", "cache_discount")})
+                rec.pop("error", None)
                 break
             except (urllib.error.URLError, ValueError, TimeoutError) as e:
                 rec["error"] = str(e)[:200]; time.sleep(2 * (i + 1))   # the record can take a moment to appear
@@ -186,8 +194,6 @@ def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=F
     rate = {w: v.get("utilization") for w, v in (rl[-1].get("unifiedWindows") or {}).items()} if rl else None
     usage = (res or {}).get("usage", {})
     gen_ids = list(dict.fromkeys(e["message"]["id"] for e in events if e.get("type") == "assistant" and (e.get("message") or {}).get("id")))
-    if PROVIDER == "openrouter" and RELAY:
-        gen_ids = [RELAY.generation_id(m) for m in gen_ids]   # msg_<x> -> gen-<ts>-<x> from the relay (the lookup rejects msg_ ids)
     if PROVIDER == "openrouter" and OR_LOOKUP == "later":
         gens = [dict(id=g, ok=False, deferred=True) for g in gen_ids]   # looked up by the background thread, see DeferredLookup
     else:

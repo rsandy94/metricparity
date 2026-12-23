@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT inv_date_sk, d_date, COUNT(*) n FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk WHERE d_date BETWEEN DATE '1999-04-01' AND DATE '1999-06-30' GROUP BY 1,2 ORDER BY d_date;", "ok": true, "ms": 10, "rows": 13, "truncated": false}
+{"n": 2, "query": "SELECT inv_date_sk, d_date, COUNT(*) n FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk WHERE d_date BETWEEN DATE '2000-04-01' AND DATE '2000-06-30' GROUP BY 1,2 ORDER BY d_date;", "ok": true, "ms": 7, "rows": 13, "truncated": false}
+{"n": 3, "query": "SELECT inv_date_sk, SUM(inv_quantity_on_hand) AS units FROM inventory WHERE inv_date_sk IN (2451354, 2451725) GROUP BY 1 ORDER BY 1;", "ok": true, "ms": 3, "rows": 2, "truncated": false}
+{"n": 4, "query": "SELECT (21361223.0 - 21340406.0) / 21340406.0 * 100 AS pct_change;", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

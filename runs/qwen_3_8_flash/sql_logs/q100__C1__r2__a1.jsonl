@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 11, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'web_sales' UNION ALL SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'store_sales' ORDER BY table_name, column_name", "ok": false, "error": "Binder Error: Could not ORDER BY column \"\"system\".information_schema.\"columns\".table_name\": add the expression/function to every SELECT, or move the UNION into a FROM clause.", "ms": 2}
+{"n": 3, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE table_name IN ('web_sales','store_sales','catalog_sales','web_returns','store_returns','catalog_returns') ORDER BY table_name, ordinal_position", "ok": true, "ms": 4, "rows": 162, "truncated": false}
+{"submit_answer": true, "refused": true}

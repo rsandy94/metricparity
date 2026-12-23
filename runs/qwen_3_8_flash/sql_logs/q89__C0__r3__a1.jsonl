@@ -1,0 +1,6 @@
+{"n": 1, "query": "SELECT d.d_date_sk, d.d_date, COUNT(*) AS n_rows, SUM(i.inv_quantity_on_hand) AS total_units\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE d.d_date IN (DATE '1999-06-30', DATE '2000-06-30')\nGROUP BY 1,2 ORDER BY 2", "ok": true, "ms": 10, "rows": 0, "truncated": false}
+{"n": 2, "query": "SELECT MAX(inv_date_sk) FROM inventory", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT d.d_date, d.d_date_sk, SUM(i.inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE d.d_date BETWEEN DATE '1999-03-01' AND DATE '2000-12-31'\nGROUP BY 1,2 ORDER BY 1", "ok": true, "ms": 23, "rows": 96, "truncated": false}
+{"n": 4, "query": "WITH end_q AS (\n  SELECT 1999 AS yr, SUM(inv_quantity_on_hand) AS units FROM inventory WHERE inv_date_sk = 2451354\n  UNION ALL\n  SELECT 2000, SUM(inv_quantity_on_hand) FROM inventory WHERE inv_date_sk = 2451725\n)\nSELECT yr, units FROM end_q", "ok": true, "ms": 2, "rows": 2, "truncated": false}
+{"n": 5, "query": "SELECT (21361223.0/21340406.0 - 1) * 100 AS pct_change", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

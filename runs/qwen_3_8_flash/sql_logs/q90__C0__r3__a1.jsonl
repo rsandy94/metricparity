@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d_date, COUNT(*) cnt, SUM(inv_quantity_on_hand) total\nFROM inventory JOIN date_dim ON inv_date_sk = d_date_sk\nWHERE d_date BETWEEN '2001-06-25' AND '2001-07-05'\nGROUP BY d_date ORDER BY d_date", "ok": true, "ms": 9, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT d_date, COUNT(*) cnt, SUM(inv_quantity_on_hand) total\nFROM inventory JOIN date_dim ON inv_date_sk = d_date_sk\nWHERE d_date BETWEEN '2002-06-25' AND '2002-07-05'\nGROUP BY d_date ORDER BY d_date", "ok": true, "ms": 4, "rows": 2, "truncated": false}
+{"n": 3, "query": "SELECT (21311219.0 - 21359485.0) / 21359485.0 * 100 AS pct", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

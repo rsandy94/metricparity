@@ -1,0 +1,11 @@
+{"n": 1, "query": "SELECT d_date_sk, d_date FROM date_dim WHERE d_date IN ('1999-06-30','2000-06-30')", "ok": true, "ms": 2, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT COUNT(*) n, MIN(inv_date_sk) mn, MAX(inv_date_sk) mx FROM inventory", "ok": true, "ms": 4, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT inv_date_sk, SUM(inv_quantity_on_hand) qty FROM inventory WHERE inv_date_sk IN (2451360, 2451726) GROUP BY 1", "ok": true, "ms": 3, "rows": 0, "truncated": false}
+{"n": 4, "query": "SELECT DISTINCT inv_date_sk FROM inventory WHERE inv_date_sk BETWEEN 2451300 AND 2451400 ORDER BY 1", "ok": true, "ms": 4, "rows": 14, "truncated": false}
+{"n": 5, "query": "SELECT d_date_sk, d_date FROM date_dim WHERE d_date_sk IN (2451354, 2451361, 2451720, 2451727)", "ok": true, "ms": 1, "rows": 4, "truncated": false}
+{"n": 6, "query": "SELECT MAX(inv_date_sk) mx FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk WHERE d.d_date <= DATE '1999-06-30'", "ok": true, "ms": 6, "rows": 1, "truncated": false}
+{"n": 7, "query": "SELECT MAX(inv_date_sk) mx FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk WHERE d.d_date <= DATE '2000-06-30'", "ok": true, "ms": 11, "rows": 1, "truncated": false}
+{"n": 8, "query": "SELECT DISTINCT inv_date_sk FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk WHERE d.d_date BETWEEN DATE '2000-06-01' AND DATE '2000-07-15' ORDER BY 1", "ok": true, "ms": 5, "rows": 7, "truncated": false}
+{"n": 9, "query": "SELECT d.d_date, SUM(inv_quantity_on_hand) qty FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk WHERE inv_date_sk IN (2451354, 2451725) GROUP BY 1, d.d_date ORDER BY 1", "ok": true, "ms": 4, "rows": 2, "truncated": false}
+{"n": 10, "query": "WITH q AS (SELECT SUM(CASE WHEN inv_date_sk=2451354 THEN inv_quantity_on_hand ELSE 0 END) q1999, SUM(CASE WHEN inv_date_sk=2451725 THEN inv_quantity_on_hand ELSE 0 END) q2000 FROM inventory WHERE inv_date_sk IN (2451354,2451725)) SELECT q1999, q2000, 100.0*(q2000-q1999)/q1999 pct FROM q", "ok": true, "ms": 4, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

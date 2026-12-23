@@ -1,0 +1,3 @@
+{"n": 1, "query": "WITH snap AS (\n  SELECT d.d_date AS snapshot_date, i.inv_warehouse_sk AS warehouse_sk, i.inv_quantity_on_hand AS qoh\n  FROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk\n  WHERE d.d_year = 2000\n), lastd AS (SELECT MAX(snapshot_date) AS md FROM snap)\nSELECT s.warehouse_sk, SUM(s.qoh) AS ending_inventory_units\nFROM snap s CROSS JOIN lastd l\nWHERE s.snapshot_date = l.md\nGROUP BY s.warehouse_sk ORDER BY ending_inventory_units DESC", "ok": true, "ms": 24, "rows": 5, "truncated": false}
+{"n": 2, "query": "SELECT MAX(d.d_date) FROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk WHERE d.d_year = 2000", "ok": true, "ms": 5, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

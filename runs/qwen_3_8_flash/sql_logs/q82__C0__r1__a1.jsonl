@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT COUNT(*) AS n, MIN(d.d_date) AS mn, MAX(d.d_date) AS mx\nFROM customer c JOIN date_dim d ON c.c_first_sales_date_sk = d.d_date_sk", "ok": true, "ms": 8, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT SUM(CASE WHEN d.d_year=2001 AND d.d_moy=1 THEN 1 ELSE 0 END) AS jan2001,\n       SUM(CASE WHEN d.d_year=2002 AND d.d_moy=1 THEN 1 ELSE 0 END) AS jan2002\nFROM customer c JOIN date_dim d ON c.c_first_sales_date_sk = d.d_date_sk", "ok": true, "ms": 9, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT (824-767)*100.0/767 AS pct_change", "ok": true, "ms": 2, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

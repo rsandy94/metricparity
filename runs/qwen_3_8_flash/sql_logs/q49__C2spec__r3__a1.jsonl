@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables WHERE table_schema NOT IN ('information_schema','pg_catalog','main') OR table_schema='main' ORDER BY table_name", "ok": true, "ms": 7, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT column_name FROM information_schema.columns WHERE table_name='web_sales' ORDER BY ordinal_position", "ok": true, "ms": 7, "rows": 34, "truncated": false}
+{"submit_answer": true, "refused": true}

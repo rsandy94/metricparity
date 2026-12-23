@@ -38,6 +38,8 @@ class Relay:
         self.log = []          # (path, status) per request
         self.errors = []       # upstream error bodies (first 500 chars), so a failure says why
         self.gen_ids = {}      # OpenRouter X-Generation-Id by its suffix: "gen-<ts>-<suffix>" answers as message "msg_<suffix>"
+        self.stream_meta = {}  # message id -> {"provider_name", "total_cost", ...} read from OpenRouter's own response
+                               # (message_start.message.provider, final usage.cost): billed cost, available at once, unlike /generation
         relay = self
 
         class H(http.server.BaseHTTPRequestHandler):
@@ -71,9 +73,9 @@ class Relay:
                     self.send_response(502); self.send_header("content-type", "application/json")
                     self.send_header("content-length", str(len(msg))); self.end_headers(); self.wfile.write(msg); return
                 relay.log.append((self.path, status))
-                gid = resp.headers.get("x-generation-id") if resp.headers else None
-                if gid and status < 400:
-                    relay.gen_ids[gid.split("-", 2)[-1]] = gid
+                gid = (resp.headers.get("x-generation-id") if resp.headers else None) or ""
+                if gid.startswith("gen-") and status < 400:
+                    relay.gen_ids[gid.split("-", 2)[-1]] = gid   # Anthropic-format id is "msg_" + the same suffix
                 if status >= 400:
                     err = resp.read()
                     relay.errors.append(err[:500].decode("utf-8", "replace"))
@@ -84,11 +86,14 @@ class Relay:
                 self.send_header("content-type", resp.headers.get("content-type", "application/json"))
                 self.send_header("transfer-encoding", "chunked"); self.end_headers()
                 read = getattr(resp, "read1", None) or resp.read
+                seen = bytearray()
                 while True:
                     chunk = read(65536)
                     if not chunk: break
+                    seen += chunk
                     self.wfile.write(b"%x\r\n%s\r\n" % (len(chunk), chunk)); self.wfile.flush()
                 self.wfile.write(b"0\r\n\r\n"); self.wfile.flush()
+                relay._record_meta(bytes(seen), resp.headers.get("content-type", ""))
 
         self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
         self.server.daemon_threads = True
@@ -100,5 +105,32 @@ class Relay:
         """OpenRouter's generation id for a message id from the response body; the /generation lookup only accepts the former.
         Keyed by message, so it stays right with several workers sharing one relay. Unknown ids are returned unchanged."""
         return self.gen_ids.get(message_id.split("_", 1)[-1], message_id)
+
+    def _record_meta(self, body, ctype):
+        """Read host and billed cost from a forwarded response (SSE stream or plain JSON). Only what OpenRouter reported is kept."""
+        try:
+            if "event-stream" in ctype:
+                objs = []
+                for line in body.split(b"\n"):
+                    if line.startswith(b"data:"):
+                        try: objs.append(json.loads(line[5:].strip()))
+                        except ValueError: pass
+            else:
+                objs = [json.loads(body)]
+        except ValueError:
+            return
+        mid = prov = model = None; usage = {}
+        for o in objs:
+            if not isinstance(o, dict): continue
+            m = o.get("message") if o.get("type") == "message_start" else (o if o.get("type") == "message" else None)
+            if isinstance(m, dict):
+                mid = m.get("id") or mid; prov = m.get("provider") or prov; model = m.get("model") or model
+                usage.update({k: v for k, v in (m.get("usage") or {}).items() if v is not None})
+            if o.get("type") == "message_delta":
+                usage.update({k: v for k, v in (o.get("usage") or {}).items() if v is not None})
+        if mid:
+            self.stream_meta[mid] = dict(provider_name=prov, model=model, total_cost=usage.get("cost"),
+                                         input_tokens=usage.get("input_tokens"), output_tokens=usage.get("output_tokens"),
+                                         is_byok=usage.get("is_byok"))
 
     def close(self): self.server.shutdown()

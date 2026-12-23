@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT COUNT(*) AS n_warehouses, COUNT(DISTINCT w_warehouse_sk) AS distinct_sk FROM warehouse", "ok": true, "ms": 5, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

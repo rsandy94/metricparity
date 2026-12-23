@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE table_name NOT IN ('store_sales','store_returns','catalog_sales','catalog_returns','web_sales','web_returns','inventory','date_dim','item','customer','customer_address','warehouse') ORDER BY table_name, ordinal_position", "ok": true, "ms": 23, "rows": 0, "truncated": false}
+{"n": 2, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 3, "rows": 12, "truncated": false}
+{"n": 3, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%vendor%' OR lower(column_name) LIKE '%supp%' OR lower(column_name) LIKE '%receipt%' OR lower(column_name) LIKE '%lead%'", "ok": true, "ms": 3, "rows": 0, "truncated": false}
+{"submit_answer": true, "refused": true}

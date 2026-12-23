@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH q4 AS (SELECT d_date_sk FROM date_dim WHERE d_year=2002 AND d_qoy=4)\nSELECT 'store' AS channel, SUM(ss_ext_sales_price) AS gross FROM store_sales WHERE ss_sold_date_sk IN (SELECT d_date_sk FROM q4)\nUNION ALL\nSELECT 'catalog', SUM(cs_ext_sales_price) FROM catalog_sales WHERE cs_sold_date_sk IN (SELECT d_date_sk FROM q4)\nUNION ALL\nSELECT 'web', SUM(ws_ext_sales_price) FROM web_sales WHERE ws_sold_date_sk IN (SELECT d_date_sk FROM q4)", "ok": true, "ms": 18, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

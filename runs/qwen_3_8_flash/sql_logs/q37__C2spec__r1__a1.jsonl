@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d.d_date_sk, d.d_date, d.d_qoy, d.d_year, COUNT(*) AS n\nFROM inventory inv JOIN date_dim d ON inv.inv_date_sk = d.d_date_sk\nWHERE d.d_year = 2002 AND d.d_qoy IN (3,4)\nGROUP BY 1,2,3,4\nORDER BY 2", "ok": true, "ms": 13, "rows": 26, "truncated": false}
+{"n": 2, "query": "SELECT inv_date_sk, SUM(inv_quantity_on_hand) AS units\nFROM inventory\nWHERE inv_date_sk IN (2452544, 2452635)\nGROUP BY 1 ORDER BY 1", "ok": true, "ms": 4, "rows": 2, "truncated": false}
+{"n": 3, "query": "SELECT (21363906.0 - 21421778.0) / 21421778.0 * 100 AS pct_change", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

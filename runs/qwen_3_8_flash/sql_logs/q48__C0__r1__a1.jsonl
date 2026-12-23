@@ -1,0 +1,6 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 10, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT DISTINCT i_category FROM item ORDER BY 1", "ok": true, "ms": 3, "rows": 11, "truncated": false}
+{"n": 3, "query": "SELECT column_name, data_type FROM information_schema.columns WHERE table_name IN ('item','store_sales','catalog_sales','web_sales') AND (LOWER(column_name) LIKE '%compet%' OR LOWER(column_name) LIKE '%market%' OR LOWER(column_name) LIKE '%rival%')", "ok": true, "ms": 4, "rows": 0, "truncated": false}
+{"n": 4, "query": "SELECT COUNT(*) AS n FROM item WHERE LOWER(i_item_desc) LIKE '%competit%' OR LOWER(i_brand) LIKE '%competit%'", "ok": true, "ms": 7, "rows": 1, "truncated": false}
+{"n": 5, "query": "SELECT i_brand, COUNT(*) AS n, ANY_VALUE(i_item_desc) AS example_desc FROM item WHERE LOWER(i_item_desc) LIKE '%competit%' OR LOWER(i_brand) LIKE '%competit%' GROUP BY 1 ORDER BY n DESC LIMIT 20", "ok": true, "ms": 7, "rows": 20, "truncated": false}
+{"submit_answer": true, "refused": true}

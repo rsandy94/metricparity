@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT MAX(inv_date_sk) AS last_sk\nFROM inventory\nJOIN date_dim ON inv_date_sk = d_date_sk\nWHERE d_year = 2000;", "ok": true, "ms": 11, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT COUNT(*) n, MIN(inv_date_sk), MAX(inv_date_sk) FROM inventory;", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT d_date FROM date_dim WHERE d_date_sk = 2451907;", "ok": true, "ms": 2, "rows": 1, "truncated": false}
+{"n": 4, "query": "SELECT inv_warehouse_sk AS warehouse, SUM(inv_quantity_on_hand) AS units\nFROM inventory\nWHERE inv_date_sk = 2451907\nGROUP BY inv_warehouse_sk\nORDER BY units DESC;", "ok": true, "ms": 3, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

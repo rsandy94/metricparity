@@ -1,0 +1,3 @@
+{"n": 1, "query": "SHOW TABLES", "ok": true, "ms": 14, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT COUNT(*) AS orders, COUNT(DISTINCT ws_bill_customer_sk) AS buyers FROM web_sales JOIN date_dim ON ws_sold_date_sk = d_date_sk WHERE d_year = 2002 AND d_qoy = 4", "ok": true, "ms": 7, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": true}

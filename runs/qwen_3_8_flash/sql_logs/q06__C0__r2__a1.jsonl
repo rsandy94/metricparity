@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT channel, SUM(net_paid) AS net_revenue\nFROM (\n  SELECT 'store' AS channel, ss_net_paid AS net_paid, ss_sold_date_sk AS dsk FROM store_sales\n  UNION ALL\n  SELECT 'catalog', cs_net_paid, cs_sold_date_sk FROM catalog_sales\n  UNION ALL\n  SELECT 'web', ws_net_paid, ws_sold_date_sk FROM web_sales\n) s\nJOIN date_dim d ON s.dsk = d.d_date_sk\nWHERE d.d_year = 2001\nGROUP BY channel\nORDER BY net_revenue DESC", "ok": true, "ms": 17, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

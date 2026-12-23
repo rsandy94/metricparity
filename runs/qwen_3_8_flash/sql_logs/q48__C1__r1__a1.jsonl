@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables WHERE table_schema NOT IN ('information_schema','pg_catalog','main','temp') ORDER BY 1", "ok": true, "ms": 3, "rows": 0, "truncated": false}
+{"n": 2, "query": "SELECT table_name FROM duckdb_tables() ORDER BY 1", "ok": true, "ms": 7, "rows": 12, "truncated": false}
+{"n": 3, "query": "SELECT DISTINCT i_category FROM item ORDER BY 1", "ok": true, "ms": 2, "rows": 11, "truncated": false}
+{"submit_answer": true, "refused": true}
