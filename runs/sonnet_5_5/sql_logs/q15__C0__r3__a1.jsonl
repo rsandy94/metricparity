@@ -1,0 +1,2 @@
+{"n": 1, "query": "with o as (\nselect 's' c, ss_ticket_number n, ss_sold_date_sk d, ss_net_paid p from store_sales\nunion all select 'c', cs_order_number, cs_sold_date_sk, cs_net_paid from catalog_sales\nunion all select 'w', ws_order_number, ws_sold_date_sk, ws_net_paid from web_sales)\nselect d_qoy, sum(p)/count(distinct c||'-'||n) aov from o join date_dim on d=d_date_sk where d_year=2001 group by 1 order by 2 desc", "ok": true, "ms": 65, "rows": 4, "truncated": false}
+{"submit_answer": true, "refused": false}

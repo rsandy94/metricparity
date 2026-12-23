@@ -1,0 +1,2 @@
+{"n": 1, "query": "with u as (\nselect ss_sold_date_sk d, ss_customer_sk c from store_sales\nunion all select cs_sold_date_sk, cs_bill_customer_sk from catalog_sales\nunion all select ws_sold_date_sk, ws_bill_customer_sk from web_sales)\nselect count(distinct c) from u join date_dim on d=d_date_sk where c is not null and d_date between DATE '2002-03-31' - 89 and DATE '2002-03-31'", "ok": true, "ms": 25, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

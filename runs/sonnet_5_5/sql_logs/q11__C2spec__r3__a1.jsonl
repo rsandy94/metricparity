@@ -1,0 +1,2 @@
+{"n": 1, "query": "with u as (\nselect ss_sold_date_sk d, 'store' c, ss_ticket_number o from store_sales\nunion all select cs_sold_date_sk,'catalog',cs_order_number from catalog_sales\nunion all select ws_sold_date_sk,'web',ws_order_number from web_sales)\nselect d_qoy, count(distinct (c||o)) n from u join date_dim on d=d_date_sk where d_year=2001 group by 1 order by 2 desc", "ok": true, "ms": 59, "rows": 4, "truncated": false}
+{"submit_answer": true, "refused": false}

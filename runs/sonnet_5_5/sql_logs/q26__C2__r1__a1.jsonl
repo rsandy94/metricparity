@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH l AS (\nSELECT 'store' c, ss_sold_date_sk d, ss_ext_discount_amt disc, ss_ext_list_price lp FROM store_sales\nUNION ALL SELECT 'catalog', cs_sold_date_sk, cs_ext_discount_amt, cs_ext_list_price FROM catalog_sales\nUNION ALL SELECT 'web', ws_sold_date_sk, ws_ext_discount_amt, ws_ext_list_price FROM web_sales)\nSELECT c, 100.0*SUM(disc)/SUM(lp) v FROM l JOIN date_dim ON d_date_sk=d WHERE d_year=2002 AND d_qoy=3 GROUP BY c ORDER BY v DESC", "ok": true, "ms": 37, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

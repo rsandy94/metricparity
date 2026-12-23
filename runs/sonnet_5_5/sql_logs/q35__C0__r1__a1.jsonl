@@ -1,0 +1,2 @@
+{"n": 1, "query": "with d as (select d_date_sk, d_date from date_dim where d_year=2002 and d_qoy=3), l as (select max(inv_date_sk) m from inventory i join d on inv_date_sk=d_date_sk) select (select d_date from date_dim where d_date_sk=m), (select sum(inv_quantity_on_hand) from inventory where inv_date_sk=m) from l", "ok": true, "ms": 59, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH s AS (SELECT d.d_date, i.inv_quantity_on_hand q FROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk WHERE d.d_date BETWEEN DATE '1999-04-01' AND DATE '1999-06-30' OR d.d_date BETWEEN DATE '2000-04-01' AND DATE '2000-06-30'),\nl AS (SELECT year(d_date) y, max(d_date) m FROM s GROUP BY 1)\nSELECT l.y, l.m, SUM(s.q) FROM s JOIN l ON s.d_date=l.m GROUP BY 1,2 ORDER BY 1", "ok": true, "ms": 17, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": false}

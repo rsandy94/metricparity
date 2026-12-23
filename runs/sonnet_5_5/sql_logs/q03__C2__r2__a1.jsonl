@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH l AS (SELECT ss_sold_date_sk d, ss_item_sk i, ss_ext_sales_price p FROM store_sales UNION ALL SELECT cs_sold_date_sk, cs_item_sk, cs_ext_sales_price FROM catalog_sales UNION ALL SELECT ws_sold_date_sk, ws_item_sk, ws_ext_sales_price FROM web_sales)\nSELECT it.i_category k, SUM(p) v FROM l JOIN date_dim dd ON dd.d_date_sk=l.d JOIN item it ON it.i_item_sk=l.i WHERE dd.d_year=2001 GROUP BY 1 ORDER BY 2 DESC LIMIT 3", "ok": true, "ms": 112, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

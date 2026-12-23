@@ -1,0 +1,2 @@
+{"n": 1, "query": "with d as (select d_date_sk, d_date from date_dim where d_year=2001 and d_qoy=4), l as (select max(d_date) m from inventory join d on inv_date_sk=d_date_sk) select i_category, sum(inv_quantity_on_hand) v from inventory join d on inv_date_sk=d_date_sk join l on d.d_date=l.m join item on i_item_sk=inv_item_sk group by 1 order by 2 desc limit 3", "ok": true, "ms": 19, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,2 @@
+{"n": 1, "query": "select table_name, column_name from information_schema.columns where column_name ilike '%nps%' or column_name ilike '%satisf%' or table_name ilike '%survey%' or table_name ilike '%store'", "ok": true, "ms": 24, "rows": 0, "truncated": false}
+{"submit_answer": true, "refused": true}

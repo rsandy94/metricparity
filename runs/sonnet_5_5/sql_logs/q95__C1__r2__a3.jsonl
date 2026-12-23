@@ -1,0 +1,2 @@
+{"n": 1, "query": "with l as (\nselect s.d_date sold, h.d_date shp from catalog_sales c join date_dim s on s.d_date_sk=c.cs_sold_date_sk join date_dim h on h.d_date_sk=c.cs_ship_date_sk\nunion all\nselect s.d_date, h.d_date from web_sales c join date_dim s on s.d_date_sk=c.ws_sold_date_sk join date_dim h on h.d_date_sk=c.ws_ship_date_sk)\nselect 100.0*avg(case when shp-sold>7 then 1 else 0 end), count(*) from l where sold between date '2001-12-01' and date '2001-12-31'", "ok": true, "ms": 11, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

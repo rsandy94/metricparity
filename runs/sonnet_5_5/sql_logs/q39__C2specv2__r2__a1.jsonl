@@ -1,0 +1,2 @@
+{"n": 1, "query": "with u as (\nselect 'store' ch, ss_sold_date_sk d, ss_customer_sk c from store_sales\nunion all select 'catalog', cs_sold_date_sk, cs_bill_customer_sk from catalog_sales\nunion all select 'web', ws_sold_date_sk, ws_bill_customer_sk from web_sales)\nselect ch, count(distinct c) v from u join date_dim on d_date_sk=d\nwhere d_date > date '2002-12-31' - 60 and d_date <= date '2002-12-31' and c is not null group by ch order by v desc", "ok": true, "ms": 30, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

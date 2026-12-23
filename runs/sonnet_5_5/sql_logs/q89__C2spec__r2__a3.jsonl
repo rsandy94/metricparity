@@ -1,0 +1,2 @@
+{"n": 1, "query": "with s as (select d.d_date, i.inv_quantity_on_hand q, case when d.d_date between date '1999-04-01' and date '1999-06-30' then 1999 when d.d_date between date '2000-04-01' and date '2000-06-30' then 2000 end y from inventory i join date_dim d on d.d_date_sk=i.inv_date_sk), l as (select y, max(d_date) md from s where y is not null group by y) select l.y, l.md, sum(q) from s join l on s.y=l.y and s.d_date=l.md group by 1,2", "ok": true, "ms": 71, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": false}

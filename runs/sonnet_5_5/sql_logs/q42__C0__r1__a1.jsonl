@@ -1,0 +1,3 @@
+{"n": 1, "query": "with x as (select 'catalog' ch, s.d_year y, cs_ship_date_sk - cs_sold_date_sk dl from catalog_sales join date_dim s on s.d_date_sk=cs_sold_date_sk where cs_ship_date_sk is not null union all select 'web', s.d_year, ws_ship_date_sk - ws_sold_date_sk from web_sales join date_dim s on s.d_date_sk=ws_sold_date_sk where ws_ship_date_sk is not null) select ch, y, min(dl), max(dl), count(*), avg(dl), sum((dl>30)::int), sum((dl>60)::int),sum((dl>90)::int) from x where y=2002 group by all", "ok": true, "ms": 19, "rows": 2, "truncated": false}
+{"n": 2, "query": "select 100.0*(106944+191797)/(142481+284581)", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

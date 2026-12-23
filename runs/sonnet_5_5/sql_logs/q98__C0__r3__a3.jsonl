@@ -1,0 +1,3 @@
+{"n": 1, "query": "with u as (select cs_sold_date_sk s, cs_ship_date_sk h from catalog_sales union all select ws_sold_date_sk, ws_ship_date_sk from web_sales)\nselect h-s d, count(*) from u group by 1 order by 1", "ok": true, "ms": 13, "rows": 121, "truncated": false}
+{"n": 2, "query": "with u as (select cs_sold_date_sk s, cs_ship_date_sk h from catalog_sales union all select ws_sold_date_sk, ws_ship_date_sk from web_sales)\nselect d_year, 100.0*avg(case when h-s>30 then 1.0 else 0 end) r, count(*) from u join date_dim on d_date_sk=s where d_qoy=3 and d_year in (2001,2002) and h is not null group by 1", "ok": true, "ms": 8, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": false}

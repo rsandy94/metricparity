@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH o AS (SELECT 'S'||ss_ticket_number id, ss_sold_date_sk d FROM store_sales UNION ALL SELECT 'C'||cs_order_number, cs_sold_date_sk FROM catalog_sales UNION ALL SELECT 'W'||ws_order_number, ws_sold_date_sk FROM web_sales)\nSELECT COUNT(DISTINCT id) FROM o JOIN date_dim dd ON dd.d_date_sk=o.d WHERE dd.d_year=2002 AND dd.d_qoy=1", "ok": true, "ms": 34, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
