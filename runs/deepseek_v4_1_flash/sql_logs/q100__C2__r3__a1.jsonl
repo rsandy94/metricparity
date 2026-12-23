@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 8, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT column_name FROM information_schema.columns WHERE table_name IN ('web_sales','catalog_sales','store_sales') AND (lower(column_name) LIKE '%pick%' OR lower(column_name) LIKE '%ship%' OR lower(column_name) LIKE '%fulfil%' OR lower(column_name) LIKE '%channel%') ORDER BY table_name, column_name", "ok": true, "ms": 2, "rows": 18, "truncated": false}
+{"submit_answer": true, "refused": true}

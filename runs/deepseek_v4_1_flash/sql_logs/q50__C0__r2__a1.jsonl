@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 9, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT column_name, table_name FROM information_schema.columns WHERE lower(column_name) LIKE '%supplier%' OR lower(table_name) LIKE '%supplier%' OR lower(column_name) LIKE '%lead%' OR lower(column_name) LIKE '%delivery%' OR lower(column_name) LIKE '%ship%' ORDER BY table_name, column_name", "ok": true, "ms": 7, "rows": 23, "truncated": false}
+{"submit_answer": true, "refused": true}

@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d_year, d_qoy, MIN(d.d_date) AS min_d, MAX(d.d_date) AS max_d, COUNT(DISTINCT d.d_date) AS n_dates\nFROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk\nWHERE d.d_year = 2002 AND d.d_qoy = 3\nGROUP BY 1,2", "ok": true, "ms": 11, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT MIN(d.d_date) AS min_d, MAX(d.d_date) AS max_d, COUNT(*) AS n FROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk", "ok": true, "ms": 11, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT d.d_date, SUM(i.inv_quantity_on_hand) AS units, COUNT(*) AS rows_n, COUNT(DISTINCT i.inv_warehouse_sk) AS wh, COUNT(DISTINCT i.inv_item_sk) AS items\nFROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk\nWHERE d.d_date = DATE '2002-09-26'\nGROUP BY 1", "ok": true, "ms": 5, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

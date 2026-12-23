@@ -125,6 +125,8 @@ def child_env(run_dir):
         for k in ("ANTHROPIC_DEFAULT_SONNET_MODEL", "ANTHROPIC_DEFAULT_OPUS_MODEL", "ANTHROPIC_DEFAULT_HAIKU_MODEL", "ANTHROPIC_SMALL_FAST_MODEL"):
             env[k] = MODEL                            # any background call also goes to the model under test, never to a Claude model
         env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
+        env["ENABLE_TOOL_SEARCH"] = "false"         # else Claude Code adds a deferred placeholder tool that OpenRouter rejects (400)
+                                                    # three times before retrying with the same two tools; this sends them first time
     return env
 
 def openrouter_generations(ids, tries=4):
@@ -184,7 +186,12 @@ def run_session(run_id, prompt, system_prompt=None, extra_files=None, keep_dir=F
     rate = {w: v.get("utilization") for w, v in (rl[-1].get("unifiedWindows") or {}).items()} if rl else None
     usage = (res or {}).get("usage", {})
     gen_ids = list(dict.fromkeys(e["message"]["id"] for e in events if e.get("type") == "assistant" and (e.get("message") or {}).get("id")))
-    gens = openrouter_generations(gen_ids) if PROVIDER == "openrouter" else None
+    if PROVIDER == "openrouter" and RELAY:
+        gen_ids = [RELAY.generation_id(m) for m in gen_ids]   # msg_<x> -> gen-<ts>-<x> from the relay (the lookup rejects msg_ ids)
+    if PROVIDER == "openrouter" and OR_LOOKUP == "later":
+        gens = [dict(id=g, ok=False, deferred=True) for g in gen_ids]   # looked up by the background thread, see DeferredLookup
+    else:
+        gens = openrouter_generations(gen_ids) if PROVIDER == "openrouter" else None
     served_by = sorted({g["provider_name"] for g in gens if g.get("provider_name")}) if gens else None
     provider_cost = round(sum(g["total_cost"] or 0 for g in gens), 6) if gens and all(g["ok"] for g in gens) else None
     rec = dict(started_at=started, wall_s=round(wall, 2), exit_code=rc, timed_out=timed_out,
@@ -242,6 +249,8 @@ def execute(spec, qtext, log_path, lock, sleeper=None, last_attempt=0, counted=0
         with lock, open(log_path, "a") as f:
             f.write(json.dumps(full) + "\n")
         print(f"{run_id} a{attempt} {status} turns={rec['num_turns']} cost={run_cost(full)} served_by={rec['served_by']} wall={rec['wall_s']}s {why or ''}", flush=True)
+        if LOOKUP:
+            LOOKUP.put(run_id, attempt, [g["id"] for g in (rec.get("generations") or [])])
         if COST_CAP is not None:
             with lock: SPENT[0] += run_cost(full) or 0
             if SPENT[0] >= COST_CAP: raise Stop(f"cost cap ${COST_CAP} reached (${SPENT[0]:.2f} logged)")
@@ -250,6 +259,40 @@ def execute(spec, qtext, log_path, lock, sleeper=None, last_attempt=0, counted=0
     return
 
 COST_CAP = None; SPENT = [0.0]
+OR_LOOKUP = "now"          # "later": look up OpenRouter generations in a background thread, not inside the session's worker
+LOOKUP = None; STOP_EVT = threading.Event()
+
+class DeferredLookup:
+    """--or-lookup later. OpenRouter's /generation record often appears only after the harness's ~20 s retry window, which
+    made each session wait ~21 s (median) after the model had finished. Here a background thread waits DELAY_S after each
+    session, looks its generations up and appends one line per run to <log dir>/generations_deferred.jsonl
+    (run_id, attempt, generations, served_by, provider_cost_usd). runs.jsonl keeps the ids, marked deferred.
+    The cost still counts toward --max-cost, and the grid waits for the queue to drain before it exits."""
+    DELAY_S = 60
+    def __init__(self, path, lock):
+        import queue
+        self.path, self.lock, self.q = path, lock, queue.Queue()
+        threading.Thread(target=self._loop, daemon=True).start()
+    def put(self, run_id, attempt, ids):
+        self.q.put((time.time() + self.DELAY_S, run_id, attempt, ids))
+    def _loop(self):
+        while True:
+            due, run_id, attempt, ids = self.q.get()
+            try:
+                time.sleep(max(0, due - time.time()))
+                gens = openrouter_generations(ids)
+                ok = bool(gens) and all(g["ok"] for g in gens)
+                cost = round(sum(g["total_cost"] or 0 for g in gens), 6) if ok else None
+                line = dict(run_id=run_id, attempt=attempt, looked_up_at=now(), generations=gens,
+                            served_by=sorted({g["provider_name"] for g in gens if g.get("provider_name")}), provider_cost_usd=cost)
+                with self.lock:
+                    with open(self.path, "a") as f: f.write(json.dumps(line) + "\n")
+                    SPENT[0] += cost or 0
+                    if COST_CAP is not None and SPENT[0] >= COST_CAP and not STOP_EVT.is_set():
+                        STOP_EVT.set(); print(f"STOPPED at cost cap ${COST_CAP} reached (${SPENT[0]:.2f} looked up) - rerun the same command to resume", flush=True)
+            finally:
+                self.q.task_done()
+    def drain(self): self.q.join()
 
 def run_cost(r):
     """Cost of one logged attempt: what OpenRouter billed, or Claude Code's list-price figure for Anthropic runs."""
@@ -302,8 +345,10 @@ def main():
     ap.add_argument("--tag", default=None); ap.add_argument("--questions", default="questions/pilot.jsonl")
     ap.add_argument("--max-cost", type=float, default=None)
     ap.add_argument("--or-only", default="", help="OpenRouter host(s) allowed to serve, comma-separated (openrouter only)")
+    ap.add_argument("--or-lookup", default="now", choices=["now", "later"],
+                    help="when to ask OpenRouter for host and cost: inside each session (now) or in a background thread (later)")
     a = ap.parse_args()
-    global RUN_DB_SHA, COST_CAP, QFILE, QFILE_SHA
+    global RUN_DB_SHA, COST_CAP, QFILE, QFILE_SHA, OR_LOOKUP, LOOKUP
     out_dir = configure(a.model, a.provider, a.tag, a.or_only.split(","))
     a.log = a.log or f"{out_dir}/runs.jsonl"
     os.makedirs(os.path.dirname(a.log), exist_ok=True)
@@ -311,6 +356,9 @@ def main():
     COST_CAP = a.max_cost
     if os.path.exists(a.log):
         SPENT[0] = sum(run_cost(json.loads(l)) or 0 for l in open(a.log))
+    deferred_path = os.path.join(os.path.dirname(a.log), "generations_deferred.jsonl")
+    if os.path.exists(deferred_path):   # costs found by an earlier --or-lookup later run
+        SPENT[0] += sum(json.loads(l).get("provider_cost_usd") or 0 for l in open(deferred_path))
     print(f"model={MODEL} provider={PROVIDER} only={OR_ONLY or '-'} log={a.log} spent_so_far=${SPENT[0]:.2f} cap={COST_CAP}", flush=True)
     if COST_CAP is not None and SPENT[0] >= COST_CAP: sys.exit("cost cap already reached; raise --max-cost to continue")
     QFILE = a.questions; QFILE_SHA = file_sha(os.path.join(ROOT, QFILE))
@@ -321,13 +369,17 @@ def main():
     todo = [s for s in specs if s["run_id"] not in done]
     if a.limit: todo = todo[: a.limit]
     print(f"{len(specs)} runs in grid, {len(specs) - len(todo)} already done, running {len(todo)}", flush=True)
-    lock = threading.Lock(); stop = threading.Event()
+    lock = threading.Lock(); stop = STOP_EVT
+    if PROVIDER == "openrouter" and a.or_lookup == "later":
+        OR_LOOKUP = "later"; LOOKUP = DeferredLookup(deferred_path, lock)
     def work(s):
         if stop.is_set(): return
         try: execute(s, qtext[s["qid"]], a.log, lock, last_attempt=last_att.get(s["run_id"], 0), counted=counted.get(s["run_id"], 0))
         except Stop as e:
             stop.set(); print("STOPPED at", e, "- rate limit, credit or cost cap; rerun the same command to resume", flush=True)
     with ThreadPoolExecutor(a.workers) as ex: list(ex.map(work, todo))
+    if LOOKUP:
+        print("waiting for deferred OpenRouter lookups ...", flush=True); LOOKUP.drain(); print("deferred lookups done", flush=True)
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables WHERE table_schema NOT IN ('information_schema','pg_catalog') ORDER BY 1", "ok": true, "ms": 5, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%supplier%' OR lower(column_name) LIKE '%vendor%' OR lower(column_name) LIKE '%lead%'", "ok": true, "ms": 11, "rows": 0, "truncated": false}
+{"submit_answer": true, "refused": true}

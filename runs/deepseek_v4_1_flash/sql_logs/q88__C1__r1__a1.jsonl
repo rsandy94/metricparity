@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT MAX(inv_date_sk) AS last_date_sk\nFROM inventory inv\nJOIN date_dim d ON d.d_date_sk = inv.inv_date_sk\nWHERE d.d_year = 2001 AND d.d_qoy = 4", "ok": true, "ms": 7, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT d.d_date, COUNT(*) AS n\nFROM inventory inv\nJOIN date_dim d ON d.d_date_sk = inv.inv_date_sk\nWHERE d.d_year = 2001 AND d.d_qoy = 4\nGROUP BY d.d_date ORDER BY d.d_date DESC LIMIT 10", "ok": true, "ms": 4, "rows": 10, "truncated": false}
+{"n": 3, "query": "SELECT i.i_category, SUM(inv.inv_quantity_on_hand) AS units\nFROM inventory inv\nJOIN date_dim d ON d.d_date_sk = inv.inv_date_sk\nJOIN item i ON i.i_item_sk = inv.inv_item_sk\nWHERE d.d_date = DATE '2001-12-27'\nGROUP BY i.i_category\nORDER BY units DESC\nLIMIT 5", "ok": true, "ms": 7, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

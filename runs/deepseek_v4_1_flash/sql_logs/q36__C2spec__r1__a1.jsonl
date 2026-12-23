@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT max(d_date) FROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk WHERE d.d_year=2002 AND d.d_qoy=4", "ok": true, "ms": 7, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT d.d_date, count(*) FROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk WHERE d.d_year=2002 AND d.d_qoy=4 GROUP BY 1 ORDER BY 1 DESC LIMIT 5", "ok": true, "ms": 3, "rows": 5, "truncated": false}
+{"n": 3, "query": "SELECT cast(i.inv_warehouse_sk as varchar) AS warehouse, sum(i.inv_quantity_on_hand) AS qty\nFROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk\nWHERE d.d_date = DATE '2002-12-26'\nGROUP BY 1 ORDER BY qty DESC", "ok": true, "ms": 3, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

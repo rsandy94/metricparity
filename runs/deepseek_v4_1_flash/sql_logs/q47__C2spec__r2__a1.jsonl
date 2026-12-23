@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%satisf%' OR lower(column_name) LIKE '%nps%' OR lower(column_name) LIKE '%score%' OR lower(column_name) LIKE '%survey%' OR lower(column_name) LIKE '%rating%'", "ok": true, "ms": 13, "rows": 0, "truncated": false}
+{"submit_answer": true, "refused": true}

@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT d.d_year, SUM(x.rev) AS gross_revenue\nFROM (\n  SELECT ss_sold_date_sk AS dsk, ss_ext_sales_price AS rev FROM store_sales\n  UNION ALL\n  SELECT cs_sold_date_sk, cs_ext_sales_price FROM catalog_sales\n  UNION ALL\n  SELECT ws_sold_date_sk, ws_ext_sales_price FROM web_sales\n) x\nJOIN date_dim d ON d.d_date_sk = x.dsk\nWHERE d.d_year = 2002\nGROUP BY d.d_year;", "ok": true, "ms": 16, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

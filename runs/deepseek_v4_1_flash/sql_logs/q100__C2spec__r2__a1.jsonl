@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%pickup%' OR lower(column_name) LIKE '%pick_up%' OR lower(column_name) LIKE '%bopis%' OR lower(column_name) LIKE '%channel%' ORDER BY table_name, column_name", "ok": true, "ms": 14, "rows": 0, "truncated": false}
+{"n": 2, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 2, "rows": 12, "truncated": false}
+{"submit_answer": true, "refused": true}

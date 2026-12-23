@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d.d_date, d.d_date_sk FROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk WHERE d.d_year = 2000 GROUP BY d.d_date, d.d_date_sk ORDER BY d.d_date DESC LIMIT 5", "ok": true, "ms": 14, "rows": 5, "truncated": false}
+{"n": 2, "query": "SELECT min(d.d_date), max(d.d_date), count(DISTINCT i.inv_date_sk) FROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk", "ok": true, "ms": 18, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT CAST(i.inv_warehouse_sk AS VARCHAR) AS warehouse, SUM(i.inv_quantity_on_hand) AS units\nFROM inventory i\nJOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE d.d_date = DATE '2000-12-28'\nGROUP BY i.inv_warehouse_sk\nORDER BY units DESC", "ok": true, "ms": 4, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

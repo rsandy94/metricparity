@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT MAX(inv_date_sk) AS max_dsk FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk WHERE d.d_year=2002 AND d.d_qoy=4", "ok": true, "ms": 7, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT d.d_date_sk, d.d_date, COUNT(*) n FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk WHERE d.d_year=2002 AND d.d_qoy=4 GROUP BY 1,2 ORDER BY 2 DESC LIMIT 10", "ok": true, "ms": 4, "rows": 10, "truncated": false}
+{"n": 3, "query": "SELECT i.inv_warehouse_sk AS wh, SUM(i.inv_quantity_on_hand) AS units FROM inventory i WHERE i.inv_date_sk=2452635 GROUP BY 1 ORDER BY 1", "ok": true, "ms": 3, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

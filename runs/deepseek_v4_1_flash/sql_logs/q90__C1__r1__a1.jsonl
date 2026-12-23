@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d.d_year, d.d_moy, MAX(i.inv_date_sk) AS max_sk, MAX(d.d_date) AS max_date\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE (d.d_year=2001 AND d.d_moy=6) OR (d.d_year=2002 AND d.d_moy=6)\nGROUP BY d.d_year, d.d_moy ORDER BY 1", "ok": true, "ms": 8, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT d.d_year, SUM(i.inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE i.inv_date_sk IN (2452089, 2452453)\nGROUP BY d.d_year ORDER BY 1", "ok": true, "ms": 4, "rows": 2, "truncated": false}
+{"n": 3, "query": "SELECT (21311219.0 - 21359485.0) / 21359485.0 * 100 AS pct", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

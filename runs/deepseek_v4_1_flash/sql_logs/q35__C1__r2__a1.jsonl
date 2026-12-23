@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT d.d_date_sk, d.d_date, SUM(i.inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE d.d_date >= DATE '2002-07-01' AND d.d_date <= DATE '2002-09-30'\nGROUP BY d.d_date_sk, d.d_date\nORDER BY d.d_date DESC\nLIMIT 5", "ok": true, "ms": 9, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

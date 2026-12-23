@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY 1", "ok": true, "ms": 8, "rows": 12, "truncated": false}
+{"submit_answer": true, "refused": true}

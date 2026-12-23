@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT max(inv_date_sk) AS max_sk, max(d_date) AS max_date\nFROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk\nWHERE d.d_year=2001 AND d.d_qoy=4", "ok": true, "ms": 7, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT d.d_date, count(*) AS n, sum(inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk\nWHERE d.d_year=2001 AND d.d_qoy=4\nGROUP BY d.d_date ORDER BY d.d_date DESC LIMIT 5", "ok": true, "ms": 4, "rows": 5, "truncated": false}
+{"n": 3, "query": "SELECT it.i_category AS category, sum(i.inv_quantity_on_hand) AS units\nFROM inventory i\nJOIN date_dim d ON i.inv_date_sk=d.d_date_sk\nJOIN item it ON i.inv_item_sk=it.i_item_sk\nWHERE d.d_date = DATE '2001-12-27'\nGROUP BY it.i_category\nORDER BY units DESC", "ok": true, "ms": 7, "rows": 11, "truncated": false}
+{"n": 4, "query": "SELECT count(*) AS rows, count(DISTINCT i_item_sk) AS items FROM item", "ok": true, "ms": 3, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

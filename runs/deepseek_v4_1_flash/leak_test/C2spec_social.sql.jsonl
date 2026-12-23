@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT COUNT(*) AS warehouse_count FROM warehouse;", "ok": true, "ms": 3, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

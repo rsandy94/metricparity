@@ -1,0 +1,2 @@
+{"n": 1, "query": "with s as (\n  select ss_ticket_number as order_number, ss_sold_date_sk as d, 'store' as ch from store_sales\n  union all select cs_order_number, cs_sold_date_sk, 'catalog' from catalog_sales\n  union all select ws_order_number, ws_sold_date_sk, 'web' from web_sales\n)\nselect d.d_year, d.d_qoy, count(distinct s.ch || '-' || s.order_number) as orders\nfrom s join date_dim d on d.d_date_sk = s.d\nwhere d.d_year = 1999\ngroup by 1,2 order by orders desc", "ok": true, "ms": 43, "rows": 4, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT d_year, COUNT(DISTINCT channel || ':' || order_number) AS orders\nFROM (\n  SELECT 'store' AS channel, ss_ticket_number AS order_number, ss_sold_date_sk AS date_sk FROM store_sales\n  UNION ALL\n  SELECT 'catalog', cs_order_number, cs_sold_date_sk FROM catalog_sales\n  UNION ALL\n  SELECT 'web', ws_order_number, ws_sold_date_sk FROM web_sales\n) s\nJOIN date_dim d ON d.d_date_sk = s.date_sk\nWHERE d.d_moy = 8 AND d.d_year IN (2000, 2001)\nGROUP BY d_year\nORDER BY d_year;", "ok": true, "ms": 21, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT (10021 - 10044) * 100.0 / 10044 AS pct;", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
