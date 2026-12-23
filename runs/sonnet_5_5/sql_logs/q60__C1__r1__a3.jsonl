@@ -1,0 +1,2 @@
+{"n": 1, "query": "with d as (select d_date_sk from date_dim where d_year=2001 and d_moy=4)\nselect 'store' k, count(distinct ss_ticket_number) v from store_sales where ss_sold_date_sk in (select d_date_sk from d)\nunion all select 'catalog', count(distinct cs_order_number) from catalog_sales where cs_sold_date_sk in (select d_date_sk from d)\nunion all select 'web', count(distinct ws_order_number) from web_sales where ws_sold_date_sk in (select d_date_sk from d)", "ok": true, "ms": 22, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

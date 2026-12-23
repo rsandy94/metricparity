@@ -1,0 +1,2 @@
+{"n": 1, "query": "with l as (\nselect cs_sold_date_sk sd, cs_ship_date_sk shd, cs_item_sk it from catalog_sales\nunion all select ws_sold_date_sk, ws_ship_date_sk, ws_item_sk from web_sales)\nselect i.i_category k, 100.0*avg(case when s2.d_date - s1.d_date > 5 then 1 else 0 end) v\nfrom l join date_dim s1 on s1.d_date_sk=l.sd join date_dim s2 on s2.d_date_sk=l.shd join item i on i.i_item_sk=l.it\nwhere s1.d_year=2001 group by 1 order by 2 desc", "ok": true, "ms": 73, "rows": 11, "truncated": false}
+{"submit_answer": true, "refused": false}

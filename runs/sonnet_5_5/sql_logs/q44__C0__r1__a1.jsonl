@@ -1,0 +1,2 @@
+{"n": 1, "query": "with s as (select cs_item_sk i, cs_sold_date_sk d, cs_ship_date_sk sd from catalog_sales union all select ws_item_sk, ws_sold_date_sk, ws_ship_date_sk from web_sales)\nselect i_category, count(*) n, avg(sd-d) avg_lag, max(sd-d) mx, 100.0*avg(case when sd-d>30 then 1 else 0 end) r30, 100.0*avg(case when sd-d>=7 then 1 else 0 end) r7\nfrom s join date_dim on d_date_sk=d and d_year=2001 join item on i_item_sk=i\nwhere sd is not null group by 1 order by r30 desc", "ok": true, "ms": 48, "rows": 11, "truncated": false}
+{"submit_answer": true, "refused": false}

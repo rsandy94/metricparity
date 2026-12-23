@@ -1,0 +1,2 @@
+{"n": 1, "query": "with u as (\nselect ss_sold_date_sk d, ss_ext_discount_amt disc, ss_ext_list_price lp from store_sales\nunion all select cs_sold_date_sk, cs_ext_discount_amt, cs_ext_list_price from catalog_sales\nunion all select ws_sold_date_sk, ws_ext_discount_amt, ws_ext_list_price from web_sales)\nselect d_year, sum(disc) disc, sum(lp) lp, 100*sum(disc)/sum(lp) rate from u join date_dim on d=d_date_sk where d_qoy=2 and d_year in (1999,2000) group by 1", "ok": true, "ms": 25, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": false}

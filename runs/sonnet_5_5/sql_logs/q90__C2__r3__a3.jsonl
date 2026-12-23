@@ -1,0 +1,3 @@
+{"n": 1, "query": "with s as (select d.d_date sd, i.inv_quantity_on_hand q from inventory i join date_dim d on d.d_date_sk=i.inv_date_sk where d.d_date between '2001-06-01' and '2001-06-30' or d.d_date between '2002-06-01' and '2002-06-30'),\nl as (select year(sd) y, max(sd) m from s group by 1)\nselect l.y, l.m, sum(q) from s join l on s.sd=l.m group by 1,2 order by 1", "ok": true, "ms": 19, "rows": 2, "truncated": false}
+{"n": 2, "query": "select 100.0*(21311219-21359485)/21359485", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

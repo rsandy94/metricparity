@@ -1,0 +1,2 @@
+{"n": 1, "query": "select 'store' k, count(distinct ss_customer_sk) v from store_sales join date_dim on d_date_sk=ss_sold_date_sk where d_year=2002 and d_moy=2\nunion all select 'catalog', count(distinct cs_bill_customer_sk) from catalog_sales join date_dim on d_date_sk=cs_sold_date_sk where d_year=2002 and d_moy=2\nunion all select 'web', count(distinct ws_bill_customer_sk) from web_sales join date_dim on d_date_sk=ws_sold_date_sk where d_year=2002 and d_moy=2", "ok": true, "ms": 21, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

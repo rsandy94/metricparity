@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH l AS (SELECT ss_customer_sk c, d_date FROM store_sales JOIN date_dim ON d_date_sk=ss_sold_date_sk UNION ALL SELECT cs_bill_customer_sk, d_date FROM catalog_sales JOIN date_dim ON d_date_sk=cs_sold_date_sk UNION ALL SELECT ws_bill_customer_sk, d_date FROM web_sales JOIN date_dim ON d_date_sk=ws_sold_date_sk)\nSELECT COUNT(DISTINCT c) FROM l WHERE c IS NOT NULL AND d_date > DATE '2002-09-30' - 90 AND d_date <= DATE '2002-09-30'", "ok": true, "ms": 25, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

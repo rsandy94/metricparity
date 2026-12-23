@@ -1,0 +1,2 @@
+{"n": 1, "query": "with q as (select d_qoy q, max(d_date_sk) filter(where true) dummy, max(d_date) md from inventory i join date_dim d on d_date_sk=inv_date_sk where d_year=2002 and d_qoy in (3,4) group by 1)\nselect q.q, q.md, (select sum(inv_quantity_on_hand) from inventory i join date_dim d on d_date_sk=inv_date_sk where d.d_date=q.md) s from q order by 1", "ok": true, "ms": 53, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": false}

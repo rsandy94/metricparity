@@ -1,0 +1,3 @@
+{"n": 1, "query": "with l as (\nselect s.d_year y, s.d_qoy q, (sh.d_date - s.d_date) > 7 as late from (\nselect cs_sold_date_sk sd, cs_ship_date_sk shd from catalog_sales union all select ws_sold_date_sk, ws_ship_date_sk from web_sales) t\njoin date_dim s on s.d_date_sk=t.sd join date_dim sh on sh.d_date_sk=t.shd)\nselect y, count(*) n, 100.0*sum(case when late then 1 else 0 end)/count(*) r from l where q=3 and y in (2001,2002) group by y", "ok": true, "ms": 14, "rows": 2, "truncated": false}
+{"n": 2, "query": "select (93.58831538556753/93.55951200586283-1)*100", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

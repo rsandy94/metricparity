@@ -1,0 +1,2 @@
+{"n": 1, "query": "with u as (select ss_sold_date_sk d, ss_customer_sk c from store_sales union all select cs_sold_date_sk, cs_bill_customer_sk from catalog_sales union all select ws_sold_date_sk, ws_bill_customer_sk from web_sales)\nselect count(distinct c), min(d_date), max(d_date) from u join date_dim on d=d_date_sk where d_date between date '2002-03-31' - 59 and date '2002-03-31' and c is not null", "ok": true, "ms": 26, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

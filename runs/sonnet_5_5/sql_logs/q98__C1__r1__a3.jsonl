@@ -1,0 +1,3 @@
+{"n": 1, "query": "with l as (\nselect s.cs_sold_date_sk sd, s.cs_ship_date_sk sh from catalog_sales s\nunion all select ws_sold_date_sk, ws_ship_date_sk from web_sales)\nselect d.d_year, count(*) n, avg(case when sh.d_date - d.d_date > 7 then 1.0 else 0 end)*100 r\nfrom l join date_dim d on d.d_date_sk=sd join date_dim sh on sh.d_date_sk=l.sh\nwhere d.d_qoy=3 and d.d_year in (2001,2002) group by 1", "ok": true, "ms": 14, "rows": 2, "truncated": false}
+{"n": 2, "query": "select (93.58831538556753/93.55951200586283-1)*100", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

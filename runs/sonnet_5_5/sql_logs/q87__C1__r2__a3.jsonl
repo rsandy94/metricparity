@@ -1,0 +1,2 @@
+{"n": 1, "query": "with d as (select max(i.inv_date_sk) k from inventory i join date_dim t on t.d_date_sk=i.inv_date_sk where t.d_year=2000)\nselect inv_warehouse_sk w, sum(inv_quantity_on_hand) v from inventory, d where inv_date_sk=d.k group by 1 order by 2 desc", "ok": true, "ms": 13, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

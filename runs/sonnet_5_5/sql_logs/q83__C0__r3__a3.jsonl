@@ -1,0 +1,2 @@
+{"n": 1, "query": "with u as (\nselect ss_ext_sales_price p, ss_ext_wholesale_cost c, ss_sold_date_sk d from store_sales\nunion all select cs_ext_sales_price, cs_ext_wholesale_cost, cs_sold_date_sk from catalog_sales\nunion all select ws_ext_sales_price, ws_ext_wholesale_cost, ws_sold_date_sk from web_sales)\nselect sum(p) rev, sum(c) cost, 100*(sum(p)-sum(c))/sum(p) gm from u join date_dim on d=d_date_sk where d_year=2001 and d_moy=3", "ok": true, "ms": 18, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,3 @@
+{"n": 1, "query": "with d as (select d_date_sk, d_date, d_year, d_qoy from date_dim where d_qoy=2 and d_year in (1999,2000)),\nl as (select d_year, max(d_date) md from d where d_date_sk in (select inv_date_sk from inventory) group by 1)\nselect l.d_year, l.md, sum(inv_quantity_on_hand) q from l join date_dim dd on dd.d_date=l.md join inventory i on i.inv_date_sk=dd.d_date_sk group by 1,2 order by 1", "ok": true, "ms": 17, "rows": 2, "truncated": false}
+{"n": 2, "query": "select (21361223-21340406)*100.0/21340406", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

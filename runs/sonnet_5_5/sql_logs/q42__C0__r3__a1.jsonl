@@ -1,0 +1,2 @@
+{"n": 1, "query": "with s as (select 'catalog' ch, cs_ship_date_sk sh, cs_sold_date_sk sd from catalog_sales union all select 'web', ws_ship_date_sk, ws_sold_date_sk from web_sales)\nselect ch, d.d_year, count(*) n, count(sh) nship, min(sh-sd) mn, max(sh-sd) mx, avg(sh-sd) av, quantile_cont(sh-sd,0.5) med, sum((sh-sd>30)::int) gt30, sum((sh-sd>90)::int) gt90 from s join date_dim d on d.d_date_sk=sd where d.d_year=2002 group by 1,2", "ok": true, "ms": 31, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": true}

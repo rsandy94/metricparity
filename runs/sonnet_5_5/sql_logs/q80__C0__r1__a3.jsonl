@@ -1,0 +1,3 @@
+{"n": 1, "query": "with a as (select ss_customer_sk c, ss_sold_date_sk d from store_sales union all select cs_bill_customer_sk, cs_sold_date_sk from catalog_sales union all select ws_bill_customer_sk, ws_sold_date_sk from web_sales),\nf as (select c, min(d) d from a where c is not null and d is not null group by c)\nselect d_year||'-Q'||d_qoy q, count(*) n from f join date_dim on d_date_sk=d where d_year=2002 and d_qoy<=2 group by 1 order by 1;\n", "ok": true, "ms": 36, "rows": 2, "truncated": false}
+{"n": 2, "query": "select d_year||'-Q'||d_qoy q, count(*) n from customer join date_dim on d_date_sk=c_first_sales_date_sk where d_year=2002 and d_qoy<=2 group by 1 order by 1;\n", "ok": true, "ms": 6, "rows": 2, "truncated": false}
+{"submit_answer": true, "refused": false}
