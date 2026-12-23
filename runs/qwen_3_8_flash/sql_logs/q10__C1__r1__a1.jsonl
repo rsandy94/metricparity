@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT 'store' AS channel, COUNT(DISTINCT ss_ticket_number) AS orders\nFROM store_sales JOIN date_dim ON ss_sold_date_sk = d_date_sk\nWHERE d_year = 2002\nUNION ALL\nSELECT 'catalog', COUNT(DISTINCT cs_order_number)\nFROM catalog_sales JOIN date_dim ON cs_sold_date_sk = d_date_sk\nWHERE d_year = 2002\nUNION ALL\nSELECT 'web', COUNT(DISTINCT ws_order_number)\nFROM web_sales JOIN date_dim ON ws_sold_date_sk = d_date_sk\nWHERE d_year = 2002", "ok": true, "ms": 19, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,6 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 10, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT * FROM ship_mode LIMIT 20", "ok": false, "error": "Catalog Error: Table with name ship_mode does not exist!\nDid you mean \"pg_index\"?\n\nLINE 1: SELECT * FROM ship_mode LIMIT 20\n                      ^^^^^^^^^", "ms": 1}
+{"n": 3, "query": "SELECT ca_location_type, COUNT(*) FROM customer_address GROUP BY 1 ORDER BY 2 DESC", "ok": true, "ms": 3, "rows": 4, "truncated": false}
+{"n": 4, "query": "SELECT COUNT(*) total, COUNT(DISTINCT ws_ship_addr_sk) ship_addrs FROM web_sales", "ok": true, "ms": 8, "rows": 1, "truncated": false}
+{"n": 5, "query": "SELECT COUNT(*) AS ship_addr_not_in_customer_address FROM (SELECT DISTINCT ws_ship_addr_sk FROM web_sales) w LEFT JOIN customer_address ca ON w.ws_ship_addr_sk = ca.ca_address_sk WHERE ca.ca_address_sk IS NULL", "ok": true, "ms": 10, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": true}

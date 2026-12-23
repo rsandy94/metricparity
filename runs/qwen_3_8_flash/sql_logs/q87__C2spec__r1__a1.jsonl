@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT max(d.d_date) AS last_snap\nFROM inventory inv JOIN date_dim d ON inv.inv_date_sk = d.d_date_sk\nWHERE d.d_year = 2000", "ok": true, "ms": 12, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT inv.inv_warehouse_sk AS warehouse, SUM(inv.inv_quantity_on_hand) AS units\nFROM inventory inv JOIN date_dim d ON inv.inv_date_sk = d.d_date_sk\nWHERE d.d_date = DATE '2000-12-28'\nGROUP BY 1 ORDER BY 1", "ok": true, "ms": 4, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,3 @@
+{"n": 1, "query": "SHOW TABLES", "ok": true, "ms": 11, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE LOWER(column_name) LIKE '%nps%' OR LOWER(column_name) LIKE '%satisf%' OR LOWER(column_name) LIKE '%survey%' OR LOWER(column_name) LIKE '%score%' OR LOWER(column_name) LIKE '%rating%' OR LOWER(column_name) LIKE '%review%'", "ok": true, "ms": 11, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": true}

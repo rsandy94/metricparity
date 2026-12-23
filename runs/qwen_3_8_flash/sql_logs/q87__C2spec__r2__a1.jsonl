@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT COUNT(*) n, COUNT(inv_date_sk) known_dates, MIN(d.d_date) min_d, MAX(d.d_date) max_d FROM inventory i LEFT JOIN date_dim d ON i.inv_date_sk = d.d_date_sk", "ok": true, "ms": 25, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT d.d_date, COUNT(*) FROM date_dim d WHERE d.d_year = 2000 AND EXISTS (SELECT 1 FROM inventory i WHERE i.inv_date_sk = d.d_date_sk) GROUP BY 1 ORDER BY 1 DESC LIMIT 10", "ok": true, "ms": 6, "rows": 10, "truncated": false}
+{"n": 3, "query": "SELECT CAST(i.inv_warehouse_sk AS VARCHAR) AS warehouse, SUM(i.inv_quantity_on_hand) AS units, COUNT(*) AS rows\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE d.d_date = DATE '2000-12-28'\nGROUP BY 1 ORDER BY 1", "ok": true, "ms": 4, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d_date, COUNT(*) AS n FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk WHERE d_date BETWEEN DATE '2002-07-01' AND DATE '2002-09-30' GROUP BY d_date ORDER BY d_date DESC LIMIT 10;", "ok": true, "ms": 8, "rows": 10, "truncated": false}
+{"n": 2, "query": "SELECT MIN(d_date), MAX(d_date), COUNT(DISTINCT d_date) FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk;", "ok": true, "ms": 22, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT SUM(inv_quantity_on_hand) AS ending_inventory_units FROM inventory JOIN date_dim ON inv_date_sk = d_date_sk WHERE d_date = DATE '2002-09-26';", "ok": true, "ms": 2, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

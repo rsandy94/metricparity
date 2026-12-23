@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d_year, d_qoy, MAX(d_date) AS last_snap\nFROM inventory JOIN date_dim ON inv_date_sk = d_date_sk\nWHERE d_year = 2002 AND d_qoy IN (3,4)\nGROUP BY d_year, d_qoy", "ok": true, "ms": 10, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT d.d_qoy, SUM(i.inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE (d.d_date = DATE '2002-09-26' OR d.d_date = DATE '2002-12-26')\nGROUP BY d.d_qoy", "ok": true, "ms": 3, "rows": 2, "truncated": false}
+{"n": 3, "query": "SELECT (21363906.0/21421778.0 - 1)*100 AS pct_change", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

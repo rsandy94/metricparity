@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT\n  (SELECT SUM(ss_ext_sales_price) FROM store_sales JOIN date_dim ON ss_sold_date_sk = d_date_sk WHERE d_year = 2001 AND d_moy = 7) AS store_rev,\n  (SELECT SUM(cs_ext_sales_price) FROM catalog_sales JOIN date_dim ON cs_sold_date_sk = d_date_sk WHERE d_year = 2001 AND d_moy = 7) AS catalog_rev,\n  (SELECT SUM(ws_ext_sales_price) FROM web_sales JOIN date_dim ON ws_sold_date_sk = d_date_sk WHERE d_year = 2001 AND d_moy = 7) AS web_rev", "ok": true, "ms": 19, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

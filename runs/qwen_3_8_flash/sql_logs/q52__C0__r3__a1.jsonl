@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d.d_year, d.d_moy, COUNT(*) FROM date_dim d WHERE d.d_date >= DATE '2002-10-01' AND d.d_date <= DATE '2002-10-31' GROUP BY 1,2", "ok": true, "ms": 8, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT * FROM store_sales LIMIT 3", "ok": true, "ms": 6, "rows": 3, "truncated": false}
+{"n": 3, "query": "WITH oct AS (\n  SELECT d_date_sk FROM date_dim WHERE d_year = 2002 AND d_moy = 10\n)\nSELECT 'store' AS channel, SUM(ss_ext_sales_price) AS gross_revenue\nFROM store_sales JOIN oct ON ss_sold_date_sk = d_date_sk\nUNION ALL\nSELECT 'catalog', SUM(cs_ext_sales_price)\nFROM catalog_sales JOIN oct ON cs_sold_date_sk = d_date_sk\nUNION ALL\nSELECT 'web', SUM(ws_ext_sales_price)\nFROM web_sales JOIN oct ON ws_sold_date_sk = d_date_sk\nORDER BY 2 DESC", "ok": true, "ms": 16, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

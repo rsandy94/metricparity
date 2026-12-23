@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 10, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT DISTINCT ca_location_type FROM customer_address", "ok": true, "ms": 2, "rows": 4, "truncated": false}
+{"n": 3, "query": "SELECT COUNT(*) AS n FROM item WHERE LOWER(i_item_desc) LIKE '%pickup%' OR LOWER(i_item_desc) LIKE '%pick up%' OR LOWER(i_container) LIKE '%pickup%'", "ok": true, "ms": 11, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": true}

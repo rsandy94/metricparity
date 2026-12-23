@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH q AS (\n  SELECT d.d_date AS snapshot_date, i.inv_quantity_on_hand\n  FROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk\n  WHERE d.d_date >= DATE '2002-07-01' AND d.d_date <= DATE '2002-09-30'\n), last_day AS (\n  SELECT MAX(snapshot_date) AS md FROM q\n)\nSELECT md AS last_snapshot, SUM(inv_quantity_on_hand) AS ending_units, COUNT(*) AS n_rows\nFROM q JOIN last_day ON q.snapshot_date = last_day.md\nGROUP BY md", "ok": true, "ms": 14, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

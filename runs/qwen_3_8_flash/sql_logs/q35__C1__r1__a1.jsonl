@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT max(inv_date_sk) AS last_sk\nFROM inventory\nJOIN date_dim ON inv_date_sk = d_date_sk\nWHERE d_date BETWEEN DATE '2002-07-01' AND DATE '2002-09-30'", "ok": true, "ms": 8, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT SUM(inv_quantity_on_hand) AS ending_units\nFROM inventory\nWHERE inv_date_sk = 2452544", "ok": true, "ms": 3, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT d_date FROM date_dim WHERE d_date_sk = 2452544", "ok": true, "ms": 2, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

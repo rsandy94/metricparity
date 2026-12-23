@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 10, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT * FROM duckdb_tables() LIMIT 50", "ok": true, "ms": 2, "rows": 12, "truncated": false}
+{"n": 3, "query": "SELECT ca_location_type, COUNT(*) n FROM customer_address GROUP BY 1 ORDER BY 2 DESC", "ok": true, "ms": 3, "rows": 4, "truncated": false}
+{"n": 4, "query": "SELECT COUNT(*) total, COUNT(ws_ship_addr_sk) with_ship_addr, COUNT(DISTINCT ws_ship_addr_sk) distinct_ship_addr, MIN(ws_ship_addr_sk) mn, MAX(ws_ship_addr_sk) mx FROM web_sales", "ok": true, "ms": 7, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": true}

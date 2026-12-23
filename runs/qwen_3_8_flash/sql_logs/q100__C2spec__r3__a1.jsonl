@@ -1,0 +1,3 @@
+{"n": 1, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 10, "rows": 12, "truncated": false}
+{"n": 2, "query": "SELECT COUNT(DISTINCT ws_ship_mode_sk) AS n_modes, MIN(ws_ship_mode_sk) AS mn, MAX(ws_ship_mode_sk) AS mx FROM web_sales", "ok": true, "ms": 5, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": true}

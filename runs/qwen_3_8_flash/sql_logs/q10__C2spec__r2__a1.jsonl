@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH lines AS (\n  SELECT 'store' AS channel, ss_ticket_number AS order_num, ss_sold_date_sk AS dsk FROM store_sales\n  UNION ALL\n  SELECT 'catalog', cs_order_number, cs_sold_date_sk FROM catalog_sales\n  UNION ALL\n  SELECT 'web', ws_order_number, ws_sold_date_sk FROM web_sales\n)\nSELECT l.channel, COUNT(DISTINCT l.order_num) AS orders\nFROM lines l JOIN date_dim d ON l.dsk = d.d_date_sk\nWHERE d.d_year = 2002\nGROUP BY l.channel\nORDER BY orders DESC", "ok": true, "ms": 24, "rows": 3, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,4 @@
+{"n": 1, "query": "WITH snaps AS (\n  SELECT d.d_date AS snapshot_date, i.inv_quantity_on_hand AS qoh,\n         CASE WHEN d.d_date BETWEEN '1999-04-01' AND '1999-06-30' THEN 'Q2-1999'\n              WHEN d.d_date BETWEEN '2000-04-01' AND '2000-06-30' THEN 'Q2-2000' END AS lbl\n  FROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk\n)\nSELECT lbl, MAX(snapshot_date) AS last_snap\nFROM snaps WHERE lbl IS NOT NULL GROUP BY lbl", "ok": true, "ms": 11, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT d.d_date AS snapshot_date, SUM(i.inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk\nWHERE d.d_date IN ('1999-06-24','2000-06-29')\nGROUP BY 1 ORDER BY 1", "ok": true, "ms": 6, "rows": 2, "truncated": false}
+{"n": 3, "query": "SELECT 100.0 * (21361223 - 21340406) / 21340406 AS pct_change", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
