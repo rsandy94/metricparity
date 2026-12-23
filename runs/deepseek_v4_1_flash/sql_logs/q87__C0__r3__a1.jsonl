@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT max(d_date) AS max_date, max(inv_date_sk) AS max_sk, count(DISTINCT inv_date_sk) AS n_dates\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE d.d_year = 2000", "ok": true, "ms": 11, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT d.d_year, count(*) AS n, min(d.d_date), max(d.d_date) FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk GROUP BY 1 ORDER BY 1", "ok": true, "ms": 18, "rows": 5, "truncated": false}
+{"n": 3, "query": "WITH last_dt AS (\n  SELECT max(i.inv_date_sk) AS sk\n  FROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\n  WHERE d.d_year = 2000\n)\nSELECT i.inv_warehouse_sk AS warehouse_key, sum(i.inv_quantity_on_hand) AS ending_units\nFROM inventory i, last_dt\nWHERE i.inv_date_sk = last_dt.sk\nGROUP BY 1 ORDER BY ending_units DESC", "ok": true, "ms": 8, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -37,6 +37,7 @@ class Relay:
         self.ctx = ssl_context() if upstream.startswith("https") else None
         self.log = []          # (path, status) per request
         self.errors = []       # upstream error bodies (first 500 chars), so a failure says why
+        self.gen_ids = {}      # OpenRouter X-Generation-Id by its suffix: "gen-<ts>-<suffix>" answers as message "msg_<suffix>"
         relay = self
 
         class H(http.server.BaseHTTPRequestHandler):
@@ -70,6 +71,9 @@ class Relay:
                     self.send_response(502); self.send_header("content-type", "application/json")
                     self.send_header("content-length", str(len(msg))); self.end_headers(); self.wfile.write(msg); return
                 relay.log.append((self.path, status))
+                gid = resp.headers.get("x-generation-id") if resp.headers else None
+                if gid and status < 400:
+                    relay.gen_ids[gid.split("-", 2)[-1]] = gid
                 if status >= 400:
                     err = resp.read()
                     relay.errors.append(err[:500].decode("utf-8", "replace"))
@@ -91,5 +95,10 @@ class Relay:
         self.port = self.server.server_address[1]
         self.url = f"http://127.0.0.1:{self.port}"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def generation_id(self, message_id):
+        """OpenRouter's generation id for a message id from the response body; the /generation lookup only accepts the former.
+        Keyed by message, so it stays right with several workers sharing one relay. Unknown ids are returned unchanged."""
+        return self.gen_ids.get(message_id.split("_", 1)[-1], message_id)
 
     def close(self): self.server.shutdown()

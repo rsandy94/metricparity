@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d_year, d_qoy, MIN(d_date), MAX(d_date), COUNT(DISTINCT inv_date_sk) FROM inventory JOIN date_dim ON inv_date_sk=d_date_sk GROUP BY 1,2 ORDER BY 1,2", "ok": true, "ms": 50, "rows": 20, "truncated": false}
+{"n": 2, "query": "SELECT MIN(inv_date_sk), MAX(inv_date_sk), COUNT(*) FROM inventory", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT i_category, SUM(inv_quantity_on_hand) AS units\nFROM inventory inv\nJOIN date_dim d ON inv.inv_date_sk=d.d_date_sk\nJOIN item i ON inv.inv_item_sk=i.i_item_sk\nWHERE d.d_date='2001-12-27'\nGROUP BY i_category\nORDER BY units DESC\nLIMIT 5", "ok": true, "ms": 9, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

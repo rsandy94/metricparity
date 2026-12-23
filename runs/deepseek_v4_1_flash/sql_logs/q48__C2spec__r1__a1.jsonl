@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT table_name, string_agg(column_name, ', ' ORDER BY ordinal_position) AS cols\nFROM information_schema.columns\nWHERE table_schema NOT IN ('information_schema','pg_catalog')\nGROUP BY table_name\nORDER BY table_name", "ok": true, "ms": 9, "rows": 12, "truncated": false}
+{"submit_answer": true, "refused": true}

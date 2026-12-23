@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT max(d_date) FROM date_dim WHERE d_year=2001 AND d_moy=6", "ok": true, "ms": 5, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT d_year, d_moy, max(d_date) AS last_snap, sum(inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE (d.d_year=2001 OR d.d_year=2002) AND d.d_moy=6\nGROUP BY d_year, d_moy ORDER BY d_year", "ok": true, "ms": 5, "rows": 2, "truncated": false}
+{"n": 3, "query": "WITH s AS (\n  SELECT d_year, max(d_date) AS last_snap\n  FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk\n  WHERE d.d_moy=6 AND d.d_year IN (2001,2002)\n  GROUP BY d_year\n)\nSELECT a.d_year, a.last_snap, sum(i.inv_quantity_on_hand) AS units\nFROM s a JOIN date_dim d ON d.d_date=a.last_snap\nJOIN inventory i ON i.inv_date_sk=d.d_date_sk\nGROUP BY a.d_year, a.last_snap ORDER BY a.d_year", "ok": true, "ms": 6, "rows": 2, "truncated": false}
+{"n": 4, "query": "SELECT (21311219 - 21359485) * 100.0 / 21359485 AS pct", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

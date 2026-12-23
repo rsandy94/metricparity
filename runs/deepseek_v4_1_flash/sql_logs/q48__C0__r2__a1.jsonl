@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%compet%' OR lower(table_name) LIKE '%compet%' OR lower(column_name) LIKE '%brand%' OR lower(column_name) LIKE '%price%' ORDER BY table_name, column_name", "ok": true, "ms": 16, "rows": 15, "truncated": false}
+{"n": 2, "query": "SELECT table_name FROM information_schema.tables ORDER BY table_name", "ok": true, "ms": 2, "rows": 12, "truncated": false}
+{"n": 3, "query": "SELECT i_category, COUNT(*) AS n FROM item GROUP BY i_category ORDER BY i_category", "ok": true, "ms": 3, "rows": 11, "truncated": false}
+{"submit_answer": true, "refused": true}

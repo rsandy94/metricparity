@@ -1,0 +1,2 @@
+{"n": 1, "query": "SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%compet%' OR lower(table_name) LIKE '%compet%' OR lower(column_name) LIKE '%price%'", "ok": true, "ms": 15, "rows": 13, "truncated": false}
+{"submit_answer": true, "refused": true}

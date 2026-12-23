@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d.d_year, d.d_qoy, max(d.d_date) AS last_snap, sum(i.inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\nWHERE d.d_year = 2002 AND d.d_qoy IN (3,4)\nGROUP BY 1,2 ORDER BY 2", "ok": true, "ms": 11, "rows": 2, "truncated": false}
+{"n": 2, "query": "WITH q AS (\n  SELECT d.d_year, d.d_qoy, max(d.d_date) AS last_snap\n  FROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk\n  WHERE d.d_year = 2002 AND d.d_qoy IN (3,4)\n  GROUP BY 1,2\n)\nSELECT q.d_qoy, q.last_snap, sum(i.inv_quantity_on_hand) AS units\nFROM q JOIN date_dim d ON d.d_date = q.last_snap\nJOIN inventory i ON i.inv_date_sk = d.d_date_sk\nGROUP BY 1,2 ORDER BY 1", "ok": true, "ms": 9, "rows": 2, "truncated": false}
+{"n": 3, "query": "SELECT (21363906.0 - 21421778.0) / 21421778.0 * 100 AS pct", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

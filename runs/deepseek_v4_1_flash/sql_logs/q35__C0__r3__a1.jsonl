@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT MIN(inv_date_sk), MAX(inv_date_sk), COUNT(*) FROM inventory", "ok": true, "ms": 4, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT d_date_sk, d_date, d_year, d_qoy, d_moy FROM date_dim WHERE d_year=2002 AND d_qoy=3 ORDER BY d_date DESC LIMIT 5", "ok": true, "ms": 3, "rows": 5, "truncated": false}
+{"n": 3, "query": "SELECT d.d_date_sk, d.d_date, d.d_moy, d.d_dom, SUM(i.inv_quantity_on_hand) AS units, COUNT(*) AS rows FROM inventory i JOIN date_dim d ON d.d_date_sk=i.inv_date_sk WHERE d.d_year=2002 AND d.d_qoy=3 GROUP BY 1,2,3,4 ORDER BY 2", "ok": true, "ms": 8, "rows": 13, "truncated": false}
+{"n": 4, "query": "SELECT d.d_date FROM date_dim d WHERE d.d_date_sk=2452635", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

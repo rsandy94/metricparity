@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT max(d_date) AS last_snap, count(DISTINCT d_date) AS n FROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk WHERE d.d_year = 2000", "ok": true, "ms": 14, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT min(d_date), max(d_date) FROM date_dim WHERE d_year=2000", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 3, "query": "WITH last AS (\n  SELECT max(d_date) AS d FROM inventory i JOIN date_dim dd ON i.inv_date_sk=dd.d_date_sk WHERE dd.d_year=2000\n)\nSELECT CAST(i.inv_warehouse_sk AS VARCHAR) AS warehouse, sum(i.inv_quantity_on_hand) AS units\nFROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk\nCROSS JOIN last\nWHERE d.d_date = last.d\nGROUP BY 1 ORDER BY units DESC", "ok": true, "ms": 14, "rows": 5, "truncated": false}
+{"submit_answer": true, "refused": false}

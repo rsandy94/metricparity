@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d.d_year, COUNT(*) AS n\nFROM customer c\nJOIN date_dim d ON c.c_first_sales_date_sk = d.d_date_sk\nWHERE d.d_year IN (2001, 2002)\nGROUP BY d.d_year\nORDER BY d.d_year", "ok": true, "ms": 6, "rows": 2, "truncated": false}
+{"n": 2, "query": "SELECT MIN(d_year) mn, MAX(d_year) mx, COUNT(*) n FROM date_dim", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT (9522.0 - 9695.0) / 9695.0 * 100 AS pct", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

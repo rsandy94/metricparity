@@ -1,0 +1,4 @@
+{"n": 1, "query": "WITH o AS (\n  SELECT d.d_year, d.d_moy, 'store' AS ch, ss_ticket_number AS ord FROM store_sales s JOIN date_dim d ON s.ss_sold_date_sk=d.d_date_sk\n  UNION ALL\n  SELECT d.d_year, d.d_moy, 'catalog', cs_order_number FROM catalog_sales s JOIN date_dim d ON s.cs_sold_date_sk=d.d_date_sk\n  UNION ALL\n  SELECT d.d_year, d.d_moy, 'web', ws_order_number FROM web_sales s JOIN date_dim d ON s.ws_sold_date_sk=d.d_date_sk\n)\nSELECT d_year, d_moy, count(*) FROM (SELECT d_year,d_moy,ch,ord FROM o GROUP BY 1,2,3,4) GROUP BY 1,2 ORDER BY 1,2;", "ok": true, "ms": 45, "rows": 61, "truncated": false}
+{"n": 2, "query": "SELECT round((10021-10044)*100.0/10044, 6) AS pct;", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"n": 3, "query": "SELECT (-2300.0/10044)::DOUBLE AS pct;", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

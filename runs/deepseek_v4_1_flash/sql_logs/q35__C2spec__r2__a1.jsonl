@@ -1,0 +1,5 @@
+{"n": 1, "query": "SELECT MAX(d_date) AS last_snap FROM inventory i JOIN date_dim d ON i.inv_date_sk = d.d_date_sk WHERE d.d_year = 2002 AND d.d_qoy = 3", "ok": true, "ms": 6, "rows": 1, "truncated": false}
+{"n": 2, "query": "SELECT d.d_year, d.d_qoy, COUNT(DISTINCT d.d_date) AS n_dates, MIN(d.d_date) AS mn, MAX(d.d_date) AS mx, SUM(i.inv_quantity_on_hand) AS qty_all FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk GROUP BY 1,2 ORDER BY 1,2", "ok": true, "ms": 45, "rows": 20, "truncated": false}
+{"n": 3, "query": "SELECT SUM(inv_quantity_on_hand) AS ending_units, COUNT(*) AS n_rows FROM inventory i JOIN date_dim d ON i.inv_date_sk=d.d_date_sk WHERE d.d_date = DATE '2002-09-26'", "ok": true, "ms": 3, "rows": 1, "truncated": false}
+{"n": 4, "query": "SELECT COUNT(*) AS date_rows FROM date_dim WHERE d_date = DATE '2002-09-26'; SELECT COUNT(*) AS dup_check FROM (SELECT inv_item_sk, inv_warehouse_sk, COUNT(*) c FROM inventory WHERE inv_date_sk IN (SELECT d_date_sk FROM date_dim WHERE d_date=DATE '2002-09-26') GROUP BY 1,2 HAVING COUNT(*)>1) t", "ok": true, "ms": 5, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}

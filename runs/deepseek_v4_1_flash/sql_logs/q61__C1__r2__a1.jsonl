@@ -1,0 +1,2 @@
+{"n": 1, "query": "WITH o AS (\n  SELECT 'store' AS ch, ss_ticket_number AS num, ss_sold_date_sk AS d FROM store_sales\n  UNION ALL\n  SELECT 'catalog', cs_order_number, cs_sold_date_sk FROM catalog_sales\n  UNION ALL\n  SELECT 'web', ws_order_number, ws_sold_date_sk FROM web_sales\n)\nSELECT d.d_year, d.d_qoy, COUNT(DISTINCT o.ch || '|' || o.num) AS orders\nFROM o JOIN date_dim d ON d.d_date_sk = o.d\nWHERE d.d_year = 1999\nGROUP BY d.d_year, d.d_qoy\nORDER BY orders DESC;", "ok": true, "ms": 35, "rows": 4, "truncated": false}
+{"submit_answer": true, "refused": false}

@@ -1,0 +1,4 @@
+{"n": 1, "query": "SELECT d.d_year, d.d_moy, MAX(d.d_date) AS last_snapshot, COUNT(DISTINCT d.d_date) AS n_dates\nFROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk\nWHERE (d.d_year = 2001 AND d.d_moy = 6) OR (d.d_year = 2002 AND d.d_moy = 6)\nGROUP BY 1,2 ORDER BY 1,2", "ok": true, "ms": 10, "rows": 2, "truncated": false}
+{"n": 2, "query": "WITH d AS (\n  SELECT d.d_date, SUM(i.inv_quantity_on_hand) AS units\n  FROM inventory i JOIN date_dim d ON d.d_date_sk = i.inv_date_sk\n  WHERE d.d_date IN (DATE '2001-06-28', DATE '2002-06-27')\n  GROUP BY 1)\nSELECT d_date, units FROM d ORDER BY d_date", "ok": true, "ms": 3, "rows": 2, "truncated": false}
+{"n": 3, "query": "SELECT 100.0 * (21311219 - 21359485) / 21359485 AS pct", "ok": true, "ms": 1, "rows": 1, "truncated": false}
+{"submit_answer": true, "refused": false}
