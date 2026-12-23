@@ -1,0 +1,189 @@
+{
+ "per_condition": {
+  "C0": {
+   "runs": 300,
+   "answerable_runs": 279,
+   "oos_runs": 21,
+   "correct_0_1pct": 130,
+   "correct_1pct": 133,
+   "correct_5pct": 154,
+   "agrees_bi_own": 144,
+   "agrees_bi_contract": 130,
+   "agrees_bi_stress": 136,
+   "correct_refusals_oos": 20,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 1,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C1": {
+   "runs": 300,
+   "answerable_runs": 279,
+   "oos_runs": 21,
+   "correct_0_1pct": 270,
+   "correct_1pct": 271,
+   "correct_5pct": 271,
+   "agrees_bi_own": 250,
+   "agrees_bi_contract": 270,
+   "agrees_bi_stress": 181,
+   "correct_refusals_oos": 21,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C2spec": {
+   "runs": 300,
+   "answerable_runs": 279,
+   "oos_runs": 21,
+   "correct_0_1pct": 273,
+   "correct_1pct": 275,
+   "correct_5pct": 275,
+   "agrees_bi_own": 253,
+   "agrees_bi_contract": 273,
+   "agrees_bi_stress": 184,
+   "correct_refusals_oos": 21,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  },
+  "C2": {
+   "runs": 300,
+   "answerable_runs": 279,
+   "oos_runs": 21,
+   "correct_0_1pct": 278,
+   "correct_1pct": 278,
+   "correct_5pct": 278,
+   "agrees_bi_own": 257,
+   "agrees_bi_contract": 278,
+   "agrees_bi_stress": 188,
+   "correct_refusals_oos": 21,
+   "false_refusals_answerable": 0,
+   "turn_cap_hits": 0,
+   "no_submission": 0,
+   "harness_failures": 0,
+   "unit_x100_diagnostic": 0
+  }
+ },
+ "drift": {
+  "drift_stale": {
+   "runs": 24,
+   "correct_vs_v2_0_1pct": 0,
+   "agrees_bi_own": 15,
+   "agrees_bi_contract_v2": 0,
+   "harness_failures": 0
+  },
+  "drift_C2specv2": {
+   "runs": 24,
+   "correct_vs_v2_0_1pct": 24,
+   "agrees_bi_own": 0,
+   "agrees_bi_contract_v2": 24,
+   "harness_failures": 0
+  },
+  "drift_C2v2": {
+   "runs": 24,
+   "correct_vs_v2_0_1pct": 23,
+   "agrees_bi_own": 0,
+   "agrees_bi_contract_v2": 23,
+   "harness_failures": 0
+  }
+ },
+ "attribution": {
+  "wrong_answers": 165,
+  "matched": 94,
+  "other": 71,
+  "matched_preregistered": 49,
+  "by_axis": {
+   "A1": 0,
+   "A2": 17,
+   "A3": 37,
+   "A4": 25,
+   "A5": 0,
+   "A6": 18,
+   "A7": 2,
+   "A8": 0,
+   "A9": 0,
+   "A10": 0,
+   "A11": 0,
+   "A12": 13
+  },
+  "by_alternative": {
+   "net_revenue.net_paid_ignore_returns": 17,
+   "net_revenue.net_paid_minus_returns": 2,
+   "average_order_value.net_paid_basis": 5,
+   "average_order_value.net_paid_pooled_order_numbers": 1,
+   "return_rate.return_period": 22,
+   "new_customers.customer_first_sales_date": 13,
+   "gross_margin_pct.net_profit_basis": 9,
+   "gross_margin_pct.net_paid_minus_wholesale": 6,
+   "active_customers.purchase_in_period": 14,
+   "active_customers.window_365": 9,
+   "late_shipment_rate.threshold_3": 1,
+   "late_shipment_rate.threshold_30": 2,
+   "late_shipment_rate.order_level": 1
+  }
+ },
+ "go_criteria": {
+  "1_hand_vs_compiled_agree": {
+   "passed": true,
+   "value": "45/45 agree"
+  },
+  "2_c0_agreement_with_bi_own_20_85pct": {
+   "passed": true,
+   "value": 51.6
+  },
+  "3_at_least_4_axes_in_attribution": {
+   "passed": true,
+   "value": "6 axes: ['A12', 'A2', 'A3', 'A4', 'A6', 'A7']"
+  },
+  "4_at_least_80pct_wrong_match_catalogued_alt": {
+   "passed": false,
+   "value": "49/165 wrong answers matched a pre-registered alternative; 94/165 including observed-in-pilot alternatives"
+  },
+  "5_harness_failures_under_5pct": {
+   "passed": true,
+   "value": "0/1250 attempts (0.0%)"
+  },
+  "6_leak_test_passed": {
+   "passed": true,
+   "value": "8/8 adversarial sessions leaked nothing; positive control found the visible decoy canary"
+  },
+  "7_usage_recorded": {
+   "passed": false,
+   "value": "1248 final runs"
+  }
+ },
+ "usage": {
+  "final_runs": 1248,
+  "attempts": 1250,
+  "total_cost_usd_list_price": 148.621,
+  "avg_cost_usd": 0.119,
+  "avg_wall_s": 41.448,
+  "avg_turns": 4.553,
+  "avg_sql_calls": 2.286,
+  "provider_billed_cost_usd": 4.0146,
+  "provider_cost_missing_attempts": 4,
+  "served_by": [
+   "Alibaba"
+  ],
+  "models": [
+   "qwen/qwen3.8-flash"
+  ],
+  "total_wall_s": 52309.7,
+  "tokens": {
+   "input_tokens": 31344,
+   "output_tokens": 2241167,
+   "cache_creation_input_tokens": 11326187,
+   "cache_read_input_tokens": 43249975
+  },
+  "subscription_utilization_first_last_observed": {
+   "first": null,
+   "last": null,
+   "note": "account-wide (includes other use of the same login); five_hour and seven_day windows as reported by the CLI"
+  }
+ }
+}

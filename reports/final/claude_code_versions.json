@@ -1,0 +1,71 @@
+{
+ "sonnet_5_5": {
+  "final_runs": 1248,
+  "claude_code_version": {
+   "2.1.346": 789,
+   "2.1.347": 459
+  },
+  "version_by_condition": {
+   "2.1.346:C0": 186,
+   "2.1.346:C1": 186,
+   "2.1.346:C2": 183,
+   "2.1.346:C2spec": 186,
+   "2.1.346:C2specv2": 24,
+   "2.1.346:C2v2": 24,
+   "2.1.347:C0": 114,
+   "2.1.347:C1": 114,
+   "2.1.347:C2": 117,
+   "2.1.347:C2spec": 114
+  },
+  "tool_calls_by_name": {
+   "mcp__mp__run_sql": 1361,
+   "mcp__mp__submit_answer": 1253
+  },
+  "final_runs_calling_a_tool_search_tool": 0
+ },
+ "deepseek_v4_1_flash": {
+  "final_runs": 1248,
+  "claude_code_version": {
+   "2.1.346": 1248
+  },
+  "version_by_condition": {
+   "2.1.346:C0": 300,
+   "2.1.346:C1": 300,
+   "2.1.346:C2": 300,
+   "2.1.346:C2spec": 300,
+   "2.1.346:C2specv2": 24,
+   "2.1.346:C2v2": 24
+  },
+  "tool_calls_by_name": {
+   "mcp__mp__run_sql": 4472,
+   "mcp__mp__submit_answer": 1238
+  },
+  "final_runs_calling_a_tool_search_tool": 0
+ },
+ "qwen_3_8_flash": {
+  "final_runs": 1248,
+  "claude_code_version": {
+   "2.1.346": 1248
+  },
+  "version_by_condition": {
+   "2.1.346:C0": 300,
+   "2.1.346:C1": 300,
+   "2.1.346:C2": 300,
+   "2.1.346:C2spec": 300,
+   "2.1.346:C2specv2": 24,
+   "2.1.346:C2v2": 24
+  },
+  "tool_calls_by_name": {
+   "mcp__mp__run_sql": 2853,
+   "mcp__mp__submit_answer": 1283,
+   "submit_answer": 290,
+   "m_submit_answer": 1,
+   "mcp__mp__run_answer": 1,
+   "run_sql": 1,
+   "msubmit_answer": 1,
+   "mcp__mp__run_submit_answer": 1,
+   "WebSearch": 1
+  },
+  "final_runs_calling_a_tool_search_tool": 0
+ }
+}
